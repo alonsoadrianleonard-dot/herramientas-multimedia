@@ -1029,3 +1029,134 @@ body.dark-mode #ENTORNO h2 { color: transparent; background: linear-gradient(90d
         repeating-linear-gradient(to bottom, transparent 0 29px, rgba(var(--tema-rgb), 0.14) 29px 30px); }
     #ENTORNO h2 { font-size: 1.5rem; }
 }
+
+
+/* =====================================================================
+   UNIDAD 3: CARRUSEL Y TAREAS
+   El carrusel muestra las 3 tareas; al elegir una, su tarjeta aparece debajo
+   con su propio fondo: 1 textura, 2 sonido y movimiento, 3 RA y RV.
+   El comportamiento está en principal.js («UNIDAD 3: CARRUSEL Y TAREAS»).
+   ===================================================================== */
+.carrusel { position: relative; margin: 10px 0 26px; }
+.car-ventana { overflow: hidden; border-radius: 14px; border: 1px solid rgba(var(--tema-rgb), 0.4);
+               box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12); }
+.car-pista { display: flex; transition: transform 0.5s ease; }
+.car-slide { flex: 0 0 100%; display: grid; grid-template-columns: 1fr 1fr; min-height: 240px; background-color: var(--card-bg); }
+.car-vista { position: relative; overflow: hidden; min-height: 200px; }
+.car-info { padding: 22px 26px 22px 24px; display: flex; flex-direction: column; justify-content: center; gap: 6px; }
+.car-info h4 { margin: 0; font-size: 1.2rem; }
+.car-info p { margin: 0 0 8px; color: var(--muted-text); }
+.car-num { font-size: 0.8rem; font-weight: bold; letter-spacing: 0.5px; text-transform: uppercase; color: var(--tema); }
+.car-abrir { align-self: flex-start; padding: 10px 20px; border: 0; border-radius: 999px; cursor: pointer;
+              background: var(--tema); color: #fff; font-weight: bold; font-size: 0.95rem; }
+.car-abrir:hover, .car-abrir:focus-visible { background: var(--tema-oscuro); }
+.car-flecha { position: absolute; top: 50%; transform: translateY(-70%); z-index: 2; width: 40px; height: 40px;
+               border-radius: 50%; border: 0; cursor: pointer; font-size: 1.8rem; line-height: 1;
+               background: rgba(0, 0, 0, 0.55); color: #fff; }
+.car-flecha:hover { background: var(--tema); }
+.car-prev { left: -14px; }
+.car-next { right: -14px; }
+.car-puntos { display: flex; justify-content: center; gap: 10px; margin-top: 12px; }
+.car-puntos button { width: 12px; height: 12px; padding: 0; border-radius: 50%; border: 2px solid var(--tema); background: transparent; cursor: pointer; }
+.car-puntos button.activo { background: var(--tema); }
+
+/* Vistas previas de cada fondo dentro del carrusel */
+.vista-textura { background-color: #9a9a96; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='480'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.025' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23n%29'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='5' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.45 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23n%29'/%3E%3C/svg%3E"); }
+.vista-sonido { background: linear-gradient(160deg, #0b1d33, #1c3f66); display: flex; align-items: center; justify-content: center; gap: 10px; }
+.vista-sonido span { width: 16px; height: 30%; border-radius: 8px; background: linear-gradient(#7ee8fa, #eec0c6);
+                      animation: barra 1.1s ease-in-out infinite alternate; }
+.vista-sonido span:nth-child(2) { animation-delay: -0.3s; }
+.vista-sonido span:nth-child(3) { animation-delay: -0.6s; }
+.vista-sonido span:nth-child(4) { animation-delay: -0.15s; }
+.vista-sonido span:nth-child(5) { animation-delay: -0.45s; }
+@keyframes barra { from { height: 18%; } to { height: 72%; } }
+.vista-xr { background: linear-gradient(#090920 0, #2b1052 55%, #090920 100%); perspective: 300px; }
+.vista-xr::before { content: ""; position: absolute; left: -40%; right: -40%; bottom: -10%; height: 60%;
+                     background-image: linear-gradient(rgba(0, 240, 255, 0.6) 1px, transparent 1px),
+                                       linear-gradient(90deg, rgba(0, 240, 255, 0.6) 1px, transparent 1px);
+                     background-size: 30px 30px; transform: rotateX(65deg); transform-origin: bottom;
+                     animation: avanzar 1.6s linear infinite; }
+.vista-xr i { position: absolute; left: 50%; top: 30%; width: 46px; height: 46px; margin-left: -23px;
+               border: 2px solid #ff5fd2; box-shadow: 0 0 12px #ff5fd2; animation: girar 6s linear infinite; }
+
+/* ---------- Tarjeta de cada tarea: fondo atrás y texto en una tarjeta legible ---------- */
+.tarea { position: relative; overflow: hidden; border-radius: 16px; margin: 0 0 30px; min-height: 440px;
+          scroll-margin-top: calc(var(--header-h, 96px) + 16px); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18); }
+.tarea[hidden] { display: none; }
+.tarea-fondo { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }
+.tarea-contenido { position: relative; z-index: 1; max-width: 720px; margin: 190px auto 40px; padding: 24px 28px;
+                    border-radius: 14px; background-color: color-mix(in srgb, var(--card-bg) 93%, transparent);
+                    box-shadow: 0 6px 22px rgba(0, 0, 0, 0.25); }
+.tarea-etiqueta { margin: 0; font-size: 0.8rem; font-weight: bold; text-transform: uppercase; letter-spacing: 0.5px; color: var(--tema); }
+.tarea-titulo { margin: 4px 0 14px; font-size: 1.35rem; }
+.tarea-contenido ul { padding-left: 22px; }
+.tarea-contenido code { background: rgba(var(--tema-rgb), 0.12); padding: 1px 5px; border-radius: 4px; font-size: 0.9em; }
+
+/* ---------- TAREA 1: texturas hechas con ruido SVG (feTurbulence) ---------- */
+.textura-papel { background-color: #efe5cf; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23n%29'/%3E%3C/svg%3E"); }
+.textura-concreto { background-color: #9a9a96; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='480'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.025' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23n%29'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='5' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.45 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23n%29'/%3E%3C/svg%3E"); }
+.textura-madera { background-color: #a3693a; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='480'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='turbulence' baseFrequency='0.00625 0.25' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23n%29'/%3E%3C/svg%3E"); background-size: 100% 480px; }   /* a todo lo ancho: la veta no se repite de lado */
+.textura-tela { background-color: #3f6497;
+                 background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.18 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23n%29'/%3E%3C/svg%3E"),
+                   repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.12) 0 2px, transparent 2px 6px),
+                   repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.18) 0 2px, transparent 2px 6px); }
+.tarea-fondo[class*="textura-"] { transition: background-color 0.4s; }
+.textura-botones { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 16px; }
+.textura-botones span { font-weight: bold; font-size: 0.9rem; }
+.textura-botones button { padding: 6px 14px; border-radius: 999px; cursor: pointer; font-weight: bold;
+                           border: 2px solid var(--tema); background: transparent; color: var(--text); }
+.textura-botones button.activo { background: var(--tema); color: #fff; }
+
+/* ---------- TAREA 2: ondas en un canvas (las dibuja principal.js) ---------- */
+.ondas { background: linear-gradient(160deg, #0b1d33, #183a63 60%, #2a1f4f); }
+.sonido-btn { padding: 10px 18px; border-radius: 999px; border: 0; cursor: pointer; font-weight: bold; font-size: 0.95rem;
+               background: var(--tema); color: #fff; }
+.sonido-btn[aria-pressed="true"] { background: #c0392b; }
+.sonido-nota, .xr-nota { font-size: 0.85rem; color: var(--muted-text); margin: 8px 0 14px; }
+
+/* ---------- TAREA 3: piso de RV en 3D, cubo y marcas de visor de RA ---------- */
+.fondo-xr { overflow: hidden; background: linear-gradient(#060618 0, #1d0b3d 45%, #3b1260 58%, #060618 100%);
+             perspective: 500px; perspective-origin: 50% 40px; --rx: 0deg; --ry: 0deg; }
+.xr-piso { position: absolute; left: -60%; right: -60%; top: -40px; height: 230px;
+            background-image: linear-gradient(rgba(0, 240, 255, 0.55) 2px, transparent 2px),
+                              linear-gradient(90deg, rgba(0, 240, 255, 0.55) 2px, transparent 2px);
+            background-size: 60px 60px; transform-origin: bottom center;
+            transform: rotateX(calc(70deg + var(--rx))) rotateZ(var(--ry));
+            animation: avanzar 2.4s linear infinite; transition: transform 0.2s ease-out; }
+.xr-piso::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#060618, transparent 45%); }
+.xr-cubo { position: absolute; right: 12%; top: 48px; width: 90px; height: 90px; transform-style: preserve-3d;
+            animation: girar3d 12s linear infinite; }
+.xr-cubo b { position: absolute; inset: 0; border: 2px solid #ff5fd2; background: rgba(255, 95, 210, 0.08); box-shadow: 0 0 14px rgba(255, 95, 210, 0.7); }
+.xr-cubo b:nth-child(1) { transform: translateZ(45px); }
+.xr-cubo b:nth-child(2) { transform: rotateY(180deg) translateZ(45px); }
+.xr-cubo b:nth-child(3) { transform: rotateY(90deg) translateZ(45px); }
+.xr-cubo b:nth-child(4) { transform: rotateY(-90deg) translateZ(45px); }
+.xr-cubo b:nth-child(5) { transform: rotateX(90deg) translateZ(45px); }
+.xr-cubo b:nth-child(6) { transform: rotateX(-90deg) translateZ(45px); }
+.xr-visor i { position: absolute; width: 46px; height: 46px; border: 3px solid rgba(255, 255, 255, 0.8); }
+.xr-visor i:nth-child(1) { left: 16px; top: 16px; border-right: 0; border-bottom: 0; }
+.xr-visor i:nth-child(2) { right: 16px; top: 16px; border-left: 0; border-bottom: 0; }
+.xr-visor i:nth-child(3) { left: 16px; bottom: 16px; border-right: 0; border-top: 0; }
+.xr-visor i:nth-child(4) { right: 16px; bottom: 16px; border-left: 0; border-top: 0; }
+.xr-mira { position: absolute; left: 50%; top: 95px; width: 30px; height: 30px; margin: -15px; border-radius: 50%;
+            border: 2px solid #00f0ff; box-shadow: 0 0 10px #00f0ff; animation: pulso 2s ease-in-out infinite; }
+.xr-dato { position: absolute; left: 72px; top: 26px; font: bold 0.75rem Menlo, Consolas, monospace; color: #00f0ff; letter-spacing: 1px; }
+@keyframes avanzar { from { background-position: 0 0; } to { background-position: 0 60px; } }
+@keyframes girar { to { transform: rotate(360deg); } }
+@keyframes girar3d { from { transform: rotateX(-20deg) rotateY(0deg); } to { transform: rotateX(-20deg) rotateY(360deg); } }
+@keyframes pulso { 50% { transform: scale(1.25); opacity: 0.6; } }
+
+@media (max-width: 700px) {
+    .car-slide { grid-template-columns: 1fr; }
+    .car-vista { min-height: 140px; }
+    .car-prev { left: 4px; } .car-next { right: 4px; }
+    .car-flecha { top: 70px; transform: none; }
+    .tarea-contenido { margin: 150px 12px 24px; padding: 18px 16px; }
+    .xr-cubo { width: 60px; height: 60px; }
+}
+
+/* Quien pidió «reducir movimiento» en su sistema ve los fondos quietos */
+@media (prefers-reduced-motion: reduce) {
+    .vista-sonido span, .vista-xr::before, .vista-xr i, .xr-piso, .xr-cubo, .xr-mira { animation: none; }
+    .car-pista { transition: none; }
+}

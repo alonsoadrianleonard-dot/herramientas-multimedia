@@ -19,7 +19,7 @@
     }
     </script>
     <!-- Estilos de la página -->
-    <link rel="stylesheet" href="css/estilos.css?v=202611041330">
+    <link rel="stylesheet" href="css/estilos.css?v=202611261040">
     <title>HMGRANREPOSITORIO</title>
 </head>
 <body>
@@ -160,7 +160,14 @@
                 </li>
                 <li><button class="tab-btn" data-tab="UNIDAD3">
                     <span class="i18n" data-es="MULTIMEDIA EN LA INFORMÁTICA" data-en="MULTIMEDIA IN COMPUTING">MULTIMEDIA EN LA INFORMÁTICA</span>
-                </button></li>
+                </button>
+                    <!-- Submenú: tareas de la Unidad 3 (cada una abre su tarea debajo del carrusel) -->
+                    <ul class="submenu">
+                        <li><a href="#u3-tarea1" class="sub-link" data-tab="UNIDAD3" data-target="u3-tarea1" data-tarea="1">Tarea 1 · Texturas</a></li>
+                        <li><a href="#u3-tarea2" class="sub-link" data-tab="UNIDAD3" data-target="u3-tarea2" data-tarea="2">Tarea 2 · Sonido y movimiento</a></li>
+                        <li><a href="#u3-tarea3" class="sub-link" data-tab="UNIDAD3" data-target="u3-tarea3" data-tarea="3">Tarea 3 · RA y RV</a></li>
+                    </ul>
+                </li>
                 <li><button class="tab-btn" data-tab="ENTORNO">
                     <span class="i18n" data-es="ENTORNO VIRTUAL" data-en="VIRTUAL ENVIRONMENT">ENTORNO VIRTUAL</span>
                 </button></li>
@@ -1308,6 +1315,111 @@
                 <p class="unit-label i18n" data-es="Unidad 3 · Tercer ordinario" data-en="Unit 3 · Third midterm">Unidad 3 · Tercer ordinario</p>
                 <h2 class="i18n" data-es="MULTIMEDIA EN LA INFORMÁTICA" data-en="MULTIMEDIA IN COMPUTING">MULTIMEDIA EN LA INFORMÁTICA</h2>
 
+                <!-- ===================================================== -->
+                <!-- TAREAS DE LA UNIDAD 3: carrusel + una tarea por fondo -->
+                <!-- (el comportamiento está en principal.js, «UNIDAD 3: CARRUSEL Y TAREAS») -->
+                <!-- ===================================================== -->
+                <h3 id="u3-tareas" class="i18n" data-es="Tareas de la unidad" data-en="Unit assignments">Tareas de la unidad</h3>
+                <div class="carrusel" aria-roledescription="carrusel" aria-label="Tareas de la Unidad 3">
+                    <button class="car-flecha car-prev" type="button" aria-label="Tarea anterior">&#8249;</button>
+                    <div class="car-ventana">
+                        <div class="car-pista">
+                            <article class="car-slide" aria-roledescription="diapositiva" aria-label="1 de 3">
+                                <div class="car-vista vista-textura" aria-hidden="true"></div>
+                                <div class="car-info">
+                                    <span class="car-num">Tarea 1 · Fondo con textura</span>
+                                    <h4>Texturas en interfaces y en la web</h4>
+                                    <p>Qué es una textura, cómo se hace con fotos o con código y cuándo ayuda o estorba en una pantalla.</p>
+                                    <button class="car-abrir" type="button" data-tarea="1">Ver tarea</button>
+                                </div>
+                            </article>
+                            <article class="car-slide" aria-roledescription="diapositiva" aria-label="2 de 3">
+                                <div class="car-vista vista-sonido" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+                                <div class="car-info">
+                                    <span class="car-num">Tarea 2 · Fondo con sonido y movimiento</span>
+                                    <h4>Sonido y movimiento en el software</h4>
+                                    <p>Cómo se usan el audio y la animación en aplicaciones, videojuegos y plataformas de streaming.</p>
+                                    <button class="car-abrir" type="button" data-tarea="2">Ver tarea</button>
+                                </div>
+                            </article>
+                            <article class="car-slide" aria-roledescription="diapositiva" aria-label="3 de 3">
+                                <div class="car-vista vista-xr" aria-hidden="true"><i></i></div>
+                                <div class="car-info">
+                                    <span class="car-num">Tarea 3 · Fondo de RA y RV</span>
+                                    <h4>Realidad aumentada y virtual en aplicaciones</h4>
+                                    <p>Cómo funcionan la RA y la RV, dónde se usan y qué cuidados piden en privacidad y accesibilidad.</p>
+                                    <button class="car-abrir" type="button" data-tarea="3">Ver tarea</button>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+                    <button class="car-flecha car-next" type="button" aria-label="Tarea siguiente">&#8250;</button>
+                    <div class="car-puntos" role="tablist" aria-label="Elegir tarea">
+                        <button type="button" role="tab" aria-label="Tarea 1" class="activo"></button>
+                        <button type="button" role="tab" aria-label="Tarea 2"></button>
+                        <button type="button" role="tab" aria-label="Tarea 3"></button>
+                    </div>
+                </div>
+
+                <!-- ---------- TAREA 1: fondo con textura ---------- -->
+                <div class="tarea" id="u3-tarea1" hidden>
+                    <div class="tarea-fondo textura-papel" aria-hidden="true"></div>
+                    <div class="tarea-contenido">
+                        <p class="tarea-etiqueta">Tarea 1 · Temas 3.1.1 y 3.1.2</p>
+                        <h4 class="tarea-titulo">Texturas en interfaces y en la web</h4>
+                        <div class="textura-botones" role="group" aria-label="Cambiar la textura del fondo">
+                            <span>Cambia el fondo:</span>
+                            <button type="button" data-textura="papel" class="activo">Papel</button>
+                            <button type="button" data-textura="concreto">Concreto</button>
+                            <button type="button" data-textura="madera">Madera</button>
+                            <button type="button" data-textura="tela">Tela</button>
+                        </div>
+                        <p><strong>¿Qué es una textura?</strong> Es la imagen o el patrón que le da a una superficie la apariencia de un material: papel, piedra, madera, tela. En una pantalla todo es plano, así que la textura es lo que hace que algo parezca rugoso, suave o gastado. El fondo de esta tarea es un ejemplo: con los botones de arriba cambia de material sin cargar ninguna foto.</p>
+                        <p><strong>Tres formas de hacerla.</strong></p>
+                        <ul>
+                            <li><strong>Fotográfica:</strong> una foto del material real, recortada para que se pueda repetir sin que se note la unión. Se ve muy realista, pero pesa más.</li>
+                            <li><strong>Patrón:</strong> un dibujo pequeño que se repite, como cuadros, rayas o puntos. Pesa casi nada.</li>
+                            <li><strong>Procedural:</strong> la calcula el programa con fórmulas de ruido. El fondo de esta tarea usa el filtro <code>feTurbulence</code> de SVG, que genera ruido parecido al de la naturaleza (Mozilla, s.f.-h); cambiando sus números sale papel, concreto, madera o tela.</li>
+                        </ul>
+                        <p><strong>En las interfaces.</strong> Hace años las aplicaciones imitaban materiales reales (el bloc de notas parecía papel amarillo, la agenda tenía cuero). A ese estilo se le llama esqueumorfismo. Después se impuso el diseño plano, sin texturas, porque se lee mejor en pantallas pequeñas. Hoy se usan texturas sutiles: un poco de grano en un fondo o en una tarjeta da profundidad sin quitar atención al contenido.</p>
+                        <p><strong>En la web.</strong> Una textura se pone con <code>background-image</code> en CSS y se repite con <code>background-repeat</code>. Para que la página cargue rápido conviene usar imágenes pequeñas que se repitan, o texturas hechas con CSS o SVG, que no son archivos aparte. En 3D, como en el pasillo virtual de esta página, las texturas miden potencias de 2 (512 o 1024 píxeles) porque así las procesa mejor la tarjeta de video.</p>
+                        <p><strong>Buenas prácticas.</strong> La textura debe ser tenue: si tiene mucho contraste, el texto encima se vuelve difícil de leer. Las pautas de accesibilidad WCAG piden un contraste de al menos 4.5 a 1 entre el texto normal y su fondo (World Wide Web Consortium [W3C], 2023). Por eso el texto de esta tarea va sobre una tarjeta clara.</p>
+                    </div>
+                </div>
+
+                <!-- ---------- TAREA 2: fondo con sonido y movimiento ---------- -->
+                <div class="tarea" id="u3-tarea2" hidden>
+                    <canvas class="tarea-fondo ondas" aria-hidden="true"></canvas>
+                    <div class="tarea-contenido">
+                        <p class="tarea-etiqueta">Tarea 2 · Temas 3.1.3 y 3.2.1</p>
+                        <h4 class="tarea-titulo">Sonido y movimiento en el software</h4>
+                        <button type="button" class="sonido-btn" aria-pressed="false">&#9835; Activar el sonido del fondo</button>
+                        <p class="sonido-nota">Las ondas de atrás se mueven solas. Con el sonido activado, crecen al ritmo del acorde, que el navegador genera en el momento.</p>
+                        <p><strong>El sonido en una aplicación.</strong> El audio cumple tres funciones: avisar (el sonido de un mensaje nuevo), confirmar una acción (el clic de un botón o el de la cámara al tomar una foto) y crear ambiente (la música de un videojuego). Un buen sonido de interfaz es corto, suave y no se repite tanto como para cansar.</p>
+                        <p><strong>Sonido en la web.</strong> Se puede reproducir un archivo con la etiqueta <code>&lt;audio&gt;</code> o generarlo con la Web Audio API, que conecta osciladores, filtros y controles de volumen como si fueran cables de un estudio (Mozilla, s.f.-f). Así está hecho el fondo de esta tarea: tres osciladores forman un acorde, un filtro lo suaviza y un analizador mide su volumen para mover las ondas. Los navegadores no dejan que una página suene sola: el sonido solo empieza después de que la persona da clic, como con el botón de arriba.</p>
+                        <p><strong>Movimiento.</strong> Una animación de interfaz debe ser rápida, entre 200 y 500 milisegundos, y tener aceleración suave al empezar y al terminar para que se sienta natural. En videojuegos se mide en cuadros por segundo: 30 es lo mínimo para que se vea fluido y 60 es lo común. Algunas personas se marean con el movimiento en pantalla; por eso los sistemas tienen la opción «reducir movimiento» y las páginas la pueden leer con <code>prefers-reduced-motion</code> (Mozilla, s.f.-g). Si la tienes activada, las ondas de este fondo se quedan quietas.</p>
+                        <p><strong>Streaming.</strong> Plataformas como Spotify, YouTube o Netflix no envían el archivo completo: lo mandan en pedazos mientras lo ves. Usan códecs que comprimen mucho, como AAC u Opus para audio y H.264 o AV1 para video, y cambian la calidad según tu conexión (streaming adaptativo), para que no se detenga aunque el internet baje.</p>
+                    </div>
+                </div>
+
+                <!-- ---------- TAREA 3: fondo de realidad aumentada y virtual ---------- -->
+                <div class="tarea" id="u3-tarea3" hidden>
+                    <div class="tarea-fondo fondo-xr" aria-hidden="true">
+                        <div class="xr-piso"></div>
+                        <div class="xr-cubo"><b></b><b></b><b></b><b></b><b></b><b></b></div>
+                        <div class="xr-visor"><i></i><i></i><i></i><i></i><span class="xr-mira"></span><span class="xr-dato">RA · seguimiento activo</span></div>
+                    </div>
+                    <div class="tarea-contenido">
+                        <p class="tarea-etiqueta">Tarea 3 · Temas 3.1.3, 3.2.2 y 3.2.3</p>
+                        <h4 class="tarea-titulo">Realidad aumentada y virtual en aplicaciones</h4>
+                        <p class="xr-nota">Mueve el mouse sobre esta tarea: el piso virtual y el cubo se inclinan como si movieras la cabeza.</p>
+                        <p><strong>Las diferencias.</strong> La realidad virtual (RV) te lleva a un mundo hecho por computadora y tapa lo que te rodea, normalmente con un visor. La realidad aumentada (RA) deja ver el mundo real y le agrega objetos digitales encima, casi siempre con la cámara del celular. Azuma (1997) define la RA por tres rasgos: combina lo real con lo virtual, responde en tiempo real y acomoda los objetos en el espacio en tres dimensiones. El fondo de esta tarea mezcla las dos: un piso y un cubo virtuales, y encima las marcas de un visor de RA.</p>
+                        <p><strong>Cómo saben dónde estás.</strong> La RA del celular usa SLAM: compara cuadro a cuadro los puntos que ve la cámara y con eso calcula cómo se mueve el teléfono y dónde están el piso y las paredes. ARCore (Google) y ARKit (Apple) hacen ese trabajo en Android y en iPhone (Google, s.f.). Los filtros de cara buscan los puntos del rostro, como el filtro del burro de esta página. Un visor de RV, como el Meta Quest, tiene cámaras que siguen tu cabeza y tus manos.</p>
+                        <p><strong>En la web.</strong> Con WebXR, una página puede entrar al modo RV o RA sin instalar nada (W3C, s.f.). Los dos proyectos de la sección ENTORNO VIRTUAL lo usan: el <a href="pasillo-vr/index.html" target="_blank" rel="noopener">recorrido del pasillo de UPIICSA</a> en RV y el filtro de la máscara de burro en RA.</p>
+                        <p><strong>Ética y accesibilidad.</strong> Una aplicación de RA usa la cámara y, a veces, la forma de tu cara: son datos personales y deben pedirse con permiso y no guardarse sin avisar. En RV hay que evitar el mareo (por eso el pasillo se recorre con teletransporte y giros de 30°), dar opciones para jugar sentado y no depender solo del sonido o solo del color para avisar algo.</p>
+                    </div>
+                </div>
+
                 <h3 class="i18n" data-es="ESTO ES LO QUE VERÁS" data-en="THIS IS WHAT YOU WILL SEE IN CLASS">ESTO ES LO QUE VERÁS</h3>
                 <!-- AQUÍ TU TEXTO -->
                 <p>Cómo se usa la multimedia dentro del software: interfaces, páginas web, videojuegos y aplicaciones, además de las tendencias actuales y las reglas para usarla de forma accesible, ética y legal.</p>
@@ -1590,6 +1702,7 @@
                     <p>GitHub. (s.f.). <em>Acerca de GitHub Pages</em>. GitHub Docs. <a href="https://docs.github.com/es/pages/getting-started-with-github-pages/about-github-pages" target="_blank" rel="noopener">https://docs.github.com/es/pages/getting-started-with-github-pages/about-github-pages</a></p>
                     <p>Glover, J. y Linowes, J. (2019). <em>Complete virtual reality and augmented reality development with Unity</em>. Packt Publishing.</p>
                     <p>Godot Engine. (s.f.). <em>Documentación de Godot Engine</em>. <a href="https://docs.godotengine.org/es/stable/" target="_blank" rel="noopener">https://docs.godotengine.org/es/stable/</a></p>
+                    <p>Google. (s.f.). <em>ARCore overview</em>. Google for Developers. <a href="https://developers.google.com/ar/discover" target="_blank" rel="noopener">https://developers.google.com/ar/discover</a></p>
                     <p>Gregory, J. (2018). <em>Game engine architecture</em> (3.ª ed.). CRC Press.</p>
                     <p>Instituto Politécnico Nacional [@IPNoficial]. (s.f.). <em>Himno del #IPN</em> [Video]. YouTube. <a href="https://www.youtube.com/watch?v=9aHyfqdOUnQ" target="_blank" rel="noopener">https://www.youtube.com/watch?v=9aHyfqdOUnQ</a></p>
                     <p>Instituto Politécnico Nacional. (2021). <em>Programa de estudios: Herramientas multimedia. Licenciatura en Ciencias de la Informática, plan 2021</em> [Documento institucional]. Unidad Profesional Interdisciplinaria de Ingeniería y Ciencias Sociales y Administrativas.</p>
@@ -1603,6 +1716,9 @@
                     <p>Mozilla. (s.f.-c). <em>mask</em>. MDN Web Docs. <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/mask" target="_blank" rel="noopener">https://developer.mozilla.org/en-US/docs/Web/CSS/mask</a></p>
                     <p>Mozilla. (s.f.-d). <em>Intersection Observer API</em>. MDN Web Docs. <a href="https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API" target="_blank" rel="noopener">https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API</a></p>
                     <p>Mozilla. (s.f.-e). <em>&lt;script type="importmap"&gt;</em>. MDN Web Docs. <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/script/type/importmap" target="_blank" rel="noopener">https://developer.mozilla.org/en-US/docs/Web/HTML/Element/script/type/importmap</a></p>
+                    <p>Mozilla. (s.f.-f). <em>Web Audio API</em>. MDN Web Docs. <a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API" target="_blank" rel="noopener">https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API</a></p>
+                    <p>Mozilla. (s.f.-g). <em>prefers-reduced-motion</em>. MDN Web Docs. <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion" target="_blank" rel="noopener">https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion</a></p>
+                    <p>Mozilla. (s.f.-h). <em>&lt;feTurbulence&gt;</em>. MDN Web Docs. <a href="https://developer.mozilla.org/en-US/docs/Web/SVG/Element/feTurbulence" target="_blank" rel="noopener">https://developer.mozilla.org/en-US/docs/Web/SVG/Element/feTurbulence</a></p>
                     <p>Ojeda, N. (2012). <em>Introducción a la multimedia</em>. Red Tercer Milenio.</p>
                     <p>Ruiz, D. (2018). <em>Manual de producción multimedia: De la idea al remake: Teatro, radio, cine, televisión, internet y más</em>. Ediciones Promonet.</p>
                     <p>Sherman, W. R. y Craig, A. B. (2018). <em>Understanding virtual reality: Interface, application, and design</em> (2.ª ed.). Morgan Kaufmann.</p>
@@ -1647,7 +1763,7 @@
     <div id="google_translate_element"></div>
 
     <!-- Interactividad de la página (pestañas, tema, traductor, etc.) -->
-    <script src="js/principal.js?v=202611041330"></script>
+    <script src="js/principal.js?v=202611261020"></script>
 
     <!-- ===== PERRITO 3D: se construye con figuras básicas de Three.js ===== -->
     <script type="module">

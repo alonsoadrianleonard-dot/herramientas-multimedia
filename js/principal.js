@@ -274,3 +274,167 @@ if (letraHimno && videoHimno) {
     api.src = 'https://www.youtube.com/iframe_api';
     document.head.appendChild(api);
 }
+
+/* ============ UNIDAD 3: CARRUSEL Y TAREAS ============
+   El carrusel enseña las 3 tareas; «Ver tarea» abre su tarjeta debajo con su
+   fondo: 1 textura (se puede cambiar), 2 ondas que se mueven y suenan con la
+   Web Audio API, 3 piso de RV y marcas de visor de RA que se inclinan con el mouse. */
+const carrusel = document.querySelector('.carrusel');
+if (carrusel) {
+    const pista = carrusel.querySelector('.car-pista');
+    const puntos = [...carrusel.querySelectorAll('.car-puntos button')];
+    const total = puntos.length;
+    let indice = 0;
+
+    function irA(n) {
+        indice = (n + total) % total;
+        pista.style.transform = `translateX(-${indice * 100}%)`;
+        puntos.forEach((p, k) => {
+            p.classList.toggle('activo', k === indice);
+            p.setAttribute('aria-selected', k === indice);
+        });
+        carrusel.querySelectorAll('.car-slide').forEach((s, k) => s.setAttribute('aria-hidden', k !== indice));
+    }
+    carrusel.querySelector('.car-prev').addEventListener('click', () => irA(indice - 1));
+    carrusel.querySelector('.car-next').addEventListener('click', () => irA(indice + 1));
+    puntos.forEach((p, k) => p.addEventListener('click', () => irA(k)));
+    carrusel.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') irA(indice - 1);
+        if (e.key === 'ArrowRight') irA(indice + 1);
+    });
+    // Deslizar con el dedo en el celular
+    let inicioX = null;
+    carrusel.addEventListener('touchstart', (e) => { inicioX = e.touches[0].clientX; }, { passive: true });
+    carrusel.addEventListener('touchend', (e) => {
+        if (inicioX === null) return;
+        const dx = e.changedTouches[0].clientX - inicioX;
+        if (Math.abs(dx) > 40) irA(indice + (dx < 0 ? 1 : -1));
+        inicioX = null;
+    });
+    irA(0);
+
+    // Abrir una tarea (desde el carrusel o desde el submenú)
+    function abrirTarea(n) {
+        document.querySelectorAll('.tarea').forEach((t) => { t.hidden = t.id !== `u3-tarea${n}`; });
+        irA(n - 1);
+        if (n !== 2) detenerSonido();
+        const tarea = document.getElementById(`u3-tarea${n}`);
+        requestAnimationFrame(() => tarea.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+    }
+    document.querySelectorAll('[data-tarea]').forEach((b) => {
+        b.addEventListener('click', (e) => { e.preventDefault(); abrirTarea(Number(b.dataset.tarea)); });
+    });
+
+    /* --- Tarea 1: cambiar la textura del fondo --- */
+    const fondoTextura = document.querySelector('#u3-tarea1 .tarea-fondo');
+    document.querySelectorAll('[data-textura]').forEach((b) => {
+        b.addEventListener('click', () => {
+            fondoTextura.className = `tarea-fondo textura-${b.dataset.textura}`;
+            document.querySelectorAll('[data-textura]').forEach((o) => o.classList.toggle('activo', o === b));
+        });
+    });
+
+    /* --- Tarea 2: ondas en movimiento y un acorde generado con la Web Audio API --- */
+    const lienzo = document.querySelector('#u3-tarea2 .ondas');
+    const botonSonido = document.querySelector('.sonido-btn');
+    const pocoMovimiento = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let audio = null;           // { ctx, analizador, datos, salida }
+
+    function iniciarSonido() {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const salida = ctx.createGain();
+        salida.gain.value = 0;
+        salida.gain.linearRampToValueAtTime(0.08, ctx.currentTime + 1.5);     // entra suave
+        const filtro = ctx.createBiquadFilter();
+        filtro.type = 'lowpass';
+        filtro.frequency.value = 900;
+        const analizador = ctx.createAnalyser();
+        analizador.fftSize = 256;
+        // Acorde de Do mayor (Do, Mi, Sol) con un trémolo lento para que «respire»
+        [261.63, 329.63, 392.0].forEach((f, k) => {
+            const osc = ctx.createOscillator();
+            osc.type = k === 0 ? 'triangle' : 'sine';
+            osc.frequency.value = f;
+            const volumen = ctx.createGain();
+            volumen.gain.value = 0.5;
+            const lfo = ctx.createOscillator();
+            lfo.frequency.value = 0.15 + k * 0.07;
+            const lfoGanancia = ctx.createGain();
+            lfoGanancia.gain.value = 0.35;
+            lfo.connect(lfoGanancia).connect(volumen.gain);
+            osc.connect(volumen).connect(filtro);
+            osc.start(); lfo.start();
+        });
+        filtro.connect(salida).connect(analizador).connect(ctx.destination);
+        audio = { ctx, analizador, datos: new Uint8Array(analizador.frequencyBinCount), salida };
+        botonSonido.setAttribute('aria-pressed', 'true');
+        botonSonido.innerHTML = '&#10073;&#10073; Apagar el sonido';
+    }
+
+    function detenerSonido() {
+        if (!audio) return;
+        const { ctx, salida } = audio;
+        salida.gain.linearRampToValueAtTime(0, ctx.currentTime + 0.4);
+        setTimeout(() => ctx.close(), 450);
+        audio = null;
+        botonSonido.setAttribute('aria-pressed', 'false');
+        botonSonido.innerHTML = '&#9835; Activar el sonido del fondo';
+    }
+    botonSonido.addEventListener('click', () => (audio ? detenerSonido() : iniciarSonido()));
+
+    function nivelDeSonido() {
+        if (!audio) return 0;
+        audio.analizador.getByteFrequencyData(audio.datos);
+        let suma = 0;
+        for (const v of audio.datos) suma += v;
+        return suma / audio.datos.length / 255;          // 0 = silencio, 1 = muy fuerte
+    }
+
+    const pincel = lienzo.getContext('2d');
+    let tiempo = 0;
+    function dibujarOndas() {
+        const tarea = lienzo.parentElement;
+        if (!tarea.hidden && tarea.offsetParent !== null) {
+            const w = lienzo.clientWidth, h = lienzo.clientHeight;
+            if (lienzo.width !== w || lienzo.height !== h) { lienzo.width = w; lienzo.height = h; }
+            pincel.clearRect(0, 0, w, h);
+            const fuerza = 1 + nivelDeSonido() * 6;
+            const colores = ['rgba(126, 232, 250, 0.55)', 'rgba(238, 192, 198, 0.45)', 'rgba(160, 140, 255, 0.4)', 'rgba(126, 250, 190, 0.35)'];
+            colores.forEach((color, k) => {
+                pincel.beginPath();
+                for (let x = 0; x <= w; x += 8) {
+                    const y = 50 + k * 34                     // las ondas van en la franja de arriba, que no tapa el texto
+                        + Math.sin(x * (0.006 + k * 0.002) + tiempo * (0.9 + k * 0.3)) * 22 * fuerza
+                        + Math.sin(x * 0.017 - tiempo * 1.7 + k) * 8 * fuerza;
+                    if (x === 0) pincel.moveTo(x, y); else pincel.lineTo(x, y);
+                }
+                pincel.lineTo(w, h); pincel.lineTo(0, h); pincel.closePath();
+                pincel.fillStyle = color;
+                pincel.fill();
+            });
+            if (!pocoMovimiento) tiempo += 0.016;
+        }
+        requestAnimationFrame(dibujarOndas);
+    }
+    requestAnimationFrame(dibujarOndas);
+
+    // Si cambias de pestaña del menú, el sonido se apaga
+    document.querySelectorAll('.tab-btn').forEach((b) => b.addEventListener('click', () => {
+        if (b.dataset.tab !== 'UNIDAD3') detenerSonido();
+    }));
+
+    /* --- Tarea 3: el piso de RV y el cubo se inclinan siguiendo al mouse --- */
+    const tareaXR = document.getElementById('u3-tarea3');
+    const fondoXR = tareaXR.querySelector('.fondo-xr');
+    tareaXR.addEventListener('mousemove', (e) => {
+        const r = tareaXR.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;     // -0.5 a 0.5
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        fondoXR.style.setProperty('--rx', `${(-y * 10).toFixed(2)}deg`);
+        fondoXR.style.setProperty('--ry', `${(x * 12).toFixed(2)}deg`);
+    });
+    tareaXR.addEventListener('mouseleave', () => {
+        fondoXR.style.setProperty('--rx', '0deg');
+        fondoXR.style.setProperty('--ry', '0deg');
+    });
+}
