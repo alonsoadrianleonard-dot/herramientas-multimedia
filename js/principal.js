@@ -79,21 +79,226 @@ tabButtons.forEach((btn) => {
 });
 document.body.dataset.tema = document.querySelector('.tab-btn.active')?.dataset.tab || 'INICIO';
 
-/* ============ SUBMENÚ: salta al tema dentro de la unidad ============ */
-document.querySelectorAll('.sub-link').forEach((link) => {
-    link.addEventListener('click', (e) => {
-        e.preventDefault();
-        const tabBtn = document.querySelector(`.tab-btn[data-tab="${link.dataset.tab}"]`);
-        if (!tabBtn.classList.contains('active')) tabBtn.click();
-        document.getElementById(link.dataset.target).scrollIntoView({ behavior: 'smooth', block: 'start' });
+/* ============ SUBTEMAS: CARRUSEL, PESTAÑAS, MENÚ Y MIGAS ============
+   Cada unidad ya no es un pergamino: cada subtema (.subtema) es una pestaña y solo
+   se ve uno a la vez. Arriba de los subtemas hay un carrusel que avanza solo y
+   muestra todos los subtemas de la unidad; tocar una tarjeta abre ese subtema.
+   El encabezado muestra en qué unidad y subtema estás, y el menú lateral marca
+   el subtema abierto. La dirección (#u2-22) se actualiza para poder compartirla. */
+const NOMBRES_UNIDAD = {
+    INICIO: 'Inicio',
+    UNIDAD1: 'Unidad 1 · ¿Qué es la multimedia?',
+    UNIDAD2: 'Unidad 2 · Realidad aumentada',
+    UNIDAD3: 'Unidad 3 · Multimedia en la informática',
+    REFERENCIAS: 'Referencias',
+};
+const migaUnidad = document.querySelector('.migas-unidad');
+const migaSubtema = document.querySelector('.migas-subtema');
+const pocoMovimientoGlobal = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const subtemaAbierto = {};                   // último subtema abierto de cada unidad
+const hashInicial = location.hash;            // se guarda antes de armar las pestañas
+
+function textoSubtema(st) {
+    // «2.2 Entornos virtuales» o «Tarea 3 · RA, RV y entorno virtual»
+    return st.dataset.num.startsWith('Tarea') ? `${st.dataset.num} · ${st.dataset.corto}` : `${st.dataset.num} ${st.dataset.corto}`;
+}
+
+function actualizarMigas() {
+    const unidad = document.querySelector('.tab-panel.active');
+    if (!unidad || !migaUnidad) return;
+    migaUnidad.textContent = NOMBRES_UNIDAD[unidad.id] || unidad.id;
+    const st = unidad.querySelector('.subtema:not([hidden])');
+    migaSubtema.textContent = st ? textoSubtema(st) : '';
+    migaSubtema.hidden = !st;
+    document.querySelector('.migas-sep').hidden = !st;
+}
+
+function abrirSubtema(st, { desplazar = true, cambiarHash = true } = {}) {
+    const unidad = st.closest('.tab-panel');
+    unidad.querySelectorAll('.subtema').forEach((s) => { s.hidden = s !== st; });
+    unidad.querySelectorAll('.sub-pestanas [role="tab"]').forEach((b) => {
+        const si = b.dataset.subtema === st.id;
+        b.setAttribute('aria-selected', si);
+        b.tabIndex = si ? 0 : -1;
     });
+    unidad.querySelectorAll('.car-tarjeta').forEach((t) => t.classList.toggle('actual', t.dataset.subtema === st.id));
+    document.querySelectorAll('.sub-link').forEach((l) => l.classList.toggle('activo', l.dataset.target === st.id));
+    subtemaAbierto[unidad.id] = st.id;
+    st.classList.remove('entrando'); void st.offsetWidth; st.classList.add('entrando');
+    if (cambiarHash) history.replaceState(null, '', `#${st.id}`);
+    actualizarMigas();
+    document.dispatchEvent(new CustomEvent('subtema', { detail: st.id }));
+    if (desplazar) {
+        const pestanas = unidad.querySelector('.sub-pestanas');
+        (pestanas || st).scrollIntoView({ behavior: pocoMovimientoGlobal ? 'auto' : 'smooth', block: 'start' });
+    }
+}
+
+function abrirUnidad(id) {
+    const btn = document.querySelector(`.tab-btn[data-tab="${id}"]`);
+    if (btn && !btn.classList.contains('active')) btn.click();
+}
+
+// Abre la unidad y el subtema donde está un elemento (sirve para #u2-modelo, #u3-tarea3, etc.)
+function irAElemento(id, desplazar = true) {
+    const el = document.getElementById(id);
+    if (!el) return false;
+    const unidad = el.closest('.tab-panel');
+    if (unidad) abrirUnidad(unidad.id);
+    const st = el.classList.contains('subtema') ? el : el.closest('.subtema');
+    if (st) abrirSubtema(st, { desplazar: desplazar && st === el });
+    if (desplazar && st !== el) requestAnimationFrame(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+    return true;
+}
+
+// Construye el carrusel, las pestañas y los botones «anterior / siguiente» de cada unidad
+document.querySelectorAll('.tab-panel').forEach((unidad) => {
+    const subtemas = [...unidad.querySelectorAll('.subtema')];
+    if (!subtemas.length) return;
+    const carril = unidad.querySelector('.sub-carrusel');
+    const pestanas = unidad.querySelector('.sub-pestanas');
+
+    // Pestañas
+    subtemas.forEach((st, k) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.setAttribute('role', 'tab');
+        b.dataset.subtema = st.id;
+        b.setAttribute('aria-controls', st.id);
+        b.innerHTML = `<b>${st.dataset.num}</b> ${st.dataset.corto}`;
+        b.addEventListener('click', () => abrirSubtema(st));
+        pestanas.appendChild(b);
+        st.setAttribute('role', 'tabpanel');
+        // Botones para pasar al subtema anterior y al siguiente
+        const nav = document.createElement('nav');
+        nav.className = 'sub-nav';
+        nav.setAttribute('aria-label', 'Cambiar de subtema');
+        const ant = subtemas[k - 1], sig = subtemas[k + 1];
+        if (ant) nav.innerHTML += `<button type="button" class="sub-ant" data-ir="${ant.id}">&#8592; ${textoSubtema(ant)}</button>`;
+        if (sig) nav.innerHTML += `<button type="button" class="sub-sig" data-ir="${sig.id}">${textoSubtema(sig)} &#8594;</button>`;
+        nav.querySelectorAll('button').forEach((x) => x.addEventListener('click', () => abrirSubtema(document.getElementById(x.dataset.ir))));
+        st.appendChild(nav);
+    });
+    // Flechas del teclado entre pestañas
+    pestanas.addEventListener('keydown', (e) => {
+        if (!['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
+        const tabs = [...pestanas.querySelectorAll('[role="tab"]')];
+        const k = tabs.indexOf(document.activeElement);
+        const n = tabs[(k + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length];
+        n.focus(); n.click();
+    });
+
+    // Carrusel que avanza solo: las tarjetas se repiten dos veces para que el giro no tenga fin
+    const pista = document.createElement('div');
+    pista.className = 'car-pista-continua';
+    const tarjeta = (st) => `<button type="button" class="car-tarjeta" data-subtema="${st.id}">
+        <span class="car-img" style="background-image:url('${st.dataset.img}')"></span>
+        <span class="car-texto"><b>${st.dataset.num}</b><strong>${st.dataset.corto}</strong><small>${st.dataset.resumen}</small></span></button>`;
+    pista.innerHTML = subtemas.map(tarjeta).join('') + subtemas.map(tarjeta).join('');
+    pista.querySelectorAll('.car-tarjeta').forEach((t, k) => {
+        if (k >= subtemas.length) { t.setAttribute('aria-hidden', 'true'); t.tabIndex = -1; }
+        t.addEventListener('click', () => abrirSubtema(document.getElementById(t.dataset.subtema)));
+    });
+    carril.innerHTML = `<button type="button" class="car-flecha car-prev" aria-label="Subtema anterior">&#8249;</button>
+        <div class="car-ventana-continua"></div>
+        <button type="button" class="car-flecha car-next" aria-label="Subtema siguiente">&#8250;</button>
+        <button type="button" class="car-pausa" aria-pressed="false" aria-label="Pausar el carrusel">&#10073;&#10073;</button>`;
+    carril.querySelector('.car-ventana-continua').appendChild(pista);
+
+    let x = 0, pausado = false, encima = false, ultimo = performance.now(), empuje = 0;
+    const VEL = 38;                                     // píxeles por segundo
+    function mitad() { return pista.scrollWidth / 2; }
+    function anchoTarjeta() { const t = pista.querySelector('.car-tarjeta'); return t ? t.offsetWidth + 16 : 300; }
+    function paso(ahora) {
+        const dt = Math.min(0.05, (ahora - ultimo) / 1000); ultimo = ahora;
+        if (unidad.classList.contains('active')) {
+            if (!pausado && !encima && !pocoMovimientoGlobal) x += VEL * dt;
+            if (empuje) { const d = empuje * Math.min(1, dt * 8); x += d; empuje -= d; if (Math.abs(empuje) < 0.5) { x += empuje; empuje = 0; } }
+            const m = mitad();
+            if (m > 0) x = ((x % m) + m) % m;
+            pista.style.transform = `translateX(${-x}px)`;
+        }
+        requestAnimationFrame(paso);
+    }
+    requestAnimationFrame(paso);
+    carril.addEventListener('mouseenter', () => { encima = true; });
+    carril.addEventListener('mouseleave', () => { encima = false; });
+    carril.addEventListener('focusin', () => { encima = true; });
+    carril.addEventListener('focusout', () => { encima = false; });
+    carril.querySelector('.car-prev').addEventListener('click', () => { empuje -= anchoTarjeta(); });
+    carril.querySelector('.car-next').addEventListener('click', () => { empuje += anchoTarjeta(); });
+    const pausa = carril.querySelector('.car-pausa');
+    pausa.addEventListener('click', () => {
+        pausado = !pausado;
+        pausa.setAttribute('aria-pressed', pausado);
+        pausa.innerHTML = pausado ? '&#9654;' : '&#10073;&#10073;';
+        pausa.setAttribute('aria-label', pausado ? 'Reanudar el carrusel' : 'Pausar el carrusel');
+    });
+    // Deslizar con el dedo
+    let toqueX = null;
+    carril.addEventListener('touchstart', (e) => { toqueX = e.touches[0].clientX; encima = true; }, { passive: true });
+    carril.addEventListener('touchmove', (e) => { if (toqueX !== null) { x -= e.touches[0].clientX - toqueX; toqueX = e.touches[0].clientX; } }, { passive: true });
+    carril.addEventListener('touchend', () => { toqueX = null; setTimeout(() => { encima = false; }, 1500); });
+
+    abrirSubtema(subtemas[0], { desplazar: false, cambiarHash: false });
 });
 
-/* "Ver el perrito 3D ↓": baja suavemente hasta el modelo */
-document.querySelectorAll('.model-jump').forEach((link) => {
-    link.addEventListener('click', (e) => {
-        e.preventDefault();
-        document.getElementById('u2-modelo').scrollIntoView({ behavior: 'smooth', block: 'start' });
+// Al cambiar de unidad, se vuelve a mostrar su último subtema y se actualizan las migas
+tabButtons.forEach((btn) => btn.addEventListener('click', () => {
+    const unidad = document.getElementById(btn.dataset.tab);
+    const id = subtemaAbierto[unidad.id];
+    if (id) abrirSubtema(document.getElementById(id), { desplazar: false });
+    else history.replaceState(null, '', ' ');
+    actualizarMigas();
+    window.scrollTo({ top: 0 });
+}));
+
+// Menú lateral y enlaces internos (#u1-12, #u2-modelo…): abren la unidad y el subtema correctos
+document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    const id = (a.dataset.target || a.getAttribute('href').slice(1));
+    if (id && irAElemento(id)) e.preventDefault();
+});
+document.querySelectorAll('.model-jump').forEach((link) => link.setAttribute('href', '#u2-modelo'));
+
+// Si la página se abre con una dirección como …/#u2-22, se abre ese subtema
+if (hashInicial.length > 1) irAElemento(decodeURIComponent(hashInicial.slice(1)), false);
+addEventListener('hashchange', () => { if (location.hash.length > 1) irAElemento(decodeURIComponent(location.hash.slice(1))); });
+actualizarMigas();
+
+/* ============ VISOR DE IMÁGENES: toca una foto de la galería para verla en grande ============ */
+const visor = document.createElement('div');
+visor.className = 'visor-img modal-hidden';
+visor.innerHTML = '<figure><img alt=""><figcaption></figcaption></figure><button type="button" class="visor-cerrar" aria-label="Cerrar">&times;</button>';
+document.body.appendChild(visor);
+document.addEventListener('click', (e) => {
+    const fig = e.target.closest('.galeria figure');
+    if (fig) {
+        const img = fig.querySelector('img');
+        visor.querySelector('img').src = img.src;
+        visor.querySelector('img').alt = img.alt;
+        visor.querySelector('figcaption').innerHTML = fig.querySelector('figcaption').innerHTML;
+        visor.classList.remove('modal-hidden');
+        return;
+    }
+    if (e.target === visor || e.target.closest('.visor-cerrar')) visor.classList.add('modal-hidden');
+});
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') visor.classList.add('modal-hidden'); });
+
+/* ============ PONTE A PRUEBA: preguntas con respuesta inmediata ============ */
+document.querySelectorAll('.pregunta').forEach((q) => {
+    const correcta = Number(q.dataset.correcta);
+    const retro = q.querySelector('.retro');
+    q.querySelectorAll('.opciones button').forEach((b, k) => {
+        b.addEventListener('click', () => {
+            q.querySelectorAll('.opciones button').forEach((o, j) => {
+                o.classList.toggle('bien', j === correcta && k === correcta);
+                o.classList.toggle('mal', j === k && k !== correcta);
+            });
+            retro.textContent = k === correcta ? '¡Correcto! ' + (q.dataset.explica || '') : 'Casi. Inténtalo otra vez.';
+            retro.className = 'retro ' + (k === correcta ? 'bien' : 'mal');
+        });
     });
 });
 
@@ -275,58 +480,14 @@ if (letraHimno && videoHimno) {
     document.head.appendChild(api);
 }
 
-/* ============ UNIDAD 3: CARRUSEL Y TAREAS ============
-   El carrusel enseña las 3 tareas; «Ver tarea» abre su tarjeta debajo con su
-   fondo: 1 textura (se puede cambiar), 2 ondas que se mueven y suenan con la
-   Web Audio API, 3 piso de RV y marcas de visor de RA que se inclinan con el mouse. */
-const carrusel = document.querySelector('.carrusel');
-if (carrusel) {
-    const pista = carrusel.querySelector('.car-pista');
-    const puntos = [...carrusel.querySelectorAll('.car-puntos button')];
-    const total = puntos.length;
-    let indice = 0;
-
-    function irA(n) {
-        indice = (n + total) % total;
-        pista.style.transform = `translateX(-${indice * 100}%)`;
-        puntos.forEach((p, k) => {
-            p.classList.toggle('activo', k === indice);
-            p.setAttribute('aria-selected', k === indice);
-        });
-        carrusel.querySelectorAll('.car-slide').forEach((s, k) => s.setAttribute('aria-hidden', k !== indice));
-    }
-    carrusel.querySelector('.car-prev').addEventListener('click', () => irA(indice - 1));
-    carrusel.querySelector('.car-next').addEventListener('click', () => irA(indice + 1));
-    puntos.forEach((p, k) => p.addEventListener('click', () => irA(k)));
-    carrusel.addEventListener('keydown', (e) => {
-        if (e.key === 'ArrowLeft') irA(indice - 1);
-        if (e.key === 'ArrowRight') irA(indice + 1);
-    });
-    // Deslizar con el dedo en el celular
-    let inicioX = null;
-    carrusel.addEventListener('touchstart', (e) => { inicioX = e.touches[0].clientX; }, { passive: true });
-    carrusel.addEventListener('touchend', (e) => {
-        if (inicioX === null) return;
-        const dx = e.changedTouches[0].clientX - inicioX;
-        if (Math.abs(dx) > 40) irA(indice + (dx < 0 ? 1 : -1));
-        inicioX = null;
-    });
-    irA(0);
-
-    // Abrir una tarea (desde el carrusel o desde el submenú)
-    function abrirTarea(n) {
-        document.querySelectorAll('.tarea').forEach((t) => { t.hidden = t.id !== `u3-tarea${n}`; });
-        irA(n - 1);
-        if (n !== 2) detenerSonido();
-        const tarea = document.getElementById(`u3-tarea${n}`);
-        requestAnimationFrame(() => tarea.scrollIntoView({ behavior: 'smooth', block: 'start' }));
-    }
-    document.querySelectorAll('[data-tarea]').forEach((b) => {
-        b.addEventListener('click', (e) => { e.preventDefault(); abrirTarea(Number(b.dataset.tarea)); });
-    });
-
+/* ============ UNIDAD 3: LOS FONDOS DE LAS TAREAS ============
+   Tarea 1: textura que se puede cambiar. Tarea 2: ondas que se mueven y suenan con
+   la Web Audio API. Tarea 3 (tercer subtema): piso de RV y marcas de visor de RA que
+   se inclinan con el mouse y reaccionan a cada clic con ondas y partículas. */
+const tareaTextura = document.getElementById('u3-tarea1');
+if (tareaTextura) {
     /* --- Tarea 1: cambiar la textura del fondo --- */
-    const fondoTextura = document.querySelector('#u3-tarea1 .tarea-fondo');
+    const fondoTextura = tareaTextura.querySelector('.tarea-fondo');
     document.querySelectorAll('[data-textura]').forEach((b) => {
         b.addEventListener('click', () => {
             fondoTextura.className = `tarea-fondo textura-${b.dataset.textura}`;
@@ -337,7 +498,6 @@ if (carrusel) {
     /* --- Tarea 2: ondas en movimiento y un acorde generado con la Web Audio API --- */
     const lienzo = document.querySelector('#u3-tarea2 .ondas');
     const botonSonido = document.querySelector('.sonido-btn');
-    const pocoMovimiento = matchMedia('(prefers-reduced-motion: reduce)').matches;
     let audio = null;           // { ctx, analizador, datos, salida }
 
     function iniciarSonido() {
@@ -381,6 +541,11 @@ if (carrusel) {
         botonSonido.innerHTML = '&#9835; Activar el sonido del fondo';
     }
     botonSonido.addEventListener('click', () => (audio ? detenerSonido() : iniciarSonido()));
+    // El sonido se apaga al salir de la tarea 2 o de la unidad
+    document.addEventListener('subtema', (e) => { if (e.detail !== 'u3-tarea2') detenerSonido(); });
+    document.querySelectorAll('.tab-btn').forEach((b) => b.addEventListener('click', () => {
+        if (b.dataset.tab !== 'UNIDAD3') detenerSonido();
+    }));
 
     function nivelDeSonido() {
         if (!audio) return 0;
@@ -393,8 +558,7 @@ if (carrusel) {
     const pincel = lienzo.getContext('2d');
     let tiempo = 0;
     function dibujarOndas() {
-        const tarea = lienzo.parentElement;
-        if (!tarea.hidden && tarea.offsetParent !== null) {
+        if (lienzo.offsetParent !== null) {
             const w = lienzo.clientWidth, h = lienzo.clientHeight;
             if (lienzo.width !== w || lienzo.height !== h) { lienzo.width = w; lienzo.height = h; }
             pincel.clearRect(0, 0, w, h);
@@ -412,18 +576,13 @@ if (carrusel) {
                 pincel.fillStyle = color;
                 pincel.fill();
             });
-            if (!pocoMovimiento) tiempo += 0.016;
+            if (!pocoMovimientoGlobal) tiempo += 0.016;
         }
         requestAnimationFrame(dibujarOndas);
     }
     requestAnimationFrame(dibujarOndas);
 
-    // Si cambias de pestaña del menú, el sonido se apaga
-    document.querySelectorAll('.tab-btn').forEach((b) => b.addEventListener('click', () => {
-        if (b.dataset.tab !== 'UNIDAD3') detenerSonido();
-    }));
-
-    /* --- Tarea 3: el piso de RV y el cubo se inclinan siguiendo al mouse --- */
+    /* --- Tarea 3: el fondo se inclina con el mouse y reacciona a los clics --- */
     const tareaXR = document.getElementById('u3-tarea3');
     const fondoXR = tareaXR.querySelector('.fondo-xr');
     tareaXR.addEventListener('mousemove', (e) => {
@@ -437,4 +596,59 @@ if (carrusel) {
         fondoXR.style.setProperty('--rx', '0deg');
         fondoXR.style.setProperty('--ry', '0deg');
     });
+
+    // Cada clic «ancla» un objeto como en una app de RA: ondas que se expanden, chispas y un rombo
+    const capa = fondoXR.querySelector('.xr-clics');
+    const lapiz = capa.getContext('2d');
+    const efectos = [];
+    const COLORES_XR = ['0, 240, 255', '255, 95, 210', '160, 140, 255'];
+    tareaXR.addEventListener('click', (e) => {
+        const r = capa.getBoundingClientRect();
+        const x = e.clientX - r.left, y = e.clientY - r.top;
+        const color = COLORES_XR[efectos.length % COLORES_XR.length];
+        efectos.push({ tipo: 'onda', x, y, t: 0, color });
+        efectos.push({ tipo: 'ancla', x, y, t: 0, color });
+        for (let k = 0; k < 18; k++) {
+            const ang = Math.random() * Math.PI * 2, v = 60 + Math.random() * 160;
+            efectos.push({ tipo: 'chispa', x, y, vx: Math.cos(ang) * v, vy: Math.sin(ang) * v, t: 0, color });
+        }
+        fondoXR.classList.remove('pulso-clic'); void fondoXR.offsetWidth; fondoXR.classList.add('pulso-clic');
+    });
+    let antes = performance.now();
+    function dibujarClics(ahora) {
+        const dt = Math.min(0.05, (ahora - antes) / 1000); antes = ahora;
+        if (capa.offsetParent !== null) {
+            const w = capa.clientWidth, h = capa.clientHeight;
+            if (capa.width !== w || capa.height !== h) { capa.width = w; capa.height = h; }
+            lapiz.clearRect(0, 0, w, h);
+            for (let i = efectos.length - 1; i >= 0; i--) {
+                const f = efectos[i];
+                f.t += dt;
+                if (f.tipo === 'onda') {
+                    const vida = 1.6, p = f.t / vida;
+                    for (const extra of [0, 0.25]) {
+                        const q = p - extra; if (q <= 0 || q >= 1) continue;
+                        lapiz.beginPath(); lapiz.arc(f.x, f.y, 20 + q * 520, 0, Math.PI * 2);
+                        lapiz.strokeStyle = `rgba(${f.color}, ${0.8 * (1 - q)})`; lapiz.lineWidth = 3; lapiz.stroke();
+                    }
+                    if (p >= 1.25) efectos.splice(i, 1);
+                } else if (f.tipo === 'chispa') {
+                    f.x += f.vx * dt; f.y += f.vy * dt; f.vy += 120 * dt;
+                    const a = 1 - f.t / 1.2;
+                    if (a <= 0) { efectos.splice(i, 1); continue; }
+                    lapiz.fillStyle = `rgba(${f.color}, ${a})`;
+                    lapiz.fillRect(f.x - 2, f.y - 2, 4, 4);
+                } else {
+                    const a = 1 - f.t / 2.5;
+                    if (a <= 0) { efectos.splice(i, 1); continue; }
+                    const s = 14 + Math.sin(f.t * 6) * 3;
+                    lapiz.save(); lapiz.translate(f.x, f.y); lapiz.rotate(Math.PI / 4 + f.t);
+                    lapiz.strokeStyle = `rgba(${f.color}, ${a})`; lapiz.lineWidth = 2; lapiz.strokeRect(-s / 2, -s / 2, s, s);
+                    lapiz.restore();
+                }
+            }
+        }
+        requestAnimationFrame(dibujarClics);
+    }
+    requestAnimationFrame(dibujarClics);
 }

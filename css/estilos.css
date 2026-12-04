@@ -1160,3 +1160,141 @@ body.dark-mode #ENTORNO h2 { color: transparent; background: linear-gradient(90d
     .vista-sonido span, .vista-xr::before, .vista-xr i, .xr-piso, .xr-cubo, .xr-mira { animation: none; }
     .car-pista { transition: none; }
 }
+
+/* =====================================================================
+   SUBTEMAS EN PESTAÑAS, CARRUSEL CONTINUO Y MIGAS DEL ENCABEZADO
+   (el comportamiento está en principal.js, «SUBTEMAS: CARRUSEL, PESTAÑAS…»)
+   ===================================================================== */
+
+/* --- Encabezado un poco más grande y con las migas (unidad › subtema) --- */
+.site-header { padding: 14px 24px; }
+.logo { height: 62px; width: 75px; }
+.header-content h1 { font-size: 1.6rem; }
+.header-content h2 { font-size: 1.05rem; }
+.migas { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 7px; font-size: 0.92rem; font-weight: bold; }
+.migas span { padding: 3px 12px; border-radius: 999px; background: rgba(255, 255, 255, 0.14); color: #fff; }
+.migas .migas-sep { background: none; padding: 0; opacity: 0.7; font-size: 1.1rem; }
+.migas .migas-subtema { background: var(--tema, var(--accent)); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25); }
+.migas [hidden] { display: none; }
+
+/* --- El menú marca el subtema abierto --- */
+.sidebar .sub-link.activo { background-color: var(--c, var(--accent)); color: #fff; font-weight: bold; }
+.sidebar .tab-btn[data-tab="UNIDAD1"] + .submenu { --c: #e0601b; }
+.sidebar .tab-btn[data-tab="UNIDAD2"] + .submenu { --c: #0a8f9c; }
+.sidebar .tab-btn[data-tab="UNIDAD3"] + .submenu { --c: #2e8b4f; }
+
+/* --- Carrusel que avanza solo --- */
+.sub-carrusel { position: relative; margin: 18px 0 14px; }
+.car-ventana-continua { overflow: hidden; border-radius: 14px; padding: 10px 0;
+                        -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+                        mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.car-pista-continua { display: flex; gap: 16px; width: max-content; will-change: transform; }
+.car-tarjeta { flex: 0 0 250px; display: flex; flex-direction: column; padding: 0; overflow: hidden; text-align: left; cursor: pointer;
+               border-radius: 14px; border: 2px solid transparent; background: var(--card-bg); color: var(--text); font: inherit;
+               box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14); transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s; }
+.car-tarjeta:hover, .car-tarjeta:focus-visible { transform: translateY(-4px) scale(1.02); box-shadow: 0 12px 26px rgba(0, 0, 0, 0.22); }
+.car-tarjeta.actual { border-color: var(--tema, var(--accent)); }
+.car-img { display: block; height: 120px; background-size: cover; background-position: center; }
+.car-texto { display: flex; flex-direction: column; gap: 3px; padding: 10px 14px 14px; }
+.car-texto b { font-size: 0.78rem; color: var(--tema, var(--accent)); text-transform: uppercase; letter-spacing: 0.5px; }
+.car-texto strong { font-size: 1rem; line-height: 1.25; }
+.car-texto small { font-size: 0.8rem; color: var(--muted-text); line-height: 1.35; }
+.car-tarjeta.actual .car-texto b::after { content: " · abierto"; }
+.sub-carrusel .car-flecha { top: 50%; transform: translateY(-50%); }
+.sub-carrusel .car-prev { left: -10px; }
+.sub-carrusel .car-next { right: -10px; }
+.car-pausa { position: absolute; right: 18px; top: 16px; z-index: 2; width: 30px; height: 30px; border-radius: 50%; border: 0;
+             cursor: pointer; font-size: 0.75rem; background: rgba(0, 0, 0, 0.55); color: #fff; }
+
+/* --- Pestañas de los subtemas: se quedan pegadas abajo del encabezado --- */
+.sub-pestanas { position: sticky; top: var(--header-h, 96px); z-index: 50; display: flex; gap: 8px; overflow-x: auto;
+                margin: 0 -24px 18px; padding: 10px 24px; background: color-mix(in srgb, var(--card-bg) 94%, transparent);
+                backdrop-filter: blur(6px); border-bottom: 2px solid rgba(var(--tema-rgb, 26, 95, 164), 0.25); scrollbar-width: thin; }
+.sub-pestanas button { flex: 0 0 auto; padding: 8px 16px; border-radius: 999px; cursor: pointer; font: inherit; font-size: 0.9rem;
+                       border: 2px solid var(--tema, var(--accent)); background: transparent; color: var(--text); white-space: nowrap;
+                       transition: background 0.2s, color 0.2s, transform 0.2s; }
+.sub-pestanas button b { color: var(--tema, var(--accent)); margin-right: 4px; }
+.sub-pestanas button:hover { transform: translateY(-2px); }
+.sub-pestanas button[aria-selected="true"] { background: var(--tema, var(--accent)); color: #fff; font-weight: bold; }
+.sub-pestanas button[aria-selected="true"] b { color: #fff; }
+
+/* --- Cada subtema --- */
+.subtema[hidden] { display: none; }
+.subtema { scroll-margin-top: calc(var(--header-h, 96px) + 70px); }
+.subtema.entrando { animation: entraSubtema 0.45s ease; }
+@keyframes entraSubtema { from { opacity: 0; transform: translateX(26px); } to { opacity: 1; transform: none; } }
+.subtema-titulo { font-size: 1.35rem; margin-top: 4px; }
+.sub-nav { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 30px 0 6px; padding-top: 16px;
+           border-top: 1px solid var(--border); }
+.sub-nav button { padding: 10px 16px; border-radius: 10px; cursor: pointer; font: inherit; font-size: 0.92rem; font-weight: bold;
+                  border: 0; background: rgba(var(--tema-rgb, 26, 95, 164), 0.12); color: var(--text); }
+.sub-nav button:hover { background: var(--tema, var(--accent)); color: #fff; }
+.sub-nav .sub-sig { margin-left: auto; }
+
+/* --- Para saber más, galería y preguntas --- */
+.saber-mas { margin: 26px 0 10px; padding: 20px 22px; border-radius: 14px; border-left: 6px solid var(--tema, var(--accent));
+             background: rgba(var(--tema-rgb, 26, 95, 164), 0.06); }
+.saber-mas > h4 { margin-top: 0; }
+.galeria { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin: 16px 0; }
+.galeria figure { margin: 0; border-radius: 12px; overflow: hidden; background: var(--card-bg); cursor: zoom-in;
+                  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15); transition: transform 0.25s, box-shadow 0.25s; }
+.galeria figure:hover { transform: translateY(-4px); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25); }
+.tab-panel .galeria img { display: block; width: 100%; height: 160px; object-fit: cover; margin: 0; border-radius: 0; max-width: none; }
+.galeria figcaption { padding: 9px 12px 11px; font-size: 0.84rem; line-height: 1.4; }
+.credito { display: block; margin-top: 4px; font-size: 0.72rem; color: var(--muted-text); }
+.quiz { margin-top: 18px; }
+.pregunta { margin: 0 0 14px; padding: 14px 16px; border-radius: 12px; background: var(--card-bg); border: 1px solid var(--border); }
+.pregunta .q { margin: 0 0 10px; font-weight: bold; }
+.opciones { display: flex; flex-wrap: wrap; gap: 8px; }
+.opciones button { padding: 8px 14px; border-radius: 8px; cursor: pointer; font: inherit; font-size: 0.9rem; border: 2px solid var(--border);
+                   background: var(--bg); color: var(--text); transition: transform 0.15s, background 0.2s; }
+.opciones button:hover { transform: translateY(-2px); border-color: var(--tema, var(--accent)); }
+.opciones button.bien { background: #2e8b4f; border-color: #2e8b4f; color: #fff; }
+.opciones button.mal { background: #c0392b; border-color: #c0392b; color: #fff; animation: temblar 0.35s; }
+@keyframes temblar { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+.retro { margin: 8px 0 0; min-height: 1.2em; font-size: 0.9rem; font-weight: bold; }
+.retro.bien { color: #2e8b4f; }
+.retro.mal { color: #c0392b; }
+body.dark-mode .retro.bien { color: #7bd88f; }
+body.dark-mode .retro.mal { color: #ff8a7a; }
+
+/* --- Visor para ver las fotos en grande --- */
+.visor-img { position: fixed; inset: 0; z-index: 3000; display: flex; align-items: center; justify-content: center; padding: 20px;
+             background: rgba(0, 0, 0, 0.85); }
+.visor-img.modal-hidden { display: none; }
+.visor-img figure { margin: 0; max-width: 92vw; text-align: center; color: #fff; }
+.visor-img img { max-width: 92vw; max-height: 78vh; border-radius: 10px; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6); }
+.visor-img figcaption { margin-top: 10px; font-size: 0.95rem; }
+.visor-img .credito { color: #ccc; }
+.visor-img .credito a { color: #9ccbf5; }
+.visor-cerrar { position: absolute; top: 14px; right: 18px; width: 44px; height: 44px; border-radius: 50%; border: 0; cursor: pointer;
+                font-size: 1.8rem; background: rgba(255, 255, 255, 0.15); color: #fff; }
+
+/* --- Tarea 3: capa de los clics y destello del fondo --- */
+.xr-clics { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.fondo-xr.pulso-clic { animation: destelloXR 0.6s ease-out; }
+@keyframes destelloXR { from { filter: brightness(1.9) saturate(1.4); } to { filter: none; } }
+#u3-tarea3 .tarea { cursor: crosshair; }
+#u3-tarea3 .tarea-contenido { background-color: color-mix(in srgb, var(--card-bg) 86%, transparent); backdrop-filter: blur(3px); }
+#u3-tarea3 .tarea-contenido a, #u3-tarea3 .tarea-contenido button, #u3-tarea3 .tarea-contenido iframe { cursor: pointer; }
+.entorno-titulo { margin-top: 28px; padding-top: 18px; border-top: 2px dashed rgba(var(--tema-rgb), 0.4); }
+.tarea-contenido .galeria img { height: 140px; }
+
+@media (max-width: 700px) {
+    /* El menú nunca se pierde: en el celular queda fijo abajo del encabezado, en una fila que se desliza */
+    .sidebar { position: sticky; top: var(--header-h, 96px); z-index: 900; }
+    .sidebar ul { flex-wrap: nowrap; overflow-x: auto; }
+    .sidebar .tab-btn { flex: 0 0 auto; white-space: nowrap; padding: 10px 14px; }
+    .site-header { padding: 10px 14px; }
+    .header-content h1 { font-size: 1.25rem; }
+    .header-content h2 { display: none; }
+    .migas { font-size: 0.8rem; }
+    .header-actions { grid-template-columns: auto auto auto; }
+    #langToggle { grid-column: auto; }
+    .sub-pestanas { position: static; margin: 0 -12px 14px; padding: 8px 12px; }
+    .car-tarjeta { flex-basis: 210px; }
+    .sub-carrusel .car-prev { left: 2px; } .sub-carrusel .car-next { right: 2px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .subtema.entrando, .opciones button.mal, .fondo-xr.pulso-clic { animation: none; }
+}
