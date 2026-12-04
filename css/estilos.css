@@ -1337,21 +1337,14 @@ body.dark-mode .retro.mal { color: #ff8a7a; }
              color: #fff; background: var(--tema, var(--accent)); opacity: 0; transform: translateY(4px); transition: opacity 0.2s, transform 0.2s; }
 .car-tarjeta:hover .car-abrir, .car-tarjeta:focus-visible .car-abrir { opacity: 1; transform: none; }
 
-.fondo-humo { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; mix-blend-mode: multiply; }
-body.dark-mode .fondo-humo { mix-blend-mode: screen; }
-.cursor-anillo { position: fixed; left: 0; top: 0; z-index: 2500; width: 30px; height: 30px; margin: -15px 0 0 -15px; border-radius: 50%;
-                 border: 1.5px solid var(--tema, #8a1538); pointer-events: none; opacity: 0; transition: width 0.2s, height 0.2s, margin 0.2s, opacity 0.3s, background-color 0.2s; }
-.cursor-anillo.visible { opacity: 0.75; }
-.cursor-anillo.sobre { width: 46px; height: 46px; margin: -23px 0 0 -23px; background-color: rgba(var(--tema-rgb, 138, 21, 56), 0.1); }
-
-@media (max-width: 768px) {
+/* va detrás del contenido, como los perritos: solo se ve en el fondo */
+.fondo-humo { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; opacity: 0.8; }
     .sub-portada { min-height: 190px; padding: 20px 18px; border-radius: 14px; }
     .sub-portada-num { right: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
     .subtema.entrando .sub-portada, .subtema.entrando .sub-portada-img, .subtema.entrando > :not(.sub-portada) { animation: none; }
-    .cursor-anillo { display: none; }
-}
+    }
 
 /* --- Presentación de la unidad plegable y tarjetas del carrusel más compactas --- */
 .intro-boton { display: none; margin: 2px 0 6px; padding: 6px 14px; border-radius: 999px; cursor: pointer; font: inherit; font-size: 0.85rem; font-weight: bold;

@@ -711,6 +711,8 @@ if (tareaTextura) {
 }
 
 /* ============ FONDO DE HUMO QUE SIGUE AL MOUSE ============
+   Discreto y solo en el fondo de la página: el lienzo va detrás del contenido
+   (junto a los perritos), así que no pasa encima del texto ni de las fotos.
    Parecido a un fluido, pero ligero: no usa WebGL ni simula el fluido.
    El lienzo mide 1/8 de la pantalla y cada «bocanada» es una mancha
    redonda (una sola imagen precalculada) que se mueve, crece y se
@@ -753,7 +755,7 @@ if (tareaTextura) {
     const humo = [];
     function soltar(x, y, vx, vy, fuerza = 1) {
         if (humo.length >= MAX) humo.shift();
-        humo.push({ x, y, vx, vy, r: 2 + Math.random() * 2, t: 0, vida: 1.6 + Math.random() * 1.2, a: 0.11 * fuerza });
+        humo.push({ x, y, vx, vy, r: 2 + Math.random() * 1.5, t: 0, vida: 1.1 + Math.random() * 0.7, a: 0.09 * fuerza });
     }
 
     // Mouse o dedo: suelta humo a lo largo del camino, con la velocidad del movimiento
@@ -762,21 +764,12 @@ if (tareaTextura) {
         const x = e.clientX * ESCALA, y = e.clientY * ESCALA;
         if (px !== null) {
             const dx = x - px, dy = y - py, d = Math.hypot(dx, dy);
-            const n = Math.min(4, Math.ceil(d / 1.5));
-            for (let k = 1; k <= n; k++) soltar(px + dx * k / n, py + dy * k / n, dx * 3, dy * 3);
+            const n = Math.min(2, Math.ceil(d / 3));
+            for (let k = 1; k <= n; k++) soltar(px + dx * k / n, py + dy * k / n, dx * 1.5, dy * 1.5);
         }
         px = x; py = y;
     }, { passive: true });
     addEventListener('pointerleave', () => { px = py = null; });
-    // Un clic suelta una bocanada hacia todos lados
-    addEventListener('pointerdown', (e) => {
-        const x = e.clientX * ESCALA, y = e.clientY * ESCALA;
-        for (let k = 0; k < 12; k++) {
-            const ang = (k / 12) * Math.PI * 2, v = 10 + Math.random() * 8;
-            soltar(x, y, Math.cos(ang) * v, Math.sin(ang) * v, 1.4);
-        }
-    }, { passive: true });
-
     let antes = performance.now(), reloj = 0, ultimoAmbiente = 0;
     function cuadro(ahora) {
         requestAnimationFrame(cuadro);
@@ -802,7 +795,7 @@ if (tareaTextura) {
             h.vy += Math.cos(h.x * 0.09 - reloj * 0.6) * 6 * dt;
             h.vx *= 0.95; h.vy *= 0.95;
             h.x += h.vx * dt; h.y += h.vy * dt;
-            h.r += 5 * dt;
+            h.r += 3.5 * dt;
             const p = h.t / h.vida;
             ctx.globalAlpha = h.a * Math.sin(Math.PI * p);           // aparece y se desvanece
             ctx.drawImage(mancha, h.x - h.r, h.y - h.r, h.r * 2, h.r * 2);
@@ -810,23 +803,4 @@ if (tareaTextura) {
         ctx.globalAlpha = 1;
     }
     requestAnimationFrame(cuadro);
-
-    // Anillo que sigue al cursor (solo con mouse)
-    if (!matchMedia('(pointer: fine)').matches) return;
-    const anillo = document.createElement('div');
-    anillo.className = 'cursor-anillo';
-    anillo.setAttribute('aria-hidden', 'true');
-    document.body.appendChild(anillo);
-    let ax = innerWidth / 2, ay = innerHeight / 2, mx = ax, my = ay;
-    addEventListener('pointermove', (e) => {
-        mx = e.clientX; my = e.clientY;
-        anillo.classList.add('visible');
-        anillo.classList.toggle('sobre', !!e.target.closest('a, button, [role="tab"], .galeria figure'));
-    }, { passive: true });
-    document.addEventListener('mouseleave', () => anillo.classList.remove('visible'));
-    (function seguir() {
-        ax += (mx - ax) * 0.2; ay += (my - ay) * 0.2;
-        anillo.style.transform = `translate(${ax}px, ${ay}px)`;
-        requestAnimationFrame(seguir);
-    })();
 })();
