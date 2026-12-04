@@ -1298,3 +1298,75 @@ body.dark-mode .retro.mal { color: #ff8a7a; }
 @media (prefers-reduced-motion: reduce) {
     .subtema.entrando, .opciones button.mal, .fondo-xr.pulso-clic { animation: none; }
 }
+
+/* =====================================================================
+   CADA SUBTEMA COMO UNA VENTANA APARTE + FONDO DE HUMO
+   - .sub-portada: foto, número y título grandes arriba de cada subtema
+     (la arma principal.js). Cada subtema mueve un poco el tono (--tono)
+     para que no se vean iguales.
+   - .pestanas-grupo: en la Unidad 3 separa los temas 3.1 y 3.2.
+   - .fondo-humo: lienzo a 1/8 de resolución que sigue al mouse; el
+     navegador lo agranda y eso lo difumina sin costo extra.
+   ===================================================================== */
+.sub-portada { position: relative; overflow: hidden; isolation: isolate; display: flex; flex-direction: column; justify-content: flex-end;
+               min-height: 240px; margin: 4px 0 24px; padding: 28px 32px; border-radius: 20px; color: #fff;
+               background: var(--tema-oscuro, #12314f); box-shadow: 0 14px 34px rgba(var(--tema-rgb, 26, 95, 164), 0.3); }
+.sub-portada-img { position: absolute; inset: 0; z-index: -2; background-position: center; background-size: cover; background-repeat: no-repeat; transform: scale(1.06); }
+.sub-portada::before { content: ""; position: absolute; inset: 0; z-index: -1; filter: hue-rotate(var(--tono, 0deg));
+                       background: linear-gradient(105deg, rgba(var(--tema-rgb, 26, 95, 164), 0.96) 0%, rgba(var(--tema-rgb, 26, 95, 164), 0.78) 48%, rgba(0, 0, 0, 0.12) 100%); }
+.sub-portada-dato { font-size: 0.78rem; font-weight: bold; letter-spacing: 1px; text-transform: uppercase; opacity: 0.92; }
+.sub-portada-num { position: absolute; right: 22px; top: 4px; font-size: clamp(3.6rem, 10vw, 7.5rem); font-weight: 900; line-height: 1;
+                   letter-spacing: -3px; opacity: 0.25; pointer-events: none; }
+:is(#UNIDAD1, #UNIDAD2, #UNIDAD3) .sub-portada .subtema-titulo { position: static; margin: 8px 0 6px; padding: 0; border: 0; background: none;
+                   color: #fff; font-size: clamp(1.45rem, 3vw, 2.15rem); line-height: 1.15; text-shadow: 0 2px 14px rgba(0, 0, 0, 0.35); }
+:is(#UNIDAD1, #UNIDAD2, #UNIDAD3) .sub-portada .subtema-titulo::before,
+:is(#UNIDAD1, #UNIDAD2, #UNIDAD3) .sub-portada .subtema-titulo::after { content: none; }
+.sub-portada-resumen { margin: 0; max-width: 640px; font-size: 1.02rem; opacity: 0.95; }
+.subtema.entrando .sub-portada { animation: portadaEntra 0.6s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.subtema.entrando .sub-portada-img { animation: portadaZoom 1.4s ease-out; }
+@keyframes portadaEntra { from { clip-path: inset(0 100% 0 0 round 20px); } to { clip-path: inset(0 0 0 0 round 20px); } }
+@keyframes portadaZoom { from { transform: scale(1.22); } to { transform: scale(1.06); } }
+.subtema.entrando > :not(.sub-portada) { animation: entraContenido 0.55s 0.12s ease both; }
+@keyframes entraContenido { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+.subtema.entrando { animation: none; }
+
+.pestanas-grupo { flex: 0 0 auto; align-self: center; margin-left: 6px; padding: 4px 8px; border-left: 3px solid var(--tema, var(--accent));
+                  font-size: 0.8rem; font-weight: 900; color: var(--tema, var(--accent)); cursor: help; }
+.pestanas-grupo:first-child { margin-left: 0; }
+.car-abrir { align-self: flex-start; margin: -4px 14px 12px; padding: 3px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: bold;
+             color: #fff; background: var(--tema, var(--accent)); opacity: 0; transform: translateY(4px); transition: opacity 0.2s, transform 0.2s; }
+.car-tarjeta:hover .car-abrir, .car-tarjeta:focus-visible .car-abrir { opacity: 1; transform: none; }
+
+.fondo-humo { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; mix-blend-mode: multiply; }
+body.dark-mode .fondo-humo { mix-blend-mode: screen; }
+.cursor-anillo { position: fixed; left: 0; top: 0; z-index: 2500; width: 30px; height: 30px; margin: -15px 0 0 -15px; border-radius: 50%;
+                 border: 1.5px solid var(--tema, #8a1538); pointer-events: none; opacity: 0; transition: width 0.2s, height 0.2s, margin 0.2s, opacity 0.3s, background-color 0.2s; }
+.cursor-anillo.visible { opacity: 0.75; }
+.cursor-anillo.sobre { width: 46px; height: 46px; margin: -23px 0 0 -23px; background-color: rgba(var(--tema-rgb, 138, 21, 56), 0.1); }
+
+@media (max-width: 768px) {
+    .sub-portada { min-height: 190px; padding: 20px 18px; border-radius: 14px; }
+    .sub-portada-num { right: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .subtema.entrando .sub-portada, .subtema.entrando .sub-portada-img, .subtema.entrando > :not(.sub-portada) { animation: none; }
+    .cursor-anillo { display: none; }
+}
+
+/* --- Presentación de la unidad plegable y tarjetas del carrusel más compactas --- */
+.intro-boton { display: none; margin: 2px 0 6px; padding: 6px 14px; border-radius: 999px; cursor: pointer; font: inherit; font-size: 0.85rem; font-weight: bold;
+               border: 2px solid var(--tema, var(--accent)); background: transparent; color: var(--tema, var(--accent)); }
+.intro-boton:hover { background: var(--tema, var(--accent)); color: #fff; }
+.intro-plegada .intro-boton { display: inline-block; }
+.intro-plegada:not(.intro-abierta) .unidad-intro { display: none; }
+.intro-abierta .unidad-intro { animation: entraContenido 0.35s ease; }
+
+.car-tarjeta { position: relative; flex: 0 0 330px; flex-direction: row; min-height: 118px; }
+.car-img { flex: 0 0 108px; height: auto; }
+.car-texto { padding: 10px 14px 12px; justify-content: center; }
+.car-texto small { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.car-abrir { position: absolute; right: 10px; bottom: 8px; margin: 0; }
+@media (max-width: 768px) {
+    .car-tarjeta { flex-basis: 270px; min-height: 104px; }
+    .car-img { flex-basis: 88px; }
+}

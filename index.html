@@ -19,7 +19,7 @@
     }
     </script>
     <!-- Estilos de la página -->
-    <link rel="stylesheet" href="css/estilos.css?v=202612031240">
+    <link rel="stylesheet" href="css/estilos.css?v=202612041300">
     <title>HMGRANREPOSITORIO</title>
 </head>
 <body>
@@ -163,13 +163,15 @@
                 <li><button class="tab-btn" data-tab="UNIDAD3">
                     <span class="i18n" data-es="MULTIMEDIA EN LA INFORMÁTICA" data-en="MULTIMEDIA IN COMPUTING">MULTIMEDIA EN LA INFORMÁTICA</span>
                 </button>
-                    <!-- Submenú: subtemas de la Unidad 3 (las tareas y los temas 3.1 y 3.2) -->
+                    <!-- Submenú: subtemas de la Unidad 3 -->
                     <ul class="submenu">
-                        <li><a href="#u3-tarea1" class="sub-link" data-tab="UNIDAD3" data-target="u3-tarea1">Tarea 1 · Texturas</a></li>
-                        <li><a href="#u3-tarea2" class="sub-link" data-tab="UNIDAD3" data-target="u3-tarea2">Tarea 2 · Sonido y movimiento</a></li>
-                        <li><a href="#u3-tarea3" class="sub-link" data-tab="UNIDAD3" data-target="u3-tarea3">Tarea 3 · RA, RV y entorno virtual</a></li>
-                        <li><a href="#u3-31" class="sub-link" data-tab="UNIDAD3" data-target="u3-31">3.1 Multimedia en el software</a></li>
-                        <li><a href="#u3-32" class="sub-link" data-tab="UNIDAD3" data-target="u3-32">3.2 Tendencias y ética</a></li>
+                        <li><a href="#u3-311" class="sub-link" data-tab="UNIDAD3" data-target="u3-311">3.1.1 Interfaces y UX</a></li>
+                        <li><a href="#u3-312" class="sub-link" data-tab="UNIDAD3" data-target="u3-312">3.1.2 Multimedia en la web</a></li>
+                        <li><a href="#u3-313" class="sub-link" data-tab="UNIDAD3" data-target="u3-313">3.1.3 Videojuegos y simulación</a></li>
+                        <li><a href="#u3-321" class="sub-link" data-tab="UNIDAD3" data-target="u3-321">3.2.1 Streaming</a></li>
+                        <li><a href="#u3-322" class="sub-link" data-tab="UNIDAD3" data-target="u3-322">3.2.2 IA, RA y RV</a></li>
+                        <li><a href="#u3-323" class="sub-link" data-tab="UNIDAD3" data-target="u3-323">3.2.3 Accesibilidad</a></li>
+                        <li><a href="#u3-324" class="sub-link" data-tab="UNIDAD3" data-target="u3-324">3.2.4 Derechos de autor</a></li>
                     </ul>
                 </li>
                 <li><button class="tab-btn" data-tab="REFERENCIAS">
@@ -1658,441 +1660,457 @@
                 <div class="sub-carrusel" aria-label="Subtemas de la unidad"></div>
                 <div class="sub-pestanas" role="tablist" aria-label="Subtemas de la unidad"></div>
 
-                <div class="subtema" id="u3-tarea1" data-num="Tarea 1" data-corto="Texturas" data-resumen="Fondo con textura: papel, concreto, madera y tela." data-img="images/temas/t1_madera.jpg">
-                <!-- ---------- TAREA 1: fondo con textura ---------- -->
-                <div class="tarea">
-                    <div class="tarea-fondo textura-papel" aria-hidden="true"></div>
-                    <div class="tarea-contenido">
-                        <p class="tarea-etiqueta">Tarea 1 · Temas 3.1.1 y 3.1.2</p>
-                        <h4 class="tarea-titulo">Texturas en interfaces y en la web</h4>
-                        <div class="textura-botones" role="group" aria-label="Cambiar la textura del fondo">
-                            <span>Cambia el fondo:</span>
-                            <button type="button" data-textura="papel" class="activo">Papel</button>
-                            <button type="button" data-textura="concreto">Concreto</button>
-                            <button type="button" data-textura="madera">Madera</button>
-                            <button type="button" data-textura="tela">Tela</button>
-                        </div>
-                        <p><strong>¿Qué es una textura?</strong> Es la imagen o el patrón que le da a una superficie la apariencia de un material: papel, piedra, madera, tela. En una pantalla todo es plano, así que la textura es lo que hace que algo parezca rugoso, suave o gastado. El fondo de esta tarea es un ejemplo: con los botones de arriba cambia de material sin cargar ninguna foto.</p>
-                        <p><strong>Tres formas de hacerla.</strong></p>
-                        <ul>
-                            <li><strong>Fotográfica:</strong> una foto del material real, recortada para que se pueda repetir sin que se note la unión. Se ve muy realista, pero pesa más.</li>
-                            <li><strong>Patrón:</strong> un dibujo pequeño que se repite, como cuadros, rayas o puntos. Pesa casi nada.</li>
-                            <li><strong>Procedural:</strong> la calcula el programa con fórmulas de ruido. El fondo de esta tarea usa el filtro <code>feTurbulence</code> de SVG, que genera ruido parecido al de la naturaleza (Mozilla, s.f.-h); cambiando sus números sale papel, concreto, madera o tela.</li>
-                        </ul>
-                        <p><strong>En las interfaces.</strong> Hace años las aplicaciones imitaban materiales reales (el bloc de notas parecía papel amarillo, la agenda tenía cuero). A ese estilo se le llama esqueumorfismo. Después se impuso el diseño plano, sin texturas, porque se lee mejor en pantallas pequeñas. Hoy se usan texturas sutiles: un poco de grano en un fondo o en una tarjeta da profundidad sin quitar atención al contenido.</p>
-                        <p><strong>En la web.</strong> Una textura se pone con <code>background-image</code> en CSS y se repite con <code>background-repeat</code>. Para que la página cargue rápido conviene usar imágenes pequeñas que se repitan, o texturas hechas con CSS o SVG, que no son archivos aparte. En 3D, como en el pasillo virtual de esta página, las texturas miden potencias de 2 (512 o 1024 píxeles) porque así las procesa mejor la tarjeta de video.</p>
-                        <p><strong>Buenas prácticas.</strong> La textura debe ser tenue: si tiene mucho contraste, el texto encima se vuelve difícil de leer. Las pautas de accesibilidad WCAG piden un contraste de al menos 4.5 a 1 entre el texto normal y su fondo (World Wide Web Consortium [W3C], 2023). Por eso el texto de esta tarea va sobre una tarjeta clara.</p>
-                                        <div class="galeria">
-                        <figure>
-                            <img src="images/temas/t1_madera.jpg" alt="Fotografía de la veta de una tabla de madera" loading="lazy">
-                            <figcaption>Textura fotográfica de madera. <span class="credito">Roman Eisele · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Beilstein_-_Schmidhausen_-_Hebelstra%C3%9Fe_-_Holzzaun_-_Augen_(1).jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span></figcaption>
-                        </figure>
-                        <figure>
-                            <img src="images/temas/t1_papel.jpg" alt="Textura de una hoja de papel viejo" loading="lazy">
-                            <figcaption>Textura de papel viejo. <span class="credito">leonardoai · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Old_Paper_texture.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span></figcaption>
-                        </figure>
-                    </div>
-                    </div>
-                </div>
-                </div>
-
-                <div class="subtema" id="u3-tarea2" data-num="Tarea 2" data-corto="Sonido y movimiento" data-resumen="Fondo de ondas que se mueven y suenan." data-img="images/temas/t2_sintetizador.jpg">
-                <!-- ---------- TAREA 2: fondo con sonido y movimiento ---------- -->
-                <div class="tarea">
-                    <canvas class="tarea-fondo ondas" aria-hidden="true"></canvas>
-                    <div class="tarea-contenido">
-                        <p class="tarea-etiqueta">Tarea 2 · Temas 3.1.3 y 3.2.1</p>
-                        <h4 class="tarea-titulo">Sonido y movimiento en el software</h4>
-                        <button type="button" class="sonido-btn" aria-pressed="false">&#9835; Activar el sonido del fondo</button>
-                        <p class="sonido-nota">Las ondas de atrás se mueven solas. Con el sonido activado, crecen al ritmo del acorde, que el navegador genera en el momento.</p>
-                        <p><strong>El sonido en una aplicación.</strong> El audio cumple tres funciones: avisar (el sonido de un mensaje nuevo), confirmar una acción (el clic de un botón o el de la cámara al tomar una foto) y crear ambiente (la música de un videojuego). Un buen sonido de interfaz es corto, suave y no se repite tanto como para cansar.</p>
-                        <p><strong>Sonido en la web.</strong> Se puede reproducir un archivo con la etiqueta <code>&lt;audio&gt;</code> o generarlo con la Web Audio API, que conecta osciladores, filtros y controles de volumen como si fueran cables de un estudio (Mozilla, s.f.-f). Así está hecho el fondo de esta tarea: tres osciladores forman un acorde, un filtro lo suaviza y un analizador mide su volumen para mover las ondas. Los navegadores no dejan que una página suene sola: el sonido solo empieza después de que la persona da clic, como con el botón de arriba.</p>
-                        <p><strong>Movimiento.</strong> Una animación de interfaz debe ser rápida, entre 200 y 500 milisegundos, y tener aceleración suave al empezar y al terminar para que se sienta natural. En videojuegos se mide en cuadros por segundo: 30 es lo mínimo para que se vea fluido y 60 es lo común. Algunas personas se marean con el movimiento en pantalla; por eso los sistemas tienen la opción «reducir movimiento» y las páginas la pueden leer con <code>prefers-reduced-motion</code> (Mozilla, s.f.-g). Si la tienes activada, las ondas de este fondo se quedan quietas.</p>
-                        <p><strong>Streaming.</strong> Plataformas como Spotify, YouTube o Netflix no envían el archivo completo: lo mandan en pedazos mientras lo ves. Usan códecs que comprimen mucho, como AAC u Opus para audio y H.264 o AV1 para video, y cambian la calidad según tu conexión (streaming adaptativo), para que no se detenga aunque el internet baje.</p>
-                                        <div class="galeria">
-                        <figure>
-                            <img src="images/temas/t2_onda.jpg" alt="Forma de onda de un audio" loading="lazy">
-                            <figcaption>Forma de onda: así se ve un sonido digital. <span class="credito">Ktmartin · CC BY 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Audio_Waveform_and_Close-up.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span></figcaption>
-                        </figure>
-                        <figure>
-                            <img src="images/temas/t2_sintetizador.jpg" alt="Sintetizador modular analógico con perillas" loading="lazy">
-                            <figcaption>Sintetizador modular: genera sonido con osciladores, como el fondo de esta tarea. <span class="credito">Pete Brown from Gambrills, MD, USA · CC BY 2.0 · <a href="https://commons.wikimedia.org/wiki/File:Stg-soundlabs_5U_rack_analog_modular_synthesizer_modules_-_2015_NAMM_Show.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span></figcaption>
-                        </figure>
-                    </div>
-                    </div>
-                </div>
-                </div>
-
-                <div class="subtema" id="u3-tarea3" data-num="Tarea 3" data-corto="RA, RV y entorno virtual" data-resumen="Fondo de RA y RV que reacciona a tus clics, el pasillo virtual y el filtro." data-img="images/temas/t3_hololens.jpg">
-                <!-- ---------- TAREA 3: fondo de realidad aumentada y virtual ---------- -->
-                <div class="tarea">
-                    <div class="tarea-fondo fondo-xr" aria-hidden="true">
-                        <canvas class="xr-clics"></canvas>
-                        <div class="xr-piso"></div>
-                        <div class="xr-cubo"><b></b><b></b><b></b><b></b><b></b><b></b></div>
-                        <div class="xr-visor"><i></i><i></i><i></i><i></i><span class="xr-mira"></span><span class="xr-dato">RA · seguimiento activo</span></div>
-                    </div>
-                    <div class="tarea-contenido">
-                        <p class="tarea-etiqueta">Tarea 3 · Temas 3.1.3, 3.2.2 y 3.2.3</p>
-                        <h4 class="tarea-titulo">Realidad aumentada y virtual en aplicaciones</h4>
-                        <p class="xr-nota">Mueve el mouse sobre esta tarea: el piso virtual y el cubo se inclinan como si movieras la cabeza. Haz clic en cualquier parte: el fondo reacciona y «ancla» un objeto, como una app de realidad aumentada.</p>
-                        <p><strong>Las diferencias.</strong> La realidad virtual (RV) te lleva a un mundo hecho por computadora y tapa lo que te rodea, normalmente con un visor. La realidad aumentada (RA) deja ver el mundo real y le agrega objetos digitales encima, casi siempre con la cámara del celular. Azuma (1997) define la RA por tres rasgos: combina lo real con lo virtual, responde en tiempo real y acomoda los objetos en el espacio en tres dimensiones. El fondo de esta tarea mezcla las dos: un piso y un cubo virtuales, y encima las marcas de un visor de RA.</p>
-                        <p><strong>Cómo saben dónde estás.</strong> La RA del celular usa SLAM: compara cuadro a cuadro los puntos que ve la cámara y con eso calcula cómo se mueve el teléfono y dónde están el piso y las paredes. ARCore (Google) y ARKit (Apple) hacen ese trabajo en Android y en iPhone (Google, s.f.). Los filtros de cara buscan los puntos del rostro, como el filtro del burro de esta página. Un visor de RV, como el Meta Quest, tiene cámaras que siguen tu cabeza y tus manos.</p>
-                        <p><strong>En la web.</strong> Con WebXR, una página puede entrar al modo RV o RA sin instalar nada (W3C, s.f.). Los dos proyectos que están al final de esta tarea lo usan: el <a href="pasillo-vr/index.html" target="_blank" rel="noopener">recorrido del pasillo de UPIICSA</a> en RV y el filtro de la máscara de burro en RA.</p>
-                        <p><strong>Ética y accesibilidad.</strong> Una aplicación de RA usa la cámara y, a veces, la forma de tu cara: son datos personales y deben pedirse con permiso y no guardarse sin avisar. En RV hay que evitar el mareo (por eso el pasillo se recorre con teletransporte y giros de 30°), dar opciones para jugar sentado y no depender solo del sonido o solo del color para avisar algo.</p>
-                                        <div class="galeria">
-                        <figure>
-                            <img src="images/temas/t3_hololens.jpg" alt="El astronauta Scott Kelly con HoloLens en la Estación Espacial Internacional" loading="lazy">
-                            <figcaption>Scott Kelly usa HoloLens en la Estación Espacial Internacional. <span class="credito">NASA · Public domain · <a href="https://commons.wikimedia.org/wiki/File:ISS-46_Scott_Kelly_with_HoloLens_in_the_Destiny_lab.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span></figcaption>
-                        </figure>
-                        <figure>
-                            <img src="images/temas/t3_marcador.jpg" alt="Diagrama de marcadores de realidad aumentada en muebles de cocina" loading="lazy">
-                            <figcaption>Marcadores de RA en muebles: la cámara los reconoce y pone información encima. <span class="credito">Afyfah · CC BY 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Figure2._MarkerTypes.png" target="_blank" rel="noopener">Wikimedia Commons</a></span></figcaption>
-                        </figure>
-                    </div>
-
-                        <h4 class="entorno-titulo">Entorno virtual: mis proyectos de RA y RV</h4>
-                    <h3 class="i18n" data-es="Recorrido virtual: pasillo de UPIICSA" data-en="Virtual tour: UPIICSA walkway">Recorrido virtual: pasillo de UPIICSA</h3>
-                    <p>Un pasillo techado de la escuela, a escala real: 10.5 m de largo, 5 m de ancho y 3 m de alto, con la losa de concreto sobre una fila de pilares y las dos puertas de vidrio del edificio al fondo. Se recorre con <strong>W A S D y el mouse</strong> en la computadora, con el <strong>joystick y moviendo el teléfono</strong> en el celular, o con un visor de realidad virtual (Meta Quest u otro con WebXR) presionando <strong>«Entrar en VR»</strong>. En el visor te mueves por teletransporte con el gatillo y giras de 30° en 30° con la palanca. Apunta al letrero de UPIICSA para ver su información.</p>
-                    <!-- El recorrido se abre en su propia pestaña: ahí funcionan bien el mouse, el giroscopio del celular y el modo VR -->
-                    <a class="tour-card" href="pasillo-vr/index.html?v=202611031500" target="_blank" rel="noopener">
-                        <img src="pasillo-vr/assets/vista_previa.jpg" width="960" height="540" alt="Vista desde la entrada del pasillo techado de UPIICSA, con los pilares y las puertas de vidrio al fondo" loading="lazy">
-                        <span class="tour-btn i18n" data-es="▶ Abrir el recorrido virtual" data-en="▶ Open the virtual tour">▶ Abrir el recorrido virtual</span>
-                    </a>
-                    <p class="video-fallback">En el Meta Quest abre esta página en su navegador, entra al recorrido y presiona «Entrar en VR».</p>
-
-                    <h3 class="i18n" data-es="Filtro de realidad aumentada: máscara de burro" data-en="Augmented reality filter: donkey mask">Filtro de realidad aumentada: máscara de burro</h3>
-                    <p>Este es el prototipo de un filtro para TikTok hecho con seguimiento de cara: una máscara de burro con cresta y paliacate guindas, en honor al Politécnico. Presiona <strong>«Probar con mi cámara»</strong> y el burro aparece sobre tu cabeza; <strong>toca la pantalla</strong> para cambiar el color del pelaje entre blanco, gris y café, y <strong>abre la boca</strong> para que el burro la abra. Si no quieres usar la cámara, la vista previa lo muestra en una cabeza de prueba.</p>
-                    <!-- El prototipo vive en filtro-tiktok/prototipo-web; allow="camera" deja que use la cámara dentro del recuadro -->
-                    <div class="filter-frame">
-                        <iframe src="filtro-tiktok/prototipo-web/index.html?v=202611031500" title="Prototipo del filtro de realidad aumentada" allow="camera; fullscreen" loading="lazy"></iframe>
-                    </div>
-                    <p class="video-fallback"><a href="filtro-tiktok/prototipo-web/index.html?v=202611031500" target="_blank" rel="noopener" class="i18n" data-es="Abrir el filtro en pantalla completa (mejor en el celular)" data-en="Open the filter in full screen (better on a phone)">Abrir el filtro en pantalla completa (mejor en el celular)</a></p>
-                    <p><strong>Nota:</strong> la cámara y el modo VR solo funcionan en la página publicada (HTTPS). La versión para TikTok se monta en Effect House.</p>
-            
-                    </div>
-                </div>
-                </div>
-
-                <div class="subtema" id="u3-31" data-num="3.1" data-corto="Multimedia en el software" data-resumen="Interfaces, la web, videojuegos y simulación." data-img="images/temas/u31_alto.jpg">
-                <!-- ===================================================== -->
-                <!-- 3.1 La multimedia en el desarrollo de software -->
-                <!-- ===================================================== -->
-                <h3 class="subtema-titulo">3.1 La multimedia en el desarrollo de software</h3>
-                <p class="unit-intro">Este tema muestra cómo los elementos multimedia se integran en los programas que usamos todos los días para hacerlos más claros, atractivos y fáciles de usar.</p>
-
-                <div class="topic-accordion">
-
-                    <!-- 3.1.1 -->
-                    <div class="topic-item">
-                        <button class="topic-btn" data-target="tp311">
-                            <svg class="topic-icon"><use href="#icon-layers"/></svg>
-                            <span>3.1.1 Interfaces y experiencia de usuario</span>
-                            <span class="chevron">▾</span>
-                        </button>
-                        <div id="tp311" class="topic-content">
-                            <p>La interfaz gráfica (GUI) es la parte del software que el usuario ve y toca. La multimedia hace que la interfaz comunique mejor y que la experiencia de usuario (UX) sea agradable:</p>
-                            <div class="media-grid">
-                                <div class="media-chip">
-                                    <svg class="chip-icon"><use href="#icon-image"/></svg>
-                                    <strong>Elementos visuales</strong>
-                                    <p>Íconos, tipografía, colores e imágenes que guían al usuario.</p>
-                                </div>
-                                <div class="media-chip">
-                                    <svg class="chip-icon"><use href="#icon-animation"/></svg>
-                                    <strong>Microinteracciones</strong>
-                                    <p>Pequeñas animaciones y sonidos que confirman una acción, como un “me gusta”.</p>
-                                </div>
-                                <div class="media-chip">
-                                    <svg class="chip-icon"><use href="#icon-phone"/></svg>
-                                    <strong>Diseño responsivo</strong>
-                                    <p>La interfaz se adapta a celulares, tabletas y computadoras.</p>
-                                </div>
+                <div class="subtema" id="u3-311" data-num="3.1.1" data-grupo="3.1 La multimedia en el desarrollo de software" data-corto="Interfaces y experiencia de usuario" data-resumen="Íconos, microinteracciones y texturas que guían al usuario." data-img="images/temas/u31_alto.jpg">
+                    <h3 class="subtema-titulo">3.1.1 Interfaces y experiencia de usuario</h3>
+                    <div class="tema-texto">
+                        <p>La interfaz gráfica (GUI) es la parte del software que el usuario ve y toca. La multimedia hace que la interfaz comunique mejor y que la experiencia de usuario (UX) sea agradable:</p>
+                        <div class="media-grid">
+                            <div class="media-chip">
+                                <svg class="chip-icon"><use href="#icon-image"/></svg>
+                                <strong>Elementos visuales</strong>
+                                <p>Íconos, tipografía, colores e imágenes que guían al usuario.</p>
                             </div>
-                            <p>Algunos principios básicos son la <strong>consistencia</strong>, la <strong>retroalimentación</strong> inmediata y una <strong>jerarquía visual</strong> clara.</p>
-                        </div>
-                    </div>
-
-                    <!-- 3.1.2 -->
-                    <div class="topic-item">
-                        <button class="topic-btn" data-target="tp312">
-                            <svg class="topic-icon"><use href="#icon-code"/></svg>
-                            <span>3.1.2 La multimedia en la web</span>
-                            <span class="chevron">▾</span>
-                        </button>
-                        <div id="tp312" class="topic-content">
-                            <p>Hoy el navegador reproduce multimedia sin plugins gracias a los estándares web:</p>
-                            <div class="media-grid">
-                                <div class="media-chip">
-                                    <svg class="chip-icon"><use href="#icon-text"/></svg>
-                                    <strong>HTML5</strong>
-                                    <p>Etiquetas &lt;img&gt;, &lt;audio&gt; y &lt;video&gt; para insertar medios de forma nativa.</p>
-                                </div>
-                                <div class="media-chip">
-                                    <svg class="chip-icon"><use href="#icon-image"/></svg>
-                                    <strong>Canvas y SVG</strong>
-                                    <p>Dibujo de gráficos por código: mapas de bits con canvas y vectores con SVG.</p>
-                                </div>
-                                <div class="media-chip">
-                                    <svg class="chip-icon"><use href="#icon-animation"/></svg>
-                                    <strong>CSS</strong>
-                                    <p>Transiciones y animaciones sin necesidad de programar.</p>
-                                </div>
-                                <div class="media-chip">
-                                    <svg class="chip-icon"><use href="#icon-cube"/></svg>
-                                    <strong>JavaScript</strong>
-                                    <p>Web Audio API para sonido y WebGL para gráficos 3D.</p>
-                                </div>
+                            <div class="media-chip">
+                                <svg class="chip-icon"><use href="#icon-animation"/></svg>
+                                <strong>Microinteracciones</strong>
+                                <p>Pequeñas animaciones y sonidos que confirman una acción, como un “me gusta”.</p>
                             </div>
-                            <p>Esta misma página usa SVG para los íconos, un &lt;iframe&gt; para el video del himno y CSS para animar el fondo de perritos.</p>
+                            <div class="media-chip">
+                                <svg class="chip-icon"><use href="#icon-phone"/></svg>
+                                <strong>Diseño responsivo</strong>
+                                <p>La interfaz se adapta a celulares, tabletas y computadoras.</p>
+                            </div>
                         </div>
+                        <p>Algunos principios básicos son la <strong>consistencia</strong>, la <strong>retroalimentación</strong> inmediata y una <strong>jerarquía visual</strong> clara.</p>
                     </div>
-
-                    <!-- 3.1.3 -->
-                    <div class="topic-item">
-                        <button class="topic-btn" data-target="tp313">
-                            <svg class="topic-icon"><use href="#icon-gamepad"/></svg>
-                            <span>3.1.3 Videojuegos y simulación</span>
-                            <span class="chevron">▾</span>
-                        </button>
-                        <div id="tp313" class="topic-content">
-                            <p>Los videojuegos son el ejemplo más completo de multimedia: integran gráficos, animación, audio, video e interactividad al mismo tiempo.</p>
-                            <div class="media-grid">
-                                <div class="media-chip">
-                                    <svg class="chip-icon"><use href="#icon-gamepad"/></svg>
-                                    <strong>Motores de juego</strong>
-                                    <p>Unity, Unreal Engine y Godot facilitan crear juegos y simuladores.</p>
-                                </div>
-                                <div class="media-chip">
-                                    <svg class="chip-icon"><use href="#icon-steps"/></svg>
-                                    <strong>Ciclo de juego</strong>
-                                    <p>El “game loop” lee controles, actualiza el mundo y dibuja la pantalla muchas veces por segundo.</p>
-                                </div>
-                                <div class="media-chip">
-                                    <svg class="chip-icon"><use href="#icon-vr"/></svg>
-                                    <strong>Simuladores</strong>
-                                    <p>Entrenamiento de pilotos, médicos o conductores en entornos virtuales seguros.</p>
-                                </div>
+                    <div class="tarea demo demo-textura">
+                        <div class="tarea-fondo textura-papel" aria-hidden="true"></div>
+                        <div class="tarea-contenido">
+                            <p class="tarea-etiqueta">Pruébalo aquí · fondo con textura</p>
+                            <h4 class="tarea-titulo">Texturas en interfaces y en la web</h4>
+                            <div class="textura-botones" role="group" aria-label="Cambiar la textura del fondo">
+                                <span>Cambia el fondo:</span>
+                                <button type="button" data-textura="papel" class="activo">Papel</button>
+                                <button type="button" data-textura="concreto">Concreto</button>
+                                <button type="button" data-textura="madera">Madera</button>
+                                <button type="button" data-textura="tela">Tela</button>
+                            </div>
+                            <p><strong>¿Qué es una textura?</strong> Es la imagen o el patrón que le da a una superficie la apariencia de un material: papel, piedra, madera, tela. En una pantalla todo es plano, así que la textura es lo que hace que algo parezca rugoso, suave o gastado. El fondo de esta sección es un ejemplo: con los botones de arriba cambia de material sin cargar ninguna foto.</p>
+                            <p><strong>Tres formas de hacerla.</strong></p>
+                            <ul>
+                                <li><strong>Fotográfica:</strong> una foto del material real, recortada para que se pueda repetir sin que se note la unión. Se ve muy realista, pero pesa más.</li>
+                                <li><strong>Patrón:</strong> un dibujo pequeño que se repite, como cuadros, rayas o puntos. Pesa casi nada.</li>
+                                <li><strong>Procedural:</strong> la calcula el programa con fórmulas de ruido. El fondo de arriba usa el filtro <code>feTurbulence</code> de SVG, que genera ruido parecido al de la naturaleza (Mozilla, s.f.-h); cambiando sus números sale papel, concreto, madera o tela.</li>
+                            </ul>
+                            <p><strong>En las interfaces.</strong> Hace años las aplicaciones imitaban materiales reales (el bloc de notas parecía papel amarillo, la agenda tenía cuero). A ese estilo se le llama esqueumorfismo. Después se impuso el diseño plano, sin texturas, porque se lee mejor en pantallas pequeñas. Hoy se usan texturas sutiles: un poco de grano en un fondo o en una tarjeta da profundidad sin quitar atención al contenido.</p>
+                            <p><strong>Buenas prácticas.</strong> La textura debe ser tenue: si tiene mucho contraste, el texto encima se vuelve difícil de leer. Las pautas de accesibilidad WCAG piden un contraste de al menos 4.5 a 1 entre el texto normal y su fondo (World Wide Web Consortium [W3C], 2023). Por eso este texto va sobre una tarjeta clara.</p>
+                            <div class="galeria">
+                                <figure>
+                                    <img src="images/temas/t1_madera.jpg" alt="Fotografía de la veta de una tabla de madera" loading="lazy">
+                                    <figcaption>Textura fotográfica de madera. <span class="credito">Roman Eisele · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Beilstein_-_Schmidhausen_-_Hebelstra%C3%9Fe_-_Holzzaun_-_Augen_(1).jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span></figcaption>
+                                </figure>
+                                <figure>
+                                    <img src="images/temas/t1_papel.jpg" alt="Textura de una hoja de papel viejo" loading="lazy">
+                                    <figcaption>Textura de papel viejo. <span class="credito">leonardoai · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Old_Paper_texture.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span></figcaption>
+                                </figure>
                             </div>
                         </div>
                     </div>
-                </div>
-                <div class="saber-mas">
-                    <h4 class="saber-titulo">Para saber más</h4>
-                    <p>La Xerox Alto (1973) fue la primera computadora con interfaz gráfica: ventanas, íconos, menús y ratón. Steve Jobs la vio en 1979 y esa idea llegó a la Apple Lisa y a la Macintosh (1984); después Windows la llevó a la mayoría de las computadoras.</p>
-                    <p>Pong (Atari, 1972) fue el primer videojuego de arcade con éxito comercial: dos barras y una pelota. Desde entonces los videojuegos han impulsado los gráficos por computadora, el sonido en 3D y la captura de movimiento, que luego usan otras áreas, como la medicina y la capacitación con simuladores.</p>
-                    <p>Antes de programar una interfaz, los diseñadores hacen wireframes: bocetos de cada pantalla con cajas y líneas, sin colores, para decidir dónde va cada cosa. Luego hacen un prototipo que se puede tocar y lo prueban con usuarios reales para ver dónde se confunden.</p>
-                    <div class="galeria">
-                        <figure>
-                            <img src="images/temas/u31_alto.jpg" alt="Computadora Xerox Alto" loading="lazy">
-                            <figcaption>Xerox Alto (1973): la primera interfaz gráfica con ratón. <span class="credito">The wub · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Xerox_Alto_I,_1973,_Computer_History_Museum.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span></figcaption>
-                        </figure>
-                        <figure>
-                            <img src="images/temas/u31_pong.jpg" alt="Máquina de arcade de Pong" loading="lazy">
-                            <figcaption>Pong (1972): el primer éxito de los videojuegos de arcade. <span class="credito">Chris Rand · CC BY-SA 3.0 · <a href="https://commons.wikimedia.org/wiki/File:Signed_Pong_Cabinet.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span></figcaption>
-                        </figure>
-                        <figure>
-                            <img src="images/temas/u31_wireframe.jpg" alt="Personas planeando un sitio web en computadoras" loading="lazy">
-                            <figcaption>Planeación de un sitio web: primero se decide qué va en cada pantalla. <span class="credito">Nathan Kit Kennedy · CC0 · <a href="https://commons.wikimedia.org/wiki/File:Spokes_America_Planning_a_Website_2.png" target="_blank" rel="noopener">Wikimedia Commons</a></span></figcaption>
-                        </figure>
-                    </div>
-                    <div class="quiz">
-                        <h4>Ponte a prueba</h4>
-                        <div class="pregunta" data-correcta="0" data-explica="Fue en 1973, en el laboratorio de Xerox PARC.">
-                            <p class="q">¿Qué computadora tuvo la primera interfaz gráfica con ratón?</p>
-                            <div class="opciones"><button type="button">Xerox Alto</button><button type="button">Commodore 64</button><button type="button">IBM PC</button></div>
-                            <p class="retro" aria-live="polite"></p>
+                    <div class="saber-mas">
+                        <h4 class="saber-titulo">Para saber más</h4>
+                        <p>La Xerox Alto (1973) fue la primera computadora con interfaz gráfica: ventanas, íconos, menús y ratón. Steve Jobs la vio en 1979 y esa idea llegó a la Apple Lisa y a la Macintosh (1984); después Windows la llevó a la mayoría de las computadoras.</p>
+                        <p>Antes de programar una interfaz, los diseñadores hacen wireframes: bocetos de cada pantalla con cajas y líneas, sin colores, para decidir dónde va cada cosa. Luego hacen un prototipo que se puede tocar y lo prueban con usuarios reales para ver dónde se confunden.</p>
+                        <div class="galeria">
+                            <figure>
+                                <img src="images/temas/u31_alto.jpg" alt="Computadora Xerox Alto" loading="lazy">
+                                <figcaption>Xerox Alto (1973): la primera interfaz gráfica con ratón. <span class="credito">The wub · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Xerox_Alto_I,_1973,_Computer_History_Museum.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span></figcaption>
+                            </figure>
+                            <figure>
+                                <img src="images/temas/u31_wireframe.jpg" alt="Personas planeando un sitio web en computadoras" loading="lazy">
+                                <figcaption>Planeación de un sitio web: primero se decide qué va en cada pantalla. <span class="credito">Nathan Kit Kennedy · CC0 · <a href="https://commons.wikimedia.org/wiki/File:Spokes_America_Planning_a_Website_2.png" target="_blank" rel="noopener">Wikimedia Commons</a></span></figcaption>
+                            </figure>
                         </div>
-                        <div class="pregunta" data-correcta="1" data-explica="Atari lo lanzó en 1972.">
-                            <p class="q">¿Qué empresa hizo Pong?</p>
-                            <div class="opciones"><button type="button">Nintendo</button><button type="button">Atari</button><button type="button">Sega</button></div>
-                            <p class="retro" aria-live="polite"></p>
-                        </div>
-                        <div class="pregunta" data-correcta="1" data-explica="Se hace antes de diseñar y programar.">
-                            <p class="q">¿Qué es un wireframe?</p>
-                            <div class="opciones"><button type="button">Un virus</button><button type="button">Un boceto de la pantalla</button><button type="button">Un cable de red</button></div>
-                            <p class="retro" aria-live="polite"></p>
-                        </div>
-                    </div>
-                </div>
-                </div>
-
-                <div class="subtema" id="u3-32" data-num="3.2" data-corto="Tendencias, ética y buenas prácticas" data-resumen="Streaming, inteligencia artificial, accesibilidad y derechos de autor." data-img="images/temas/u32_braille.jpg">
-                <!-- ===================================================== -->
-                <!-- 3.2 Tendencias, ética y buenas prácticas -->
-                <!-- ===================================================== -->
-                <h3 class="subtema-titulo">3.2 Tendencias, ética y buenas prácticas</h3>
-                <p class="unit-intro">Esta unidad temática revisa hacia dónde va la multimedia y las responsabilidades que implica crearla y publicarla.</p>
-
-                <div class="topic-accordion">
-
-                    <!-- 3.2.1 -->
-                    <div class="topic-item">
-                        <button class="topic-btn" data-target="tp321">
-                            <svg class="topic-icon"><use href="#icon-signal"/></svg>
-                            <span>3.2.1 Streaming y distribución de contenidos</span>
-                            <span class="chevron">▾</span>
-                        </button>
-                        <div id="tp321" class="topic-content">
-                            <p>El streaming permite reproducir audio y video mientras se descargan, sin esperar el archivo completo:</p>
-                            <div class="media-grid">
-                                <div class="media-chip">
-                                    <svg class="chip-icon"><use href="#icon-signal"/></svg>
-                                    <strong>Bitrate adaptativo</strong>
-                                    <p>Protocolos como HLS y DASH ajustan la calidad según tu velocidad de internet.</p>
-                                </div>
-                                <div class="media-chip">
-                                    <svg class="chip-icon"><use href="#icon-globe"/></svg>
-                                    <strong>CDN</strong>
-                                    <p>Redes de servidores repartidos por el mundo que entregan el contenido desde el más cercano.</p>
-                                </div>
-                                <div class="media-chip">
-                                    <svg class="chip-icon"><use href="#icon-video"/></svg>
-                                    <strong>Plataformas</strong>
-                                    <p>YouTube, Netflix, Twitch y Spotify son ejemplos de streaming a gran escala.</p>
-                                </div>
+                        <div class="quiz">
+                            <h4>Ponte a prueba</h4>
+                            <div class="pregunta" data-correcta="0" data-explica="Fue en 1973, en el laboratorio de Xerox PARC.">
+                                <p class="q">¿Qué computadora tuvo la primera interfaz gráfica con ratón?</p>
+                                <div class="opciones"><button type="button">Xerox Alto</button><button type="button">Commodore 64</button><button type="button">IBM PC</button></div>
+                                <p class="retro" aria-live="polite"></p>
                             </div>
-                        </div>
-                    </div>
-
-                    <!-- 3.2.2 -->
-                    <div class="topic-item">
-                        <button class="topic-btn" data-target="tp322">
-                            <svg class="topic-icon"><use href="#icon-sparkle"/></svg>
-                            <span>3.2.2 Inteligencia artificial en la multimedia</span>
-                            <span class="chevron">▾</span>
-                        </button>
-                        <div id="tp322" class="topic-content">
-                            <p>La inteligencia artificial cambió la forma de crear y editar contenido multimedia:</p>
-                            <div class="media-grid">
-                                <div class="media-chip">
-                                    <svg class="chip-icon"><use href="#icon-image"/></svg>
-                                    <strong>Generación</strong>
-                                    <p>Creación de imágenes, voz, música y video a partir de texto.</p>
-                                </div>
-                                <div class="media-chip">
-                                    <svg class="chip-icon"><use href="#icon-crop"/></svg>
-                                    <strong>Edición asistida</strong>
-                                    <p>Quitar fondos, mejorar audio o generar subtítulos automáticamente.</p>
-                                </div>
-                                <div class="media-chip">
-                                    <svg class="chip-icon"><use href="#icon-compress"/></svg>
-                                    <strong>Mejora de calidad</strong>
-                                    <p>Aumentar la resolución de imágenes y videos antiguos.</p>
-                                </div>
+                            <div class="pregunta" data-correcta="1" data-explica="Se hace antes de diseñar y programar.">
+                                <p class="q">¿Qué es un wireframe?</p>
+                                <div class="opciones"><button type="button">Un virus</button><button type="button">Un boceto de la pantalla</button><button type="button">Un cable de red</button></div>
+                                <p class="retro" aria-live="polite"></p>
                             </div>
-                            <p>También trae riesgos, como los <em>deepfakes</em> (videos falsos muy realistas), por lo que hay que usarla con responsabilidad.</p>
-                        </div>
-                    </div>
-
-                    <!-- 3.2.3 -->
-                    <div class="topic-item">
-                        <button class="topic-btn" data-target="tp323">
-                            <svg class="topic-icon"><use href="#icon-access"/></svg>
-                            <span>3.2.3 Accesibilidad</span>
-                            <span class="chevron">▾</span>
-                        </button>
-                        <div id="tp323" class="topic-content">
-                            <p>Un contenido multimedia accesible puede ser usado por todas las personas, incluidas las que tienen alguna discapacidad. Las pautas WCAG recomiendan:</p>
-                            <div class="media-grid">
-                                <div class="media-chip">
-                                    <svg class="chip-icon"><use href="#icon-image"/></svg>
-                                    <strong>Texto alternativo</strong>
-                                    <p>Describir las imágenes para quien usa un lector de pantalla.</p>
-                                </div>
-                                <div class="media-chip">
-                                    <svg class="chip-icon"><use href="#icon-video"/></svg>
-                                    <strong>Subtítulos y transcripciones</strong>
-                                    <p>Para personas sordas o para ver videos sin sonido.</p>
-                                </div>
-                                <div class="media-chip">
-                                    <svg class="chip-icon"><use href="#icon-eye"/></svg>
-                                    <strong>Contraste y tamaño</strong>
-                                    <p>Texto legible con buen contraste, como en el modo oscuro de esta página.</p>
-                                </div>
-                                <div class="media-chip">
-                                    <svg class="chip-icon"><use href="#icon-steps"/></svg>
-                                    <strong>Uso con teclado</strong>
-                                    <p>Que todo funcione sin mouse, por ejemplo cerrar ventanas con Esc.</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- 3.2.4 -->
-                    <div class="topic-item">
-                        <button class="topic-btn" data-target="tp324">
-                            <svg class="topic-icon"><use href="#icon-copyright"/></svg>
-                            <span>3.2.4 Derechos de autor y licencias</span>
-                            <span class="chevron">▾</span>
-                        </button>
-                        <div id="tp324" class="topic-content">
-                            <p>No todo lo que está en internet se puede usar libremente. Antes de usar una imagen, canción o video hay que revisar su licencia:</p>
-                            <div class="media-grid">
-                                <div class="media-chip">
-                                    <svg class="chip-icon"><use href="#icon-copyright"/></svg>
-                                    <strong>Derechos de autor</strong>
-                                    <p>Protegen la obra desde que se crea; usarla sin permiso puede ser ilegal.</p>
-                                </div>
-                                <div class="media-chip">
-                                    <svg class="chip-icon"><use href="#icon-globe"/></svg>
-                                    <strong>Creative Commons</strong>
-                                    <p>Licencias que permiten usar obras bajo ciertas condiciones: atribución (BY), compartir igual (SA), no comercial (NC) y sin obras derivadas (ND).</p>
-                                </div>
-                                <div class="media-chip">
-                                    <svg class="chip-icon"><use href="#icon-text"/></svg>
-                                    <strong>Dominio público</strong>
-                                    <p>Obras que ya se pueden usar libremente, siempre citando la fuente.</p>
-                                </div>
+                            <div class="pregunta" data-correcta="0" data-explica="El bloc de notas que parecía papel amarillo es un ejemplo.">
+                                <p class="q">¿Cómo se llama el estilo de interfaz que imita materiales reales, como papel o cuero?</p>
+                                <div class="opciones"><button type="button">Esqueumorfismo</button><button type="button">Diseño plano</button><button type="button">Wireframe</button></div>
+                                <p class="retro" aria-live="polite"></p>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <h4 class="i18n" data-es="PA' QUE ESTÉ MÁS CLARO" data-en="TO MAKE IT CLEARER, BRO">PA' QUE ESTÉ MÁS CLARO</h4>
-                <!-- AQUÍ TU TEXTO -->
-                <p>La multimedia está en casi todo lo que haces en una computadora: desde los íconos de tu celular hasta la serie que ves en streaming.</p>
-                <p>Saber usarla bien, y de forma accesible y legal, es lo que hace que un programa se vea y se sienta profesional.</p>
-                <!-- AQUÍ TU IMAGEN -->
-                <img src="images/aqui-va-tu-imagen.svg" width="350" height="250" alt="ejemplo">
-                <div class="saber-mas">
-                    <h4 class="saber-titulo">Para saber más</h4>
-                    <p>Las licencias Creative Commons (2002) le permiten al autor decir qué se puede hacer con su obra. BY pide reconocer al autor, SA pide compartir lo nuevo con la misma licencia, NC prohíbe el uso comercial y ND prohíbe modificarla. Las imágenes de esta página vienen de Wikimedia Commons con licencias así, y por eso cada una dice quién la hizo.</p>
-                    <p>La accesibilidad hace que todas las personas puedan usar el contenido. Una persona ciega usa un lector de pantalla que lee en voz alta el texto y los textos alternativos de las imágenes, o una línea braille, que muestra el texto con puntos que suben y bajan. Los subtítulos ayudan a personas sordas y a cualquiera que vea un video sin sonido.</p>
-                    <p>El streaming funciona gracias a centros de datos con miles de servidores que guardan y envían el contenido. Usan mucha electricidad y agua para enfriarse, así que comprimir bien los archivos y no cargar más de lo necesario también es una forma de cuidar el ambiente.</p>
-                    <div class="galeria">
-                        <figure>
-                            <img src="images/temas/u32_cc.jpg" alt="Persona mostrando los logotipos de Creative Commons" loading="lazy">
-                            <figcaption>Explicando las licencias Creative Commons: el autor decide qué se puede hacer. <span class="credito">Cobi · CC BY-SA 3.0 · <a href="https://commons.wikimedia.org/wiki/File:Discussing_Creative_Commons_licensing_in_Khmer.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span></figcaption>
-                        </figure>
-                        <figure>
-                            <img src="images/temas/u32_braille.jpg" alt="Línea braille conectada a una computadora" loading="lazy">
-                            <figcaption>Línea braille: muestra el texto con puntos que suben y bajan. <span class="credito">Eddau · CC0 · <a href="https://commons.wikimedia.org/wiki/File:Refreshable_Braille_display_2010_0123.JPG" target="_blank" rel="noopener">Wikimedia Commons</a></span></figcaption>
-                        </figure>
-                        <figure>
-                            <img src="images/temas/u32_datacenter.jpg" alt="Centro de datos de la Fundación Wikimedia en Brasil" loading="lazy">
-                            <figcaption>Centro de datos de Wikimedia en Brasil: en lugares así se guardan las páginas y los videos que ves. <span class="credito">Arzhel Younsi · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Brazil_data_center_of_the_Wikimedia_Foundation.png" target="_blank" rel="noopener">Wikimedia Commons</a></span></figcaption>
-                        </figure>
+                <div class="subtema" id="u3-312" data-num="3.1.2" data-grupo="3.1 La multimedia en el desarrollo de software" data-corto="La multimedia en la web" data-resumen="HTML5, canvas, SVG, CSS y JavaScript para poner medios en una página." data-img="images/temas/u23_html5.jpg">
+                    <h3 class="subtema-titulo">3.1.2 La multimedia en la web</h3>
+                    <div class="tema-texto">
+                        <p>Hoy el navegador reproduce multimedia sin plugins gracias a los estándares web:</p>
+                        <div class="media-grid">
+                            <div class="media-chip">
+                                <svg class="chip-icon"><use href="#icon-text"/></svg>
+                                <strong>HTML5</strong>
+                                <p>Etiquetas &lt;img&gt;, &lt;audio&gt; y &lt;video&gt; para insertar medios de forma nativa.</p>
+                            </div>
+                            <div class="media-chip">
+                                <svg class="chip-icon"><use href="#icon-image"/></svg>
+                                <strong>Canvas y SVG</strong>
+                                <p>Dibujo de gráficos por código: mapas de bits con canvas y vectores con SVG.</p>
+                            </div>
+                            <div class="media-chip">
+                                <svg class="chip-icon"><use href="#icon-animation"/></svg>
+                                <strong>CSS</strong>
+                                <p>Transiciones y animaciones sin necesidad de programar.</p>
+                            </div>
+                            <div class="media-chip">
+                                <svg class="chip-icon"><use href="#icon-cube"/></svg>
+                                <strong>JavaScript</strong>
+                                <p>Web Audio API para sonido y WebGL para gráficos 3D.</p>
+                            </div>
+                        </div>
+                        <p>Esta misma página usa SVG para los íconos, un &lt;iframe&gt; para el video del himno y CSS para animar el fondo de perritos.</p>
                     </div>
-                    <div class="quiz">
-                        <h4>Ponte a prueba</h4>
-                        <div class="pregunta" data-correcta="0" data-explica="BY significa atribución.">
-                            <p class="q">En una licencia Creative Commons, ¿qué pide «BY»?</p>
-                            <div class="opciones"><button type="button">Reconocer al autor</button><button type="button">Pagar al autor</button><button type="button">No compartir</button></div>
-                            <p class="retro" aria-live="polite"></p>
+                    <p><strong>En la web.</strong> Una textura se pone con <code>background-image</code> en CSS y se repite con <code>background-repeat</code>. Para que la página cargue rápido conviene usar imágenes pequeñas que se repitan, o texturas hechas con CSS o SVG, que no son archivos aparte. En 3D, como en el pasillo virtual de esta página, las texturas miden potencias de 2 (512 o 1024 píxeles) porque así las procesa mejor la tarjeta de video.</p>
+                    <div class="saber-mas">
+                        <h4 class="saber-titulo">Para saber más</h4>
+                        <p>Hasta 2010 casi todos los videos y juegos de las páginas necesitaban Adobe Flash, un complemento que había que instalar aparte. El iPhone nunca lo aceptó y HTML5 lo fue reemplazando con las etiquetas &lt;video&gt;, &lt;audio&gt; y &lt;canvas&gt;. Adobe dejó de darle soporte el 31 de diciembre de 2020.</p>
+                        <p>Cada formato de imagen sirve para algo: JPG para fotos, PNG para imágenes con partes transparentes, SVG para íconos y logotipos que no pierden calidad al agrandarse, y WebP o AVIF, que pesan menos con la misma calidad. Escoger bien el formato hace que la página cargue más rápido en el celular.</p>
+                        <div class="galeria">
+                            <figure>
+                                <img src="images/temas/u23_html5.jpg" alt="Logotipo de HTML5" loading="lazy">
+                                <figcaption>HTML5: video, audio y gráficos en la web sin complementos. <span class="credito">Autor desconocido · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:HTML5.png" target="_blank" rel="noopener">Wikimedia Commons</a></span></figcaption>
+                            </figure>
                         </div>
-                        <div class="pregunta" data-correcta="1" data-explica="Los puntos suben y bajan según el texto.">
-                            <p class="q">¿Para qué sirve una línea braille?</p>
-                            <div class="opciones"><button type="button">Para escuchar música</button><button type="button">Para leer texto con los dedos</button><button type="button">Para imprimir fotos</button></div>
-                            <p class="retro" aria-live="polite"></p>
-                        </div>
-                        <div class="pregunta" data-correcta="1" data-explica="Por eso conviene comprimir bien los archivos.">
-                            <p class="q">¿Qué consume un centro de datos para funcionar?</p>
-                            <div class="opciones"><button type="button">Solo internet</button><button type="button">Electricidad y agua para enfriarse</button><button type="button">Nada</button></div>
-                            <p class="retro" aria-live="polite"></p>
+                        <div class="quiz">
+                            <h4>Ponte a prueba</h4>
+                            <div class="pregunta" data-correcta="0" data-explica="Adobe le quitó el soporte en 2020.">
+                                <p class="q">¿Qué complemento reemplazó HTML5 en las páginas web?</p>
+                                <div class="opciones"><button type="button">Adobe Flash</button><button type="button">Java</button><button type="button">Photoshop</button></div>
+                                <p class="retro" aria-live="polite"></p>
+                            </div>
+                            <div class="pregunta" data-correcta="1" data-explica="SVG guarda formas, no píxeles.">
+                                <p class="q">¿Qué formato conviene para un ícono que debe verse nítido en cualquier tamaño?</p>
+                                <div class="opciones"><button type="button">JPG</button><button type="button">SVG</button><button type="button">GIF</button></div>
+                                <p class="retro" aria-live="polite"></p>
+                            </div>
                         </div>
                     </div>
                 </div>
+
+                <div class="subtema" id="u3-313" data-num="3.1.3" data-grupo="3.1 La multimedia en el desarrollo de software" data-corto="Videojuegos y simulación" data-resumen="Motores de juego, sonido, movimiento y simuladores." data-img="images/temas/u31_pong.jpg">
+                    <h3 class="subtema-titulo">3.1.3 Videojuegos y simulación</h3>
+                    <div class="tema-texto">
+                        <p>Los videojuegos son el ejemplo más completo de multimedia: integran gráficos, animación, audio, video e interactividad al mismo tiempo.</p>
+                        <div class="media-grid">
+                            <div class="media-chip">
+                                <svg class="chip-icon"><use href="#icon-gamepad"/></svg>
+                                <strong>Motores de juego</strong>
+                                <p>Unity, Unreal Engine y Godot facilitan crear juegos y simuladores.</p>
+                            </div>
+                            <div class="media-chip">
+                                <svg class="chip-icon"><use href="#icon-steps"/></svg>
+                                <strong>Ciclo de juego</strong>
+                                <p>El “game loop” lee controles, actualiza el mundo y dibuja la pantalla muchas veces por segundo.</p>
+                            </div>
+                            <div class="media-chip">
+                                <svg class="chip-icon"><use href="#icon-vr"/></svg>
+                                <strong>Simuladores</strong>
+                                <p>Entrenamiento de pilotos, médicos o conductores en entornos virtuales seguros.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tarea demo demo-sonido">
+                        <canvas class="tarea-fondo ondas" aria-hidden="true"></canvas>
+                        <div class="tarea-contenido">
+                            <p class="tarea-etiqueta">Pruébalo aquí · fondo con sonido y movimiento</p>
+                            <h4 class="tarea-titulo">Sonido y movimiento en el software</h4>
+                            <button type="button" class="sonido-btn" aria-pressed="false">&#9835; Activar el sonido del fondo</button>
+                            <p class="sonido-nota">Las ondas de atrás se mueven solas. Con el sonido activado, crecen al ritmo del acorde, que el navegador genera en el momento.</p>
+                            <p><strong>El sonido en una aplicación.</strong> El audio cumple tres funciones: avisar (el sonido de un mensaje nuevo), confirmar una acción (el clic de un botón o el de la cámara al tomar una foto) y crear ambiente (la música de un videojuego). Un buen sonido de interfaz es corto, suave y no se repite tanto como para cansar.</p>
+                            <p><strong>Sonido en la web.</strong> Se puede reproducir un archivo con la etiqueta <code>&lt;audio&gt;</code> o generarlo con la Web Audio API, que conecta osciladores, filtros y controles de volumen como si fueran cables de un estudio (Mozilla, s.f.-f). Así está hecho el fondo de esta sección: tres osciladores forman un acorde, un filtro lo suaviza y un analizador mide su volumen para mover las ondas. Los navegadores no dejan que una página suene sola: el sonido solo empieza después de que la persona da clic, como con el botón de arriba.</p>
+                            <p><strong>Movimiento.</strong> Una animación de interfaz debe ser rápida, entre 200 y 500 milisegundos, y tener aceleración suave al empezar y al terminar para que se sienta natural. En videojuegos se mide en cuadros por segundo: 30 es lo mínimo para que se vea fluido y 60 es lo común. Algunas personas se marean con el movimiento en pantalla; por eso los sistemas tienen la opción «reducir movimiento» y las páginas la pueden leer con <code>prefers-reduced-motion</code> (Mozilla, s.f.-g). Si la tienes activada, las ondas de este fondo se quedan quietas.</p>
+                            <div class="galeria">
+                                <figure>
+                                    <img src="images/temas/t2_onda.jpg" alt="Forma de onda de un audio" loading="lazy">
+                                    <figcaption>Forma de onda: así se ve un sonido digital. <span class="credito">Ktmartin · CC BY 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Audio_Waveform_and_Close-up.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span></figcaption>
+                                </figure>
+                                <figure>
+                                    <img src="images/temas/t2_sintetizador.jpg" alt="Sintetizador modular analógico con perillas" loading="lazy">
+                                    <figcaption>Sintetizador modular: genera sonido con osciladores, como el fondo de esta sección. <span class="credito">Pete Brown from Gambrills, MD, USA · CC BY 2.0 · <a href="https://commons.wikimedia.org/wiki/File:Stg-soundlabs_5U_rack_analog_modular_synthesizer_modules_-_2015_NAMM_Show.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span></figcaption>
+                                </figure>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="saber-mas">
+                        <h4 class="saber-titulo">Para saber más</h4>
+                        <p>Pong (Atari, 1972) fue el primer videojuego de arcade con éxito comercial: dos barras y una pelota. Desde entonces los videojuegos han impulsado los gráficos por computadora, el sonido en 3D y la captura de movimiento, que luego usan otras áreas, como la medicina y la capacitación con simuladores.</p>
+                        <div class="galeria">
+                            <figure>
+                                <img src="images/temas/u31_pong.jpg" alt="Máquina de arcade de Pong" loading="lazy">
+                                <figcaption>Pong (1972): el primer éxito de los videojuegos de arcade. <span class="credito">Chris Rand · CC BY-SA 3.0 · <a href="https://commons.wikimedia.org/wiki/File:Signed_Pong_Cabinet.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span></figcaption>
+                            </figure>
+                        </div>
+                        <div class="quiz">
+                            <h4>Ponte a prueba</h4>
+                            <div class="pregunta" data-correcta="1" data-explica="Atari lo lanzó en 1972.">
+                                <p class="q">¿Qué empresa hizo Pong?</p>
+                                <div class="opciones"><button type="button">Nintendo</button><button type="button">Atari</button><button type="button">Sega</button></div>
+                                <p class="retro" aria-live="polite"></p>
+                            </div>
+                            <div class="pregunta" data-correcta="1" data-explica="Con 30 ya se ve fluido; 60 es lo más usado.">
+                                <p class="q">¿Cuántos cuadros por segundo es lo común en un videojuego actual?</p>
+                                <div class="opciones"><button type="button">12</button><button type="button">60</button><button type="button">500</button></div>
+                                <p class="retro" aria-live="polite"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="subtema" id="u3-321" data-num="3.2.1" data-grupo="3.2 Tendencias, ética y buenas prácticas" data-corto="Streaming y distribución" data-resumen="Cómo llegan la música y las series a tu pantalla." data-img="images/temas/u32_datacenter.jpg">
+                    <h3 class="subtema-titulo">3.2.1 Streaming y distribución de contenidos</h3>
+                    <div class="tema-texto">
+                        <p>El streaming permite reproducir audio y video mientras se descargan, sin esperar el archivo completo:</p>
+                        <div class="media-grid">
+                            <div class="media-chip">
+                                <svg class="chip-icon"><use href="#icon-signal"/></svg>
+                                <strong>Bitrate adaptativo</strong>
+                                <p>Protocolos como HLS y DASH ajustan la calidad según tu velocidad de internet.</p>
+                            </div>
+                            <div class="media-chip">
+                                <svg class="chip-icon"><use href="#icon-globe"/></svg>
+                                <strong>CDN</strong>
+                                <p>Redes de servidores repartidos por el mundo que entregan el contenido desde el más cercano.</p>
+                            </div>
+                            <div class="media-chip">
+                                <svg class="chip-icon"><use href="#icon-video"/></svg>
+                                <strong>Plataformas</strong>
+                                <p>YouTube, Netflix, Twitch y Spotify son ejemplos de streaming a gran escala.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <p><strong>Streaming.</strong> Plataformas como Spotify, YouTube o Netflix no envían el archivo completo: lo mandan en pedazos mientras lo ves. Usan códecs que comprimen mucho, como AAC u Opus para audio y H.264 o AV1 para video, y cambian la calidad según tu conexión (streaming adaptativo), para que no se detenga aunque el internet baje.</p>
+                    <div class="saber-mas">
+                        <h4 class="saber-titulo">Para saber más</h4>
+                        <p>El streaming funciona gracias a centros de datos con miles de servidores que guardan y envían el contenido. Usan mucha electricidad y agua para enfriarse, así que comprimir bien los archivos y no cargar más de lo necesario también es una forma de cuidar el ambiente.</p>
+                        <div class="galeria">
+                            <figure>
+                                <img src="images/temas/u32_datacenter.jpg" alt="Centro de datos de la Fundación Wikimedia en Brasil" loading="lazy">
+                                <figcaption>Centro de datos de Wikimedia en Brasil: en lugares así se guardan las páginas y los videos que ves. <span class="credito">Arzhel Younsi · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Brazil_data_center_of_the_Wikimedia_Foundation.png" target="_blank" rel="noopener">Wikimedia Commons</a></span></figcaption>
+                            </figure>
+                        </div>
+                        <div class="quiz">
+                            <h4>Ponte a prueba</h4>
+                            <div class="pregunta" data-correcta="1" data-explica="Por eso conviene comprimir bien los archivos.">
+                                <p class="q">¿Qué consume un centro de datos para funcionar?</p>
+                                <div class="opciones"><button type="button">Solo internet</button><button type="button">Electricidad y agua para enfriarse</button><button type="button">Nada</button></div>
+                                <p class="retro" aria-live="polite"></p>
+                            </div>
+                            <div class="pregunta" data-correcta="0" data-explica="Por eso el video baja de calidad en vez de detenerse.">
+                                <p class="q">¿Qué hace el streaming adaptativo?</p>
+                                <div class="opciones"><button type="button">Cambia la calidad según tu conexión</button><button type="button">Descarga todo antes de reproducir</button><button type="button">Quita el sonido</button></div>
+                                <p class="retro" aria-live="polite"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="subtema" id="u3-322" data-num="3.2.2" data-grupo="3.2 Tendencias, ética y buenas prácticas" data-corto="IA, realidad aumentada y virtual" data-resumen="IA generativa, visión por computadora, RA, RV y mis proyectos: el pasillo y el filtro." data-img="images/temas/t3_hololens.jpg">
+                    <h3 class="subtema-titulo">3.2.2 Inteligencia artificial en la multimedia</h3>
+                    <div class="tema-texto">
+                        <p>La inteligencia artificial cambió la forma de crear y editar contenido multimedia:</p>
+                        <div class="media-grid">
+                            <div class="media-chip">
+                                <svg class="chip-icon"><use href="#icon-image"/></svg>
+                                <strong>Generación</strong>
+                                <p>Creación de imágenes, voz, música y video a partir de texto.</p>
+                            </div>
+                            <div class="media-chip">
+                                <svg class="chip-icon"><use href="#icon-crop"/></svg>
+                                <strong>Edición asistida</strong>
+                                <p>Quitar fondos, mejorar audio o generar subtítulos automáticamente.</p>
+                            </div>
+                            <div class="media-chip">
+                                <svg class="chip-icon"><use href="#icon-compress"/></svg>
+                                <strong>Mejora de calidad</strong>
+                                <p>Aumentar la resolución de imágenes y videos antiguos.</p>
+                            </div>
+                        </div>
+                        <p>También trae riesgos, como los <em>deepfakes</em> (videos falsos muy realistas), por lo que hay que usarla con responsabilidad.</p>
+                    </div>
+                    <div class="tarea demo demo-xr">
+                        <div class="tarea-fondo fondo-xr" aria-hidden="true">
+                            <canvas class="xr-clics"></canvas>
+                            <div class="xr-piso"></div>
+                            <div class="xr-cubo"><b></b><b></b><b></b><b></b><b></b><b></b></div>
+                            <div class="xr-visor"><i></i><i></i><i></i><i></i><span class="xr-mira"></span><span class="xr-dato">RA · seguimiento activo</span></div>
+                        </div>
+                        <div class="tarea-contenido">
+                            <p class="tarea-etiqueta">Pruébalo aquí · fondo de RA y RV que reacciona a tus clics</p>
+                            <h4 class="tarea-titulo">Realidad aumentada y virtual en aplicaciones</h4>
+                            <p class="xr-nota">Mueve el mouse sobre esta sección: el piso virtual y el cubo se inclinan como si movieras la cabeza. Haz clic en cualquier parte: el fondo reacciona y «ancla» un objeto, como una app de realidad aumentada.</p>
+                            <p><strong>La IA detrás de la RA.</strong> Para poner un objeto sobre la mesa o una máscara sobre tu cara, el programa primero tiene que entender lo que ve la cámara. De eso se encarga la visión por computadora, una rama de la inteligencia artificial: reconoce caras, manos, el piso y las paredes en cada cuadro del video.</p>
+                            <p><strong>Las diferencias.</strong> La realidad virtual (RV) te lleva a un mundo hecho por computadora y tapa lo que te rodea, normalmente con un visor. La realidad aumentada (RA) deja ver el mundo real y le agrega objetos digitales encima, casi siempre con la cámara del celular. Azuma (1997) define la RA por tres rasgos: combina lo real con lo virtual, responde en tiempo real y acomoda los objetos en el espacio en tres dimensiones. El fondo de esta sección mezcla las dos: un piso y un cubo virtuales, y encima las marcas de un visor de RA.</p>
+                            <p><strong>Cómo saben dónde estás.</strong> La RA del celular usa SLAM: compara cuadro a cuadro los puntos que ve la cámara y con eso calcula cómo se mueve el teléfono y dónde están el piso y las paredes. ARCore (Google) y ARKit (Apple) hacen ese trabajo en Android y en iPhone (Google, s.f.). Los filtros de cara buscan los puntos del rostro, como el filtro del burro de esta página. Un visor de RV, como el Meta Quest, tiene cámaras que siguen tu cabeza y tus manos.</p>
+                            <p><strong>En la web.</strong> Una textura se pone con <code>background-image</code> en CSS y se repite con <code>background-repeat</code>. Para que la página cargue rápido conviene usar imágenes pequeñas que se repitan, o texturas hechas con CSS o SVG, que no son archivos aparte. En 3D, como en el pasillo virtual de esta página, las texturas miden potencias de 2 (512 o 1024 píxeles) porque así las procesa mejor la tarjeta de video.</p>
+                            <div class="galeria">
+                                <figure>
+                                    <img src="images/temas/t3_hololens.jpg" alt="El astronauta Scott Kelly con HoloLens en la Estación Espacial Internacional" loading="lazy">
+                                    <figcaption>Scott Kelly usa HoloLens en la Estación Espacial Internacional. <span class="credito">NASA · Public domain · <a href="https://commons.wikimedia.org/wiki/File:ISS-46_Scott_Kelly_with_HoloLens_in_the_Destiny_lab.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span></figcaption>
+                                </figure>
+                                <figure>
+                                    <img src="images/temas/t3_marcador.jpg" alt="Diagrama de marcadores de realidad aumentada en muebles de cocina" loading="lazy">
+                                    <figcaption>Marcadores de RA en muebles: la cámara los reconoce y pone información encima. <span class="credito">Afyfah · CC BY 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Figure2._MarkerTypes.png" target="_blank" rel="noopener">Wikimedia Commons</a></span></figcaption>
+                                </figure>
+                            </div>
+                            <h4 class="entorno-titulo">Entorno virtual: mis proyectos de RA y RV</h4>
+                            <h3 class="i18n" data-es="Recorrido virtual: pasillo de UPIICSA" data-en="Virtual tour: UPIICSA walkway">Recorrido virtual: pasillo de UPIICSA</h3>
+                            <p>Un pasillo techado de la escuela, a escala real: 10.5 m de largo, 5 m de ancho y 3 m de alto, con la losa de concreto sobre una fila de pilares y las dos puertas de vidrio del edificio al fondo. Se recorre con <strong>W A S D y el mouse</strong> en la computadora, con el <strong>joystick y moviendo el teléfono</strong> en el celular, o con un visor de realidad virtual (Meta Quest u otro con WebXR) presionando <strong>«Entrar en VR»</strong>. En el visor te mueves por teletransporte con el gatillo y giras de 30° en 30° con la palanca. Apunta al letrero de UPIICSA para ver su información.</p>
+                            <!-- El recorrido se abre en su propia pestaña: ahí funcionan bien el mouse, el giroscopio del celular y el modo VR -->
+                            <a class="tour-card" href="pasillo-vr/index.html?v=202611031500" target="_blank" rel="noopener">
+                            <img src="pasillo-vr/assets/vista_previa.jpg" width="960" height="540" alt="Vista desde la entrada del pasillo techado de UPIICSA, con los pilares y las puertas de vidrio al fondo" loading="lazy">
+                            <span class="tour-btn i18n" data-es="▶ Abrir el recorrido virtual" data-en="▶ Open the virtual tour">▶ Abrir el recorrido virtual</span>
+                            </a>
+                            <p class="video-fallback">En el Meta Quest abre esta página en su navegador, entra al recorrido y presiona «Entrar en VR».</p>
+                            <h3 class="i18n" data-es="Filtro de realidad aumentada: máscara de burro" data-en="Augmented reality filter: donkey mask">Filtro de realidad aumentada: máscara de burro</h3>
+                            <p>Este es el prototipo de un filtro para TikTok hecho con seguimiento de cara: una máscara de burro con cresta y paliacate guindas, en honor al Politécnico. Presiona <strong>«Probar con mi cámara»</strong> y el burro aparece sobre tu cabeza; <strong>toca la pantalla</strong> para cambiar el color del pelaje entre blanco, gris y café, y <strong>abre la boca</strong> para que el burro la abra. Si no quieres usar la cámara, la vista previa lo muestra en una cabeza de prueba.</p>
+                            <!-- El prototipo vive en filtro-tiktok/prototipo-web; allow="camera" deja que use la cámara dentro del recuadro -->
+                            <div class="filter-frame">
+                                <iframe src="filtro-tiktok/prototipo-web/index.html?v=202611031500" title="Prototipo del filtro de realidad aumentada" allow="camera; fullscreen" loading="lazy"></iframe>
+                            </div>
+                            <p class="video-fallback"><a href="filtro-tiktok/prototipo-web/index.html?v=202611031500" target="_blank" rel="noopener" class="i18n" data-es="Abrir el filtro en pantalla completa (mejor en el celular)" data-en="Open the filter in full screen (better on a phone)">Abrir el filtro en pantalla completa (mejor en el celular)</a></p>
+                            <p><strong>Nota:</strong> la cámara y el modo VR solo funcionan en la página publicada (HTTPS). La versión para TikTok se monta en Effect House.</p>
+                        </div>
+                    </div>
+                    <div class="saber-mas">
+                        <h4 class="saber-titulo">Para saber más</h4>
+                        <p>Los generadores de imágenes aprenden de millones de fotos con su descripción y después crean imágenes nuevas a partir de un texto. Como aprenden de obras que hicieron otras personas, todavía se discute quién es el autor de lo que generan y si los artistas deben dar permiso para que sus obras se usen así.</p>
+                        <p>Un deepfake es un video en el que la IA cambia la cara o la voz de una persona. Para no caer en uno conviene buscar la fuente original, fijarse en parpadeos, bordes de la cara y sombras raras, y desconfiar de videos que causan mucho enojo o sorpresa.</p>
+                        <div class="quiz">
+                            <h4>Ponte a prueba</h4>
+                            <div class="pregunta" data-correcta="0" data-explica="La IA cambia la cara o la voz de una persona.">
+                                <p class="q">¿Qué es un deepfake?</p>
+                                <div class="opciones"><button type="button">Un video falso hecho con IA</button><button type="button">Un formato de audio</button><button type="button">Un visor de RV</button></div>
+                                <p class="retro" aria-live="polite"></p>
+                            </div>
+                            <div class="pregunta" data-correcta="0" data-explica="Analiza cada cuadro de la cámara.">
+                                <p class="q">¿Qué rama de la IA permite que la RA reconozca tu cara o el piso?</p>
+                                <div class="opciones"><button type="button">La visión por computadora</button><button type="button">La compresión de audio</button><button type="button">El streaming</button></div>
+                                <p class="retro" aria-live="polite"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="subtema" id="u3-323" data-num="3.2.3" data-grupo="3.2 Tendencias, ética y buenas prácticas" data-corto="Accesibilidad" data-resumen="Contenido que todas las personas pueden usar." data-img="images/temas/u32_braille.jpg">
+                    <h3 class="subtema-titulo">3.2.3 Accesibilidad</h3>
+                    <div class="tema-texto">
+                        <p>Un contenido multimedia accesible puede ser usado por todas las personas, incluidas las que tienen alguna discapacidad. Las pautas WCAG recomiendan:</p>
+                        <div class="media-grid">
+                            <div class="media-chip">
+                                <svg class="chip-icon"><use href="#icon-image"/></svg>
+                                <strong>Texto alternativo</strong>
+                                <p>Describir las imágenes para quien usa un lector de pantalla.</p>
+                            </div>
+                            <div class="media-chip">
+                                <svg class="chip-icon"><use href="#icon-video"/></svg>
+                                <strong>Subtítulos y transcripciones</strong>
+                                <p>Para personas sordas o para ver videos sin sonido.</p>
+                            </div>
+                            <div class="media-chip">
+                                <svg class="chip-icon"><use href="#icon-eye"/></svg>
+                                <strong>Contraste y tamaño</strong>
+                                <p>Texto legible con buen contraste, como en el modo oscuro de esta página.</p>
+                            </div>
+                            <div class="media-chip">
+                                <svg class="chip-icon"><use href="#icon-steps"/></svg>
+                                <strong>Uso con teclado</strong>
+                                <p>Que todo funcione sin mouse, por ejemplo cerrar ventanas con Esc.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <p><strong>Ética y accesibilidad.</strong> Una aplicación de RA usa la cámara y, a veces, la forma de tu cara: son datos personales y deben pedirse con permiso y no guardarse sin avisar. En RV hay que evitar el mareo (por eso el pasillo se recorre con teletransporte y giros de 30°), dar opciones para jugar sentado y no depender solo del sonido o solo del color para avisar algo.</p>
+                    <div class="saber-mas">
+                        <h4 class="saber-titulo">Para saber más</h4>
+                        <p>La accesibilidad hace que todas las personas puedan usar el contenido. Una persona ciega usa un lector de pantalla que lee en voz alta el texto y los textos alternativos de las imágenes, o una línea braille, que muestra el texto con puntos que suben y bajan. Los subtítulos ayudan a personas sordas y a cualquiera que vea un video sin sonido.</p>
+                        <div class="galeria">
+                            <figure>
+                                <img src="images/temas/u32_braille.jpg" alt="Línea braille conectada a una computadora" loading="lazy">
+                                <figcaption>Línea braille: muestra el texto con puntos que suben y bajan. <span class="credito">Eddau · CC0 · <a href="https://commons.wikimedia.org/wiki/File:Refreshable_Braille_display_2010_0123.JPG" target="_blank" rel="noopener">Wikimedia Commons</a></span></figcaption>
+                            </figure>
+                        </div>
+                        <div class="quiz">
+                            <h4>Ponte a prueba</h4>
+                            <div class="pregunta" data-correcta="1" data-explica="Los puntos suben y bajan según el texto.">
+                                <p class="q">¿Para qué sirve una línea braille?</p>
+                                <div class="opciones"><button type="button">Para escuchar música</button><button type="button">Para leer texto con los dedos</button><button type="button">Para imprimir fotos</button></div>
+                                <p class="retro" aria-live="polite"></p>
+                            </div>
+                            <div class="pregunta" data-correcta="1" data-explica="Así se lee bien aunque la persona vea poco.">
+                                <p class="q">¿Qué contraste mínimo piden las pautas WCAG entre el texto normal y su fondo?</p>
+                                <div class="opciones"><button type="button">2 a 1</button><button type="button">4.5 a 1</button><button type="button">10 a 1</button></div>
+                                <p class="retro" aria-live="polite"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="subtema" id="u3-324" data-num="3.2.4" data-grupo="3.2 Tendencias, ética y buenas prácticas" data-corto="Derechos de autor y licencias" data-resumen="Qué puedes usar, cómo citarlo y qué son las licencias Creative Commons." data-img="images/temas/u32_cc.jpg">
+                    <h3 class="subtema-titulo">3.2.4 Derechos de autor y licencias</h3>
+                    <div class="tema-texto">
+                        <p>No todo lo que está en internet se puede usar libremente. Antes de usar una imagen, canción o video hay que revisar su licencia:</p>
+                        <div class="media-grid">
+                            <div class="media-chip">
+                                <svg class="chip-icon"><use href="#icon-copyright"/></svg>
+                                <strong>Derechos de autor</strong>
+                                <p>Protegen la obra desde que se crea; usarla sin permiso puede ser ilegal.</p>
+                            </div>
+                            <div class="media-chip">
+                                <svg class="chip-icon"><use href="#icon-globe"/></svg>
+                                <strong>Creative Commons</strong>
+                                <p>Licencias que permiten usar obras bajo ciertas condiciones: atribución (BY), compartir igual (SA), no comercial (NC) y sin obras derivadas (ND).</p>
+                            </div>
+                            <div class="media-chip">
+                                <svg class="chip-icon"><use href="#icon-text"/></svg>
+                                <strong>Dominio público</strong>
+                                <p>Obras que ya se pueden usar libremente, siempre citando la fuente.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <h4 class="i18n" data-es="PA' QUE ESTÉ MÁS CLARO" data-en="TO MAKE IT CLEARER, BRO">PA' QUE ESTÉ MÁS CLARO</h4>
+                    <p>La multimedia está en casi todo lo que haces en una computadora: desde los íconos de tu celular hasta la serie que ves en streaming.</p>
+                    <p>Saber usarla bien, y de forma accesible y legal, es lo que hace que un programa se vea y se sienta profesional.</p>
+                    <div class="saber-mas">
+                        <h4 class="saber-titulo">Para saber más</h4>
+                        <p>Las licencias Creative Commons (2002) le permiten al autor decir qué se puede hacer con su obra. BY pide reconocer al autor, SA pide compartir lo nuevo con la misma licencia, NC prohíbe el uso comercial y ND prohíbe modificarla. Las imágenes de esta página vienen de Wikimedia Commons con licencias así, y por eso cada una dice quién la hizo.</p>
+                        <div class="galeria">
+                            <figure>
+                                <img src="images/temas/u32_cc.jpg" alt="Persona mostrando los logotipos de Creative Commons" loading="lazy">
+                                <figcaption>Explicando las licencias Creative Commons: el autor decide qué se puede hacer. <span class="credito">Cobi · CC BY-SA 3.0 · <a href="https://commons.wikimedia.org/wiki/File:Discussing_Creative_Commons_licensing_in_Khmer.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span></figcaption>
+                            </figure>
+                        </div>
+                        <div class="quiz">
+                            <h4>Ponte a prueba</h4>
+                            <div class="pregunta" data-correcta="0" data-explica="BY significa atribución.">
+                                <p class="q">En una licencia Creative Commons, ¿qué pide «BY»?</p>
+                                <div class="opciones"><button type="button">Reconocer al autor</button><button type="button">Pagar al autor</button><button type="button">No compartir</button></div>
+                                <p class="retro" aria-live="polite"></p>
+                            </div>
+                            <div class="pregunta" data-correcta="1" data-explica="NC quiere decir no comercial.">
+                                <p class="q">¿Qué prohíbe una licencia con «NC»?</p>
+                                <div class="opciones"><button type="button">Modificar la obra</button><button type="button">Usarla para ganar dinero</button><button type="button">Citar al autor</button></div>
+                                <p class="retro" aria-live="polite"></p>
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
             </section>
@@ -2212,7 +2230,7 @@
     <div id="google_translate_element"></div>
 
     <!-- Interactividad de la página (pestañas, tema, traductor, etc.) -->
-    <script src="js/principal.js?v=202612031230"></script>
+    <script src="js/principal.js?v=202612041300"></script>
 
     <!-- ===== PERRITO 3D: se construye con figuras básicas de Three.js ===== -->
     <script type="module">

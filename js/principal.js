@@ -99,9 +99,15 @@ const subtemaAbierto = {};                   // último subtema abierto de cada 
 const hashInicial = location.hash;            // se guarda antes de armar las pestañas
 
 function textoSubtema(st) {
-    // «2.2 Entornos virtuales» o «Tarea 3 · RA, RV y entorno virtual»
-    return st.dataset.num.startsWith('Tarea') ? `${st.dataset.num} · ${st.dataset.corto}` : `${st.dataset.num} ${st.dataset.corto}`;
+    return `${st.dataset.num} ${st.dataset.corto}`;            // «2.2 Entornos virtuales», «3.1.1 Interfaces…»
 }
+
+// Direcciones viejas (de cuando la Unidad 3 tenía tareas) que llevan al tema nuevo
+const ALIAS = { 'u3-tarea1': 'u3-311', 'u3-tarea2': 'u3-313', 'u3-tarea3': 'u3-322', 'u3-31': 'u3-311', 'u3-32': 'u3-321', ENTORNO: 'u3-322' };
+
+// La página siempre empieza arriba: el navegador no recuerda dónde ibas
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+function irArriba() { window.scrollTo({ top: 0, behavior: 'auto' }); }
 
 function actualizarMigas() {
     const unidad = document.querySelector('.tab-panel.active');
@@ -128,9 +134,10 @@ function abrirSubtema(st, { desplazar = true, cambiarHash = true } = {}) {
     if (cambiarHash) history.replaceState(null, '', `#${st.id}`);
     actualizarMigas();
     document.dispatchEvent(new CustomEvent('subtema', { detail: st.id }));
+    // Cada subtema es una ventana aparte: siempre se ve desde el principio de la pestaña
     if (desplazar) {
-        const pestanas = unidad.querySelector('.sub-pestanas');
-        (pestanas || st).scrollIntoView({ behavior: pocoMovimientoGlobal ? 'auto' : 'smooth', block: 'start' });
+        unidad.classList.add('intro-plegada');
+        irArriba();
     }
 }
 
@@ -141,12 +148,15 @@ function abrirUnidad(id) {
 
 // Abre la unidad y el subtema donde está un elemento (sirve para #u2-modelo, #u3-tarea3, etc.)
 function irAElemento(id, desplazar = true) {
-    const el = document.getElementById(id);
+    const el = document.getElementById(ALIAS[id] || id);
     if (!el) return false;
     const unidad = el.closest('.tab-panel');
     if (unidad) abrirUnidad(unidad.id);
     const st = el.classList.contains('subtema') ? el : el.closest('.subtema');
-    if (st) abrirSubtema(st, { desplazar: desplazar && st === el });
+    if (st) {
+        unidad.classList.add('intro-plegada');          // se va directo al subtema pedido
+        abrirSubtema(st, { desplazar: desplazar && st === el });
+    }
     if (desplazar && st !== el) requestAnimationFrame(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }));
     return true;
 }
@@ -158,8 +168,51 @@ document.querySelectorAll('.tab-panel').forEach((unidad) => {
     const carril = unidad.querySelector('.sub-carrusel');
     const pestanas = unidad.querySelector('.sub-pestanas');
 
-    // Pestañas
+    // La presentación de la unidad se pliega cuando eliges un subtema, para que el subtema
+    // se vea completo desde arriba; el botón «Sobre esta unidad» la vuelve a mostrar
+    const h2 = unidad.querySelector('h2');
+    if (h2 && carril) {
+        const intro = document.createElement('div');
+        intro.className = 'unidad-intro';
+        while (h2.nextSibling && h2.nextSibling !== carril) intro.appendChild(h2.nextSibling);
+        const boton = document.createElement('button');
+        boton.type = 'button';
+        boton.className = 'intro-boton';
+        boton.setAttribute('aria-expanded', 'false');
+        boton.textContent = 'Sobre esta unidad ▾';
+        boton.addEventListener('click', () => {
+            const abierta = unidad.classList.toggle('intro-abierta');
+            boton.setAttribute('aria-expanded', abierta);
+            boton.textContent = abierta ? 'Ocultar la presentación ▴' : 'Sobre esta unidad ▾';
+        });
+        h2.after(boton, intro);
+    }
+
+    // Pestañas (en la Unidad 3 se agrupan: 3.1 y 3.2)
+    let grupoAnterior = null;
     subtemas.forEach((st, k) => {
+        const grupo = st.dataset.grupo;
+        if (grupo && grupo !== grupoAnterior) {
+            const g = document.createElement('span');
+            g.className = 'pestanas-grupo';
+            g.title = grupo;
+            g.textContent = grupo.split(' ')[0];
+            pestanas.appendChild(g);
+            grupoAnterior = grupo;
+        }
+        // Portada del subtema: foto, número y título, para que cada uno se sienta como otra ventana
+        const portada = document.createElement('header');
+        portada.className = 'sub-portada';
+        // la foto va en línea: una url() dentro de una variable CSS se buscaría junto a estilos.css
+        portada.innerHTML = `<span class="sub-portada-img" aria-hidden="true" style="background-image:url('${st.dataset.img}')"></span>
+            <span class="sub-portada-dato">${grupo || NOMBRES_UNIDAD[unidad.id]} · ${k + 1} de ${subtemas.length}</span>
+            <b class="sub-portada-num" aria-hidden="true">${st.dataset.num}</b>
+            <p class="sub-portada-resumen">${st.dataset.resumen}</p>`;
+        const titulo = st.querySelector('.subtema-titulo');
+        if (titulo) portada.insertBefore(titulo, portada.querySelector('.sub-portada-resumen'));
+        st.prepend(portada);
+        st.style.setProperty('--tono', `${[0, 32, -32, 64, -64, 18, -18][k % 7]}deg`);
+
         const b = document.createElement('button');
         b.type = 'button';
         b.setAttribute('role', 'tab');
@@ -193,7 +246,8 @@ document.querySelectorAll('.tab-panel').forEach((unidad) => {
     pista.className = 'car-pista-continua';
     const tarjeta = (st) => `<button type="button" class="car-tarjeta" data-subtema="${st.id}">
         <span class="car-img" style="background-image:url('${st.dataset.img}')"></span>
-        <span class="car-texto"><b>${st.dataset.num}</b><strong>${st.dataset.corto}</strong><small>${st.dataset.resumen}</small></span></button>`;
+        <span class="car-texto"><b>${st.dataset.num}</b><strong>${st.dataset.corto}</strong><small>${st.dataset.resumen}</small></span>
+        <span class="car-abrir" aria-hidden="true">Abrir &#8594;</span></button>`;
     pista.innerHTML = subtemas.map(tarjeta).join('') + subtemas.map(tarjeta).join('');
     pista.querySelectorAll('.car-tarjeta').forEach((t, k) => {
         if (k >= subtemas.length) { t.setAttribute('aria-hidden', 'true'); t.tabIndex = -1; }
@@ -250,7 +304,7 @@ tabButtons.forEach((btn) => btn.addEventListener('click', () => {
     if (id) abrirSubtema(document.getElementById(id), { desplazar: false });
     else history.replaceState(null, '', ' ');
     actualizarMigas();
-    window.scrollTo({ top: 0 });
+    irArriba();
 }));
 
 // Menú lateral y enlaces internos (#u1-12, #u2-modelo…): abren la unidad y el subtema correctos
@@ -266,6 +320,8 @@ document.querySelectorAll('.model-jump').forEach((link) => link.setAttribute('hr
 if (hashInicial.length > 1) irAElemento(decodeURIComponent(hashInicial.slice(1)), false);
 addEventListener('hashchange', () => { if (location.hash.length > 1) irAElemento(decodeURIComponent(location.hash.slice(1))); });
 actualizarMigas();
+irArriba();
+addEventListener('load', irArriba);
 
 /* ============ VISOR DE IMÁGENES: toca una foto de la galería para verla en grande ============ */
 const visor = document.createElement('div');
@@ -480,13 +536,13 @@ if (letraHimno && videoHimno) {
     document.head.appendChild(api);
 }
 
-/* ============ UNIDAD 3: LOS FONDOS DE LAS TAREAS ============
-   Tarea 1: textura que se puede cambiar. Tarea 2: ondas que se mueven y suenan con
-   la Web Audio API. Tarea 3 (tercer subtema): piso de RV y marcas de visor de RA que
-   se inclinan con el mouse y reaccionan a cada clic con ondas y partículas. */
-const tareaTextura = document.getElementById('u3-tarea1');
+/* ============ UNIDAD 3: LOS FONDOS INTERACTIVOS ============
+   3.1.1: textura que se puede cambiar. 3.1.3: ondas que se mueven y suenan con
+   la Web Audio API. 3.2.2: piso de RV y marcas de visor de RA que se inclinan
+   con el mouse y reaccionan a cada clic con ondas y partículas. */
+const tareaTextura = document.querySelector('.demo-textura');
 if (tareaTextura) {
-    /* --- Tarea 1: cambiar la textura del fondo --- */
+    /* --- 3.1.1: cambiar la textura del fondo --- */
     const fondoTextura = tareaTextura.querySelector('.tarea-fondo');
     document.querySelectorAll('[data-textura]').forEach((b) => {
         b.addEventListener('click', () => {
@@ -495,8 +551,9 @@ if (tareaTextura) {
         });
     });
 
-    /* --- Tarea 2: ondas en movimiento y un acorde generado con la Web Audio API --- */
-    const lienzo = document.querySelector('#u3-tarea2 .ondas');
+    /* --- 3.1.3: ondas en movimiento y un acorde generado con la Web Audio API --- */
+    const lienzo = document.querySelector('.demo-sonido .ondas');
+    const idSonido = lienzo.closest('.subtema').id;
     const botonSonido = document.querySelector('.sonido-btn');
     let audio = null;           // { ctx, analizador, datos, salida }
 
@@ -541,8 +598,8 @@ if (tareaTextura) {
         botonSonido.innerHTML = '&#9835; Activar el sonido del fondo';
     }
     botonSonido.addEventListener('click', () => (audio ? detenerSonido() : iniciarSonido()));
-    // El sonido se apaga al salir de la tarea 2 o de la unidad
-    document.addEventListener('subtema', (e) => { if (e.detail !== 'u3-tarea2') detenerSonido(); });
+    // El sonido se apaga al salir de ese tema o de la unidad
+    document.addEventListener('subtema', (e) => { if (e.detail !== idSonido) detenerSonido(); });
     document.querySelectorAll('.tab-btn').forEach((b) => b.addEventListener('click', () => {
         if (b.dataset.tab !== 'UNIDAD3') detenerSonido();
     }));
@@ -582,8 +639,8 @@ if (tareaTextura) {
     }
     requestAnimationFrame(dibujarOndas);
 
-    /* --- Tarea 3: el fondo se inclina con el mouse y reacciona a los clics --- */
-    const tareaXR = document.getElementById('u3-tarea3');
+    /* --- 3.2.2: el fondo se inclina con el mouse y reacciona a los clics --- */
+    const tareaXR = document.querySelector('.demo-xr');
     const fondoXR = tareaXR.querySelector('.fondo-xr');
     tareaXR.addEventListener('mousemove', (e) => {
         const r = tareaXR.getBoundingClientRect();
@@ -652,3 +709,124 @@ if (tareaTextura) {
     }
     requestAnimationFrame(dibujarClics);
 }
+
+/* ============ FONDO DE HUMO QUE SIGUE AL MOUSE ============
+   Parecido a un fluido, pero ligero: no usa WebGL ni simula el fluido.
+   El lienzo mide 1/8 de la pantalla y cada «bocanada» es una mancha
+   redonda (una sola imagen precalculada) que se mueve, crece y se
+   desvanece. Al agrandar el lienzo con CSS, el navegador lo difumina y
+   parece humo. Dibuja a 30 cuadros por segundo y se detiene si la
+   pestaña no se ve o si la persona pidió «reducir movimiento». */
+(() => {
+    if (pocoMovimientoGlobal) return;
+    const lienzo = document.createElement('canvas');
+    lienzo.className = 'fondo-humo';
+    lienzo.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(lienzo);
+    const ctx = lienzo.getContext('2d');
+    const ESCALA = 1 / 8, MAX = 160;
+    let W = 0, H = 0;
+    function medir() {
+        W = lienzo.width = Math.ceil(innerWidth * ESCALA);
+        H = lienzo.height = Math.ceil(innerHeight * ESCALA);
+    }
+    medir();
+    addEventListener('resize', medir);
+
+    // La mancha se dibuja una vez con el color del tema y luego solo se copia
+    const mancha = document.createElement('canvas');
+    mancha.width = mancha.height = 64;
+    function pintarMancha() {
+        const rgb = getComputedStyle(document.body).getPropertyValue('--tema-rgb').trim() || '138, 21, 56';   // guinda en Inicio
+        const m = mancha.getContext('2d');
+        const g = m.createRadialGradient(32, 32, 0, 32, 32, 32);
+        g.addColorStop(0, `rgba(${rgb}, 1)`);
+        g.addColorStop(0.45, `rgba(${rgb}, 0.45)`);
+        g.addColorStop(1, `rgba(${rgb}, 0)`);
+        m.clearRect(0, 0, 64, 64);
+        m.fillStyle = g;
+        m.fillRect(0, 0, 64, 64);
+    }
+    pintarMancha();
+    new MutationObserver(pintarMancha).observe(document.body, { attributes: true, attributeFilter: ['data-tema', 'class'] });
+
+    const humo = [];
+    function soltar(x, y, vx, vy, fuerza = 1) {
+        if (humo.length >= MAX) humo.shift();
+        humo.push({ x, y, vx, vy, r: 2 + Math.random() * 2, t: 0, vida: 1.6 + Math.random() * 1.2, a: 0.11 * fuerza });
+    }
+
+    // Mouse o dedo: suelta humo a lo largo del camino, con la velocidad del movimiento
+    let px = null, py = null;
+    addEventListener('pointermove', (e) => {
+        const x = e.clientX * ESCALA, y = e.clientY * ESCALA;
+        if (px !== null) {
+            const dx = x - px, dy = y - py, d = Math.hypot(dx, dy);
+            const n = Math.min(4, Math.ceil(d / 1.5));
+            for (let k = 1; k <= n; k++) soltar(px + dx * k / n, py + dy * k / n, dx * 3, dy * 3);
+        }
+        px = x; py = y;
+    }, { passive: true });
+    addEventListener('pointerleave', () => { px = py = null; });
+    // Un clic suelta una bocanada hacia todos lados
+    addEventListener('pointerdown', (e) => {
+        const x = e.clientX * ESCALA, y = e.clientY * ESCALA;
+        for (let k = 0; k < 12; k++) {
+            const ang = (k / 12) * Math.PI * 2, v = 10 + Math.random() * 8;
+            soltar(x, y, Math.cos(ang) * v, Math.sin(ang) * v, 1.4);
+        }
+    }, { passive: true });
+
+    let antes = performance.now(), reloj = 0, ultimoAmbiente = 0;
+    function cuadro(ahora) {
+        requestAnimationFrame(cuadro);
+        if (document.hidden || ahora - antes < 33) return;            // 30 cuadros por segundo bastan
+        const dt = Math.min(0.1, (ahora - antes) / 1000);
+        antes = ahora; reloj += dt;
+        // Tres corrientes lentas para que el fondo se mueva aunque no toques nada
+        if (reloj - ultimoAmbiente > 0.22) {
+            ultimoAmbiente = reloj;
+            for (let k = 0; k < 3; k++) {
+                const x = W * (0.5 + 0.42 * Math.sin(reloj * (0.07 + k * 0.03) + k * 2.1));
+                const y = H * (0.5 + 0.4 * Math.cos(reloj * (0.05 + k * 0.025) + k));
+                soltar(x, y, Math.sin(reloj + k) * 2, Math.cos(reloj * 0.8 + k) * 2, 0.45);
+            }
+        }
+        ctx.clearRect(0, 0, W, H);
+        for (let i = humo.length - 1; i >= 0; i--) {
+            const h = humo[i];
+            h.t += dt;
+            if (h.t >= h.vida) { humo.splice(i, 1); continue; }
+            // remolino suave: cada punto gira según dónde está
+            h.vx += Math.sin(h.y * 0.09 + reloj * 0.7) * 6 * dt;
+            h.vy += Math.cos(h.x * 0.09 - reloj * 0.6) * 6 * dt;
+            h.vx *= 0.95; h.vy *= 0.95;
+            h.x += h.vx * dt; h.y += h.vy * dt;
+            h.r += 5 * dt;
+            const p = h.t / h.vida;
+            ctx.globalAlpha = h.a * Math.sin(Math.PI * p);           // aparece y se desvanece
+            ctx.drawImage(mancha, h.x - h.r, h.y - h.r, h.r * 2, h.r * 2);
+        }
+        ctx.globalAlpha = 1;
+    }
+    requestAnimationFrame(cuadro);
+
+    // Anillo que sigue al cursor (solo con mouse)
+    if (!matchMedia('(pointer: fine)').matches) return;
+    const anillo = document.createElement('div');
+    anillo.className = 'cursor-anillo';
+    anillo.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(anillo);
+    let ax = innerWidth / 2, ay = innerHeight / 2, mx = ax, my = ay;
+    addEventListener('pointermove', (e) => {
+        mx = e.clientX; my = e.clientY;
+        anillo.classList.add('visible');
+        anillo.classList.toggle('sobre', !!e.target.closest('a, button, [role="tab"], .galeria figure'));
+    }, { passive: true });
+    document.addEventListener('mouseleave', () => anillo.classList.remove('visible'));
+    (function seguir() {
+        ax += (mx - ax) * 0.2; ay += (my - ay) * 0.2;
+        anillo.style.transform = `translate(${ax}px, ${ay}px)`;
+        requestAnimationFrame(seguir);
+    })();
+})();
