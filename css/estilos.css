@@ -1660,3 +1660,66 @@ body[data-tema="UNIDAD2"] #UNIDAD2.tab-panel { background-color: color-mix(in sr
     .ini-prev { left: auto; right: 66px; } .ini-next { right: 12px; }
 }
 @media (prefers-reduced-motion: reduce) { .ini-pista, .ini-foto { transition: none; } }
+
+/* =====================================================================
+   VIDRIO LÍQUIDO EN LAS UNIDADES 1, 2 Y 3
+   El panel deja ver el fondo de su unidad a través de un vidrio esmerilado
+   (backdrop-filter). Su patrón (puntos, cuadrícula, circuito) ahora brilla:
+   ::before lo dibuja en todo el panel y «respira» despacio; ::after es una
+   versión más intensa que solo se ve alrededor del mouse (--px, --py los pone
+   principal.js). El brillo ya viene dibujado en el patrón (sin filter), así
+   que cuesta poco. Modo claro = vidrio blanco; modo oscuro = vidrio ahumado.
+   ===================================================================== */
+:is(#UNIDAD1, #UNIDAD2, #UNIDAD3).tab-panel { --px: -999px; --py: -999px; --vidrio: rgba(255, 255, 255, 0.72); --borde: rgba(255, 255, 255, 0.75);
+    --brillo: rgba(255, 255, 255, 0.55); --pc: var(--tema-rgb); }
+body.dark-mode :is(#UNIDAD1, #UNIDAD2, #UNIDAD3).tab-panel { --vidrio: rgba(10, 14, 22, 0.62); --borde: rgba(255, 255, 255, 0.16);
+    --brillo: rgba(255, 255, 255, 0.1); }
+body.dark-mode #UNIDAD1.tab-panel { --pc: 255, 196, 154; }
+body.dark-mode #UNIDAD2.tab-panel { --pc: 142, 233, 242; }
+body.dark-mode #UNIDAD3.tab-panel { --pc: 166, 227, 184; }
+
+body[data-tema] :is(#UNIDAD1, #UNIDAD2, #UNIDAD3).tab-panel.active {
+    position: relative; isolation: isolate;
+    background-color: var(--vidrio);
+    background-image: linear-gradient(140deg, var(--brillo) 0%, transparent 22%, transparent 70%, rgba(var(--pc), 0.08) 100%);
+    background-size: auto;
+    -webkit-backdrop-filter: blur(16px) saturate(1.7); backdrop-filter: blur(16px) saturate(1.7);
+    border: 1px solid var(--borde);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), inset 0 0 0 1px rgba(255, 255, 255, 0.12),
+                0 0 0 1px rgba(var(--tema-rgb), 0.35), 0 24px 60px rgba(0, 0, 0, 0.35), 0 0 60px rgba(var(--tema-rgb), 0.25);
+}
+body.dark-mode[data-tema] :is(#UNIDAD1, #UNIDAD2, #UNIDAD3).tab-panel.active {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 0 0 1px rgba(var(--pc), 0.35), 0 24px 60px rgba(0, 0, 0, 0.5), 0 0 70px rgba(var(--pc), 0.22);
+}
+:is(#UNIDAD1, #UNIDAD2, #UNIDAD3).tab-panel::before,
+:is(#UNIDAD1, #UNIDAD2, #UNIDAD3).tab-panel::after {
+    content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; background-image: var(--patron); background-size: var(--patron-tam);
+}
+:is(#UNIDAD1, #UNIDAD2, #UNIDAD3).tab-panel::before { opacity: 0.28; animation: patronRespira 5s ease-in-out infinite; }
+:is(#UNIDAD1, #UNIDAD2, #UNIDAD3).tab-panel::after {
+    -webkit-mask-image: radial-gradient(circle 230px at var(--px) var(--py), #000 0%, rgba(0, 0, 0, 0.5) 45%, transparent 100%);
+            mask-image: radial-gradient(circle 230px at var(--px) var(--py), #000 0%, rgba(0, 0, 0, 0.5) 45%, transparent 100%);
+}
+@keyframes patronRespira { 50% { opacity: 0.5; } }
+
+/* Unidad 1: puntos de semitono con halo */
+#UNIDAD1.tab-panel { --patron-tam: 16px 16px;
+    --patron: radial-gradient(circle, rgba(var(--pc), 0.9) 0 1.5px, rgba(var(--pc), 0.35) 2.2px, rgba(var(--pc), 0.1) 4px, transparent 6px); }
+/* Unidad 2: cuadrícula de líneas con resplandor */
+#UNIDAD2.tab-panel { --patron-tam: 24px 24px;
+    --patron: linear-gradient(transparent 0 10px, rgba(var(--pc), 0.14) 10px 11.5px, rgba(var(--pc), 0.75) 11.5px 12.5px, rgba(var(--pc), 0.14) 12.5px 14px, transparent 14px),
+              linear-gradient(90deg, transparent 0 10px, rgba(var(--pc), 0.14) 10px 11.5px, rgba(var(--pc), 0.75) 11.5px 12.5px, rgba(var(--pc), 0.14) 12.5px 14px, transparent 14px); }
+/* Unidad 3: circuito con halo (el SVG trae su propio desenfoque) */
+#UNIDAD3.tab-panel { --patron-tam: 60px 60px;
+    --patron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cfilter id='g' x='-20%25' y='-20%25' width='140%25' height='140%25'%3E%3CfeGaussianBlur stdDeviation='1.6'/%3E%3C/filter%3E%3Cg id='c' fill='none' stroke='%232e8b4f' stroke-width='1.5'%3E%3Cpath d='M0 15h20v15h20M40 30V0M30 60V45h30M10 60V40'/%3E%3Cg fill='%232e8b4f' stroke='none'%3E%3Ccircle cx='40' cy='30' r='2.5'/%3E%3Ccircle cx='30' cy='45' r='2.5'/%3E%3Ccircle cx='10' cy='40' r='2.5'/%3E%3C/g%3E%3C/g%3E%3Cuse href='%23c' filter='url(%23g)' opacity='0.9'/%3E%3C/svg%3E"); }
+body.dark-mode #UNIDAD3.tab-panel {
+    --patron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cfilter id='g' x='-20%25' y='-20%25' width='140%25' height='140%25'%3E%3CfeGaussianBlur stdDeviation='1.6'/%3E%3C/filter%3E%3Cg id='c' fill='none' stroke='%23a6e3b8' stroke-width='1.5'%3E%3Cpath d='M0 15h20v15h20M40 30V0M30 60V45h30M10 60V40'/%3E%3Cg fill='%23a6e3b8' stroke='none'%3E%3Ccircle cx='40' cy='30' r='2.5'/%3E%3Ccircle cx='30' cy='45' r='2.5'/%3E%3Ccircle cx='10' cy='40' r='2.5'/%3E%3C/g%3E%3C/g%3E%3Cuse href='%23c' filter='url(%23g)' opacity='0.9'/%3E%3C/svg%3E"); }
+#UNIDAD3.tab-panel::before { opacity: 0.25; }
+@keyframes patronRespiraU3 { 50% { opacity: 0.42; } }
+#UNIDAD3.tab-panel::before { animation-name: patronRespiraU3; }
+
+/* Las barras y cajas de adentro también son de vidrio */
+:is(#UNIDAD1, #UNIDAD2, #UNIDAD3) .sub-pestanas { background: var(--vidrio); -webkit-backdrop-filter: blur(18px) saturate(1.6); backdrop-filter: blur(18px) saturate(1.6); }
+:is(#UNIDAD1, #UNIDAD2, #UNIDAD3) :is(.saber-mas, .a-fondo, .topic-item, .media-chip, .competencia, .tarea.sin-fondo .tarea-contenido) {
+    background-color: color-mix(in srgb, var(--vidrio) 70%, transparent); }
+@media (prefers-reduced-motion: reduce) { :is(#UNIDAD1, #UNIDAD2, #UNIDAD3).tab-panel::before { animation: none; } }

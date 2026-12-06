@@ -1207,3 +1207,19 @@ if (tareaTextura) {
         entrarCon(b, `${st.dataset.num} · ${st.dataset.corto}`, () => irAElemento(st.id), u.rgb);
     }));
 })();
+
+/* Vidrio de las unidades: el patrón brilla más alrededor del mouse */
+(() => {
+    let pendiente = null;
+    addEventListener('pointermove', (e) => {
+        if (pendiente) return;
+        pendiente = requestAnimationFrame(() => {
+            pendiente = null;
+            const panel = document.querySelector(':is(#UNIDAD1, #UNIDAD2, #UNIDAD3).tab-panel.active');
+            if (!panel) return;
+            const r = panel.getBoundingClientRect();
+            panel.style.setProperty('--px', `${Math.round(e.clientX - r.left)}px`);
+            panel.style.setProperty('--py', `${Math.round(e.clientY - r.top)}px`);
+        });
+    }, { passive: true });
+})();
