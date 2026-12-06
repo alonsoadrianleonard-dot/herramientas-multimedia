@@ -358,6 +358,99 @@ document.querySelectorAll('.pregunta').forEach((q) => {
     });
 });
 
+/* ============ PONTE A PRUEBA EN SU PROPIA VENTANA ============
+   Las preguntas ya no se ven dentro del texto: cada subtema tiene un botón
+   (en su portada y al final) que abre una ventana con una pregunta a la vez,
+   la explicación de cada respuesta y la calificación al terminar. */
+const ventanaQuiz = document.createElement('div');
+ventanaQuiz.className = 'ventana-quiz modal-hidden';
+ventanaQuiz.setAttribute('role', 'dialog');
+ventanaQuiz.setAttribute('aria-modal', 'true');
+ventanaQuiz.setAttribute('aria-label', 'Ponte a prueba');
+ventanaQuiz.innerHTML = `<div class="vq-caja">
+    <button type="button" class="vq-cerrar" aria-label="Cerrar">&times;</button>
+    <p class="vq-tema"></p>
+    <div class="vq-barra"><span></span></div>
+    <div class="vq-cuerpo" aria-live="polite"></div>
+</div>`;
+document.body.appendChild(ventanaQuiz);
+const vqCuerpo = ventanaQuiz.querySelector('.vq-cuerpo');
+let quizActual = null;                 // { titulo, preguntas: [{q, opciones, correcta, explica}], k, aciertos, boton }
+
+function cerrarQuiz() {
+    if (ventanaQuiz.classList.contains('modal-hidden')) return;
+    ventanaQuiz.classList.add('modal-hidden');
+    quizActual?.boton?.focus();
+}
+
+function mostrarPregunta() {
+    const { preguntas, k } = quizActual;
+    ventanaQuiz.querySelector('.vq-barra span').style.width = `${(k / preguntas.length) * 100}%`;
+    if (k >= preguntas.length) {
+        const n = preguntas.length, a = quizActual.aciertos;
+        const frase = a === n ? '¡Perfecto! Te lo sabes todo.' : a >= n / 2 ? 'Bien hecho. Repasa lo que fallaste.' : 'Vuelve a leer el tema y repítelo.';
+        vqCuerpo.innerHTML = `<div class="vq-final"><b>${a} de ${n}</b><p>${frase}</p>
+            <div class="vq-acciones"><button type="button" class="vq-repetir">Repetir</button><button type="button" class="vq-salir">Cerrar</button></div></div>`;
+        vqCuerpo.querySelector('.vq-repetir').addEventListener('click', () => { quizActual.k = 0; quizActual.aciertos = 0; mostrarPregunta(); });
+        vqCuerpo.querySelector('.vq-salir').addEventListener('click', cerrarQuiz);
+        vqCuerpo.querySelector('.vq-repetir').focus();
+        return;
+    }
+    const p = preguntas[k];
+    vqCuerpo.innerHTML = `<p class="vq-num">Pregunta ${k + 1} de ${preguntas.length}</p>
+        <h3 class="vq-q">${p.q}</h3>
+        <div class="vq-opciones">${p.opciones.map((o, j) => `<button type="button" data-j="${j}">${o}</button>`).join('')}</div>
+        <p class="vq-retro"></p>
+        <button type="button" class="vq-siguiente" hidden>${k + 1 < preguntas.length ? 'Siguiente &#8594;' : 'Ver mi calificación'}</button>`;
+    const retro = vqCuerpo.querySelector('.vq-retro'), sig = vqCuerpo.querySelector('.vq-siguiente');
+    vqCuerpo.querySelectorAll('.vq-opciones button').forEach((b) => b.addEventListener('click', () => {
+        const j = Number(b.dataset.j), bien = j === p.correcta;
+        if (bien) quizActual.aciertos++;
+        vqCuerpo.querySelectorAll('.vq-opciones button').forEach((o) => {
+            o.disabled = true;
+            if (Number(o.dataset.j) === p.correcta) o.classList.add('bien');
+        });
+        if (!bien) b.classList.add('mal');
+        retro.textContent = (bien ? '¡Correcto! ' : `No. La respuesta es «${p.opciones[p.correcta]}». `) + (p.explica || '');
+        retro.className = 'vq-retro ' + (bien ? 'bien' : 'mal');
+        sig.hidden = false;
+        sig.focus();
+    }));
+    sig.addEventListener('click', () => { quizActual.k++; mostrarPregunta(); });
+    vqCuerpo.querySelector('.vq-opciones button').focus();
+}
+
+document.querySelectorAll('.subtema').forEach((st) => {
+    const quiz = st.querySelector('.quiz');
+    if (!quiz) return;
+    const preguntas = [...quiz.querySelectorAll('.pregunta')].map((q) => ({
+        q: q.querySelector('.q').innerHTML,
+        opciones: [...q.querySelectorAll('.opciones button')].map((b) => b.innerHTML),
+        correcta: Number(q.dataset.correcta),
+        explica: q.dataset.explica || '',
+    }));
+    if (!preguntas.length) return;
+    quiz.hidden = true;
+    const abrir = (boton) => {
+        quizActual = { titulo: textoSubtema(st), preguntas, k: 0, aciertos: 0, boton };
+        ventanaQuiz.querySelector('.vq-tema').textContent = `Ponte a prueba · ${quizActual.titulo}`;
+        ventanaQuiz.classList.remove('modal-hidden');
+        mostrarPregunta();
+    };
+    const crear = (clase) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = `boton-quiz ${clase}`;
+        b.innerHTML = `<span aria-hidden="true">&#10067;</span> Ponte a prueba <small>${preguntas.length} preguntas</small>`;
+        b.addEventListener('click', () => abrir(b));
+        return b;
+    };
+    st.querySelector('.sub-portada')?.appendChild(crear('en-portada'));
+    quiz.before(crear('al-final'));
+});
+ventanaQuiz.addEventListener('click', (e) => { if (e.target === ventanaQuiz || e.target.closest('.vq-cerrar')) cerrarQuiz(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') cerrarQuiz(); });
+
 /* ============ MODO OSCURO / CLARO ============ */
 const themeToggle = document.getElementById('themeToggle');
 const pageBody = document.body;
