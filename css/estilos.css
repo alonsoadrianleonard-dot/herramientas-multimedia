@@ -1560,3 +1560,103 @@ body[data-tema="UNIDAD2"] #UNIDAD2.tab-panel { background-color: color-mix(in sr
 /* La sección de RA de 3.2.2 ya no tiene fondo propio: usa el de toda la unidad */
 .tarea.sin-fondo { min-height: 0; overflow: visible; background: none; box-shadow: none; }
 .tarea.sin-fondo .tarea-contenido { max-width: none; margin: 0; padding: 22px 24px; border: 1px solid rgba(0, 240, 255, 0.4); border-radius: 14px; }
+
+/* =====================================================================
+   CARRUSELES MÁS GRANDES + CORTINA AL ENTRAR + CARRUSEL DEL INICIO
+   ===================================================================== */
+/* Tarjetas de las unidades: grandes, en vertical, con botón «Entrar» siempre visible */
+.sub-carrusel { margin: 22px -6px 18px; }
+.car-ventana-continua { padding: 14px 0 18px; }
+.car-pista-continua { gap: 22px; }
+.car-tarjeta { flex: 0 0 360px; flex-direction: column; min-height: 0; border-width: 3px; border-radius: 18px;
+               box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22); }
+.car-img { flex: none; height: 190px; transition: transform 0.4s; }
+.car-tarjeta:hover .car-img { transform: scale(1.06); }
+.car-texto { padding: 14px 18px 62px; gap: 5px; justify-content: flex-start; }
+.car-texto b { font-size: 0.9rem; }
+.car-texto strong { font-size: 1.25rem; }
+.car-texto small { font-size: 0.92rem; -webkit-line-clamp: 3; }
+.car-abrir { position: absolute; left: 18px; right: auto; bottom: 16px; padding: 9px 18px; font-size: 0.95rem;
+             opacity: 1; transform: none; box-shadow: 0 4px 14px rgba(var(--tema-rgb, 26, 95, 164), 0.45); transition: transform 0.2s, box-shadow 0.2s; }
+.car-tarjeta:hover .car-abrir, .car-tarjeta:focus-visible .car-abrir { transform: translateX(6px); box-shadow: 0 6px 20px rgba(var(--tema-rgb, 26, 95, 164), 0.7); }
+.car-tarjeta:hover, .car-tarjeta:focus-visible { border-color: var(--tema, var(--accent)); transform: translateY(-6px) scale(1.03); }
+.car-tarjeta.actual { box-shadow: 0 0 0 4px rgba(var(--tema-rgb, 26, 95, 164), 0.3), 0 10px 28px rgba(0, 0, 0, 0.22); }
+.car-tarjeta.actual .car-abrir::before { content: "✓ "; }
+.sub-carrusel .car-flecha { width: 54px; height: 54px; font-size: 2rem; background: var(--tema, var(--accent)); color: #fff;
+                            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35); border: 3px solid #fff; }
+.sub-carrusel .car-flecha:hover { transform: translateY(-50%) scale(1.12); }
+.sub-carrusel .car-prev { left: -4px; } .sub-carrusel .car-next { right: -4px; }
+.car-pausa { width: 38px; height: 38px; font-size: 0.85rem; right: 22px; top: 22px; }
+@media (max-width: 768px) {
+    .car-tarjeta { flex-basis: 280px; }
+    .car-img { flex-basis: auto; height: 150px; }
+    .car-texto strong { font-size: 1.1rem; }
+    .sub-carrusel .car-flecha { width: 44px; height: 44px; font-size: 1.6rem; }
+}
+
+/* La tarjeta tocada se hunde, brilla y suelta una onda */
+.pulsada { animation: tarjetaPulsada 0.5s ease-out; }
+.pulsada::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+                  box-shadow: 0 0 0 0 rgba(var(--tema-rgb, var(--c, 26, 95, 164)), 0.8); animation: tarjetaOnda 0.6s ease-out; }
+@keyframes tarjetaPulsada { 0% { transform: scale(1.03); } 30% { transform: scale(0.94); filter: brightness(1.25); } 100% { transform: scale(1.03); } }
+@keyframes tarjetaOnda { to { box-shadow: 0 0 0 26px rgba(var(--tema-rgb, var(--c, 26, 95, 164)), 0); } }
+
+/* Cortina que cruza la pantalla con el nombre de la sección */
+.cortina-entrar { position: fixed; inset: 0; z-index: 3000; display: grid; place-items: center; pointer-events: none;
+                  background: linear-gradient(120deg, rgba(var(--c), 1), rgba(var(--c), 0.85) 55%, rgba(0, 0, 0, 0.85));
+                  animation: cortinaEntra 0.45s cubic-bezier(0.7, 0, 0.3, 1) both; }
+.cortina-entrar.saliendo { animation: cortinaSale 0.6s cubic-bezier(0.7, 0, 0.3, 1) both; }
+.cortina-texto { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 0 24px; text-align: center; color: #fff;
+                 font-size: clamp(1.6rem, 4.5vw, 3.2rem); font-weight: 900; line-height: 1.1; text-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+                 animation: cortinaTexto 0.5s 0.15s ease both; }
+.cortina-texto small { font-size: 0.95rem; font-weight: bold; letter-spacing: 3px; text-transform: uppercase; opacity: 0.85; }
+@keyframes cortinaEntra { from { clip-path: circle(0% at 50% 50%); } to { clip-path: circle(150% at 50% 50%); } }
+@keyframes cortinaSale { from { clip-path: inset(0 0 0 0); opacity: 1; } to { clip-path: inset(0 0 0 100%); opacity: 0.6; } }
+@keyframes cortinaTexto { from { opacity: 0; transform: translateY(24px) scale(0.95); } to { opacity: 1; transform: none; } }
+
+/* Carrusel grande del inicio */
+.inicio-carrusel { --c: 224, 96, 27; position: relative; margin: 26px 0 30px; }
+.ini-ventana { overflow: hidden; border-radius: 24px; box-shadow: 0 18px 44px rgba(var(--c), 0.35); transition: box-shadow 0.6s; }
+.ini-pista { display: flex; transition: transform 0.75s cubic-bezier(0.65, 0, 0.25, 1); }
+.ini-diapo { position: relative; flex: 0 0 100%; min-height: 440px; display: flex; align-items: flex-end; overflow: hidden; isolation: isolate; color: #fff; }
+.ini-foto { position: absolute; inset: 0; z-index: -2; background-size: cover; background-position: center; transform: scale(1.12); transition: transform 7s linear; }
+.ini-diapo.activa .ini-foto { transform: scale(1); }
+.ini-diapo::before { content: ""; position: absolute; inset: 0; z-index: -1;
+                     background: linear-gradient(100deg, rgba(var(--c), 0.97) 0%, rgba(var(--c), 0.85) 45%, rgba(0, 0, 0, 0.15) 100%); }
+.ini-num { position: absolute; right: 26px; top: -10px; font-size: clamp(8rem, 22vw, 15rem); font-weight: 900; line-height: 1; opacity: 0.22; }
+.ini-texto { max-width: 700px; padding: 44px 44px 54px 96px; }
+.ini-diapo.activa .ini-texto > * { animation: entraContenido 0.6s ease both; }
+.ini-diapo.activa .ini-texto > :nth-child(2) { animation-delay: 0.08s; }
+.ini-diapo.activa .ini-texto > :nth-child(3) { animation-delay: 0.16s; }
+.ini-diapo.activa .ini-texto > :nth-child(4) { animation-delay: 0.24s; }
+.ini-diapo.activa .ini-texto > :nth-child(5) { animation-delay: 0.32s; }
+.ini-etiqueta { margin: 0; font-size: 0.85rem; font-weight: bold; letter-spacing: 2px; text-transform: uppercase; opacity: 0.9; }
+.inicio-carrusel .ini-texto h3 { margin: 6px 0 10px; padding: 0; border: 0; background: none; color: #fff; font-size: clamp(2rem, 5vw, 3.1rem); line-height: 1.05; }
+.inicio-carrusel .ini-texto h3::before, .inicio-carrusel .ini-texto h3::after { content: none; }
+.ini-texto > p:not(.ini-etiqueta) { margin: 0 0 16px; font-size: 1.08rem; line-height: 1.5; }
+.ini-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+.ini-chip { position: relative; padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.55); cursor: pointer;
+            background: rgba(255, 255, 255, 0.14); color: #fff; font: inherit; font-size: 0.85rem; transition: background 0.2s, transform 0.2s; }
+.ini-chip:hover, .ini-chip:focus-visible { background: rgba(255, 255, 255, 0.32); transform: translateY(-2px); }
+.ini-entrar { position: relative; padding: 15px 30px; border: 0; border-radius: 999px; cursor: pointer; font: inherit; font-size: 1.15rem; font-weight: 900;
+              background: #fff; color: rgb(var(--c)); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3); transition: transform 0.2s, box-shadow 0.2s; }
+.ini-entrar:hover, .ini-entrar:focus-visible { transform: translateY(-3px) scale(1.04); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4); }
+.ini-flecha { position: absolute; top: 50%; z-index: 2; width: 58px; height: 58px; margin-top: -29px; border-radius: 50%; cursor: pointer;
+              border: 3px solid #fff; background: rgba(0, 0, 0, 0.35); color: #fff; font-size: 2.2rem; line-height: 1; backdrop-filter: blur(4px);
+              transition: background 0.2s, transform 0.2s; }
+.ini-flecha:hover { background: rgb(var(--c)); transform: scale(1.1); }
+.ini-prev { left: 14px; } .ini-next { right: 14px; }
+.ini-puntos { display: flex; justify-content: center; gap: 12px; margin-top: 16px; }
+.ini-puntos button { width: 16px; height: 16px; padding: 0; border-radius: 999px; cursor: pointer; border: 3px solid rgb(var(--c));
+                     background: transparent; transition: width 0.3s, background 0.3s; }
+.ini-puntos button[aria-current="true"] { width: 44px; background: rgb(var(--c)); }
+.ini-barra { position: absolute; left: 24px; right: 24px; top: 14px; height: 4px; border-radius: 4px; overflow: hidden; background: rgba(255, 255, 255, 0.3); }
+.ini-barra span { display: block; height: 100%; background: #fff; transform-origin: left; transform: scaleX(0); }
+@media (max-width: 700px) {
+    .ini-diapo { min-height: 520px; }
+    .ini-texto { padding: 34px 22px 80px; }
+    .ini-entrar { padding: 12px 22px; font-size: 1rem; }
+    .ini-flecha { top: auto; bottom: 10px; margin: 0; width: 46px; height: 46px; font-size: 1.7rem; }
+    .ini-prev { left: auto; right: 66px; } .ini-next { right: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .ini-pista, .ini-foto { transition: none; } }

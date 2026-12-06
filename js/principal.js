@@ -161,6 +161,31 @@ function irAElemento(id, desplazar = true) {
     return true;
 }
 
+/* Transición al entrar desde un carrusel: la tarjeta se hunde y brilla, una cortina
+   del color de la unidad cruza la pantalla con el nombre de a dónde vas, y detrás
+   de la cortina se abre la sección. Así se nota que el clic sí hizo algo. */
+let entrando = false;
+function entrarCon(tarjeta, texto, accion, rgb) {
+    if (entrando) return;
+    if (pocoMovimientoGlobal) { accion(); return; }
+    entrando = true;
+    tarjeta.classList.remove('pulsada'); void tarjeta.offsetWidth; tarjeta.classList.add('pulsada');
+    const color = rgb || getComputedStyle(tarjeta).getPropertyValue('--tema-rgb').trim() || '26, 95, 164';
+    const cortina = document.createElement('div');
+    cortina.className = 'cortina-entrar';
+    cortina.style.setProperty('--c', color);
+    cortina.innerHTML = `<span class="cortina-texto"><small>Entrando a</small>${texto}</span>`;
+    cortina.setAttribute('aria-hidden', 'true');
+    setTimeout(() => {
+        document.body.appendChild(cortina);
+        setTimeout(() => {
+            accion();
+            cortina.classList.add('saliendo');
+            setTimeout(() => { cortina.remove(); entrando = false; tarjeta.classList.remove('pulsada'); }, 650);
+        }, 620);
+    }, 220);
+}
+
 // Construye el carrusel, las pestañas y los botones «anterior / siguiente» de cada unidad
 document.querySelectorAll('.tab-panel').forEach((unidad) => {
     const subtemas = [...unidad.querySelectorAll('.subtema')];
@@ -247,11 +272,14 @@ document.querySelectorAll('.tab-panel').forEach((unidad) => {
     const tarjeta = (st) => `<button type="button" class="car-tarjeta" data-subtema="${st.id}">
         <span class="car-img" style="background-image:url('${st.dataset.img}')"></span>
         <span class="car-texto"><b>${st.dataset.num}</b><strong>${st.dataset.corto}</strong><small>${st.dataset.resumen}</small></span>
-        <span class="car-abrir" aria-hidden="true">Abrir &#8594;</span></button>`;
+        <span class="car-abrir" aria-hidden="true">Entrar &#8594;</span></button>`;
     pista.innerHTML = subtemas.map(tarjeta).join('') + subtemas.map(tarjeta).join('');
     pista.querySelectorAll('.car-tarjeta').forEach((t, k) => {
         if (k >= subtemas.length) { t.setAttribute('aria-hidden', 'true'); t.tabIndex = -1; }
-        t.addEventListener('click', () => abrirSubtema(document.getElementById(t.dataset.subtema)));
+        t.addEventListener('click', () => {
+            const st = document.getElementById(t.dataset.subtema);
+            entrarCon(t, `${st.dataset.num} · ${st.dataset.corto}`, () => abrirSubtema(st));
+        });
     });
     carril.innerHTML = `<button type="button" class="car-flecha car-prev" aria-label="Subtema anterior">&#8249;</button>
         <div class="car-ventana-continua"></div>
@@ -1093,4 +1121,89 @@ if (tareaTextura) {
         }
     }
     requestAnimationFrame(cuadro);
+})();
+
+/* ============ CARRUSEL GRANDE DEL INICIO: UNA DIAPOSITIVA POR UNIDAD ============
+   Cada diapositiva ocupa todo el ancho, con foto, color y temas de su unidad.
+   Avanza sola cada 7 segundos (se detiene con el mouse encima), tiene flechas,
+   puntos, deslizamiento con el dedo y flechas del teclado. «Entrar» abre la
+   unidad con la misma cortina de los otros carruseles. */
+(() => {
+    const caja = document.querySelector('.inicio-carrusel');
+    if (!caja) return;
+    const UNIDADES = [
+        { id: 'UNIDAD1', n: 1, rgb: '224, 96, 27', img: 'images/temas/u13_muybridge.jpg', nombre: '¿Qué es la multimedia?',
+          texto: 'Los medios que forman la multimedia, cómo se produce un proyecto, la cámara, la imagen y el audio, y la animación hasta llegar a la realidad virtual.' },
+        { id: 'UNIDAD2', n: 2, rgb: '10, 143, 156', img: 'images/temas/u22_quest.jpg', nombre: 'Realidad aumentada',
+          texto: 'De dónde viene la realidad virtual, los entornos y motores para crearla, los lenguajes de desarrollo y las tecnologías emergentes, con el perrito 3D.' },
+        { id: 'UNIDAD3', n: 3, rgb: '46, 139, 79', img: 'images/temas/t3_hololens.jpg', nombre: 'Multimedia en la informática',
+          texto: 'Interfaces, web, videojuegos, streaming, IA, RA y RV, accesibilidad y derechos de autor; con el pasillo virtual y el filtro del burro.' },
+    ];
+    const diapo = (u) => {
+        const subs = [...document.querySelectorAll(`#${u.id} .subtema`)];
+        const chips = subs.map((st) => `<button type="button" class="ini-chip" data-ir="${st.id}"><b>${st.dataset.num}</b> ${st.dataset.corto}</button>`).join('');
+        return `<article class="ini-diapo" style="--c:${u.rgb}" role="group" aria-roledescription="diapositiva" aria-label="Unidad ${u.n} de 3">
+            <span class="ini-foto" style="background-image:url('${u.img}')" aria-hidden="true"></span>
+            <b class="ini-num" aria-hidden="true">${u.n}</b>
+            <div class="ini-texto">
+                <p class="ini-etiqueta">Unidad ${u.n} · ${subs.length} temas</p>
+                <h3>${u.nombre}</h3>
+                <p>${u.texto}</p>
+                <div class="ini-chips">${chips}</div>
+                <button type="button" class="ini-entrar" data-unidad="${u.id}">Entrar a la Unidad ${u.n} &#8594;</button>
+            </div>
+        </article>`;
+    };
+    caja.innerHTML = `<div class="ini-ventana"><div class="ini-pista">${UNIDADES.map(diapo).join('')}</div></div>
+        <button type="button" class="ini-flecha ini-prev" aria-label="Unidad anterior">&#8249;</button>
+        <button type="button" class="ini-flecha ini-next" aria-label="Unidad siguiente">&#8250;</button>
+        <div class="ini-puntos">${UNIDADES.map((u, k) => `<button type="button" aria-label="Ver la Unidad ${u.n}" style="--c:${u.rgb}"></button>`).join('')}</div>
+        <div class="ini-barra"><span></span></div>`;
+    const pista = caja.querySelector('.ini-pista');
+    const diapos = [...caja.querySelectorAll('.ini-diapo')];
+    const puntos = [...caja.querySelectorAll('.ini-puntos button')];
+    const barra = caja.querySelector('.ini-barra span');
+    let actual = 0, encima = false, inicio = performance.now();
+    const DURA = 7000;
+    function ir(k) {
+        actual = (k + diapos.length) % diapos.length;
+        pista.style.transform = `translateX(${-actual * 100}%)`;
+        diapos.forEach((d, i) => { d.classList.toggle('activa', i === actual); d.inert = i !== actual; });
+        puntos.forEach((p, i) => p.setAttribute('aria-current', i === actual));
+        caja.style.setProperty('--c', UNIDADES[actual].rgb);
+        inicio = performance.now();
+    }
+    ir(0);
+    caja.querySelector('.ini-prev').addEventListener('click', () => ir(actual - 1));
+    caja.querySelector('.ini-next').addEventListener('click', () => ir(actual + 1));
+    puntos.forEach((p, i) => p.addEventListener('click', () => ir(i)));
+    caja.addEventListener('mouseenter', () => { encima = true; });
+    caja.addEventListener('mouseleave', () => { encima = false; inicio = performance.now() - parseFloat(barra.dataset.p || 0) * DURA; });
+    caja.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') ir(actual - 1); if (e.key === 'ArrowRight') ir(actual + 1); });
+    let toqueX = null;
+    caja.addEventListener('touchstart', (e) => { toqueX = e.touches[0].clientX; }, { passive: true });
+    caja.addEventListener('touchend', (e) => {
+        if (toqueX === null) return;
+        const d = e.changedTouches[0].clientX - toqueX; toqueX = null;
+        if (Math.abs(d) > 45) ir(actual + (d < 0 ? 1 : -1));
+    });
+    function avanzar(ahora) {
+        requestAnimationFrame(avanzar);
+        if (!caja.offsetParent || pocoMovimientoGlobal) return;
+        if (encima) { inicio = ahora - parseFloat(barra.dataset.p || 0) * DURA; return; }
+        const p = Math.min(1, (ahora - inicio) / DURA);
+        barra.dataset.p = p; barra.style.transform = `scaleX(${p})`;
+        if (p >= 1) ir(actual + 1);
+    }
+    requestAnimationFrame(avanzar);
+
+    caja.querySelectorAll('.ini-entrar').forEach((b) => b.addEventListener('click', () => {
+        const u = UNIDADES.find((x) => x.id === b.dataset.unidad);
+        entrarCon(b.closest('.ini-diapo'), `Unidad ${u.n} · ${u.nombre}`, () => { abrirUnidad(u.id); irArriba(); }, u.rgb);
+    }));
+    caja.querySelectorAll('.ini-chip').forEach((b) => b.addEventListener('click', () => {
+        const st = document.getElementById(b.dataset.ir);
+        const u = UNIDADES.find((x) => x.id === st.closest('.tab-panel').id);
+        entrarCon(b, `${st.dataset.num} · ${st.dataset.corto}`, () => irAElemento(st.id), u.rgb);
+    }));
 })();
