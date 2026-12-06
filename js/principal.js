@@ -270,7 +270,7 @@ document.querySelectorAll('.tab-panel').forEach((unidad) => {
     const pista = document.createElement('div');
     pista.className = 'car-pista-continua';
     const tarjeta = (st) => `<button type="button" class="car-tarjeta" data-subtema="${st.id}">
-        <span class="car-img" style="background-image:url('${st.dataset.img}')"></span>
+        <span class="car-img" style="background-image:url('${st.dataset.img.replace('images/temas/', 'images/temas/mini/')}')"></span>
         <span class="car-texto"><b>${st.dataset.num}</b><strong>${st.dataset.corto}</strong><small>${st.dataset.resumen}</small></span>
         <span class="car-abrir" aria-hidden="true">Entrar &#8594;</span></button>`;
     pista.innerHTML = subtemas.map(tarjeta).join('') + subtemas.map(tarjeta).join('');
@@ -562,8 +562,21 @@ window.googleTranslateFailed = function () {
     if (currentLang === 'en') applyManualLanguage('en');
 };
 
+// El script de Google Translate (pesado) se descarga solo cuando hace falta:
+// si la persona ya había elegido inglés, o la primera vez que presiona EN
+let traductorPedido = false;
+function cargarTraductor() {
+    if (traductorPedido) return;
+    traductorPedido = true;
+    const sc = document.createElement('script');
+    sc.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
+    sc.onerror = () => window.googleTranslateFailed();
+    document.body.appendChild(sc);
+}
+
 applyManualLanguage('es'); // textos originales en español
 updateLangButton(currentLang);
+if (currentLang === 'en') cargarTraductor();
 
 langToggle.addEventListener('click', () => {
     const newLang = currentLang === 'en' ? 'es' : 'en';
@@ -573,7 +586,7 @@ langToggle.addEventListener('click', () => {
 
     if (newLang === 'en') {
         if (googleReady) translateWithGoogle('en');
-        else applyManualLanguage('en');
+        else { applyManualLanguage('en'); cargarTraductor(); }   // al cargar, Google traduce el resto
     } else if (googleReady) {
         restoreSpanish();
     } else {
@@ -652,9 +665,14 @@ if (letraHimno && videoHimno) {
             },
         });
     };
-    const api = document.createElement('script');
-    api.src = 'https://www.youtube.com/iframe_api';
-    document.head.appendChild(api);
+    // El video y su API se descargan cuando el himno está por verse, no al abrir la página
+    new IntersectionObserver((entradas, io) => {
+        if (!entradas.some((e) => e.isIntersecting)) return;
+        io.disconnect();
+        const api = document.createElement('script');
+        api.src = 'https://www.youtube.com/iframe_api';
+        document.head.appendChild(api);
+    }, { rootMargin: '400px' }).observe(videoHimno);
 }
 
 /* ============ UNIDAD 3: LOS FONDOS INTERACTIVOS ============
@@ -1175,11 +1193,11 @@ if (tareaTextura) {
     const caja = document.querySelector('.inicio-carrusel');
     if (!caja) return;
     const UNIDADES = [
-        { id: 'UNIDAD1', n: 1, rgb: '224, 96, 27', img: 'images/temas/u13_muybridge.jpg', nombre: '¿Qué es la multimedia?',
+        { id: 'UNIDAD1', n: 1, rgb: '224, 96, 27', img: 'images/temas/u13_muybridge.webp', nombre: '¿Qué es la multimedia?',
           texto: 'Los medios que forman la multimedia, cómo se produce un proyecto, la cámara, la imagen y el audio, y la animación hasta llegar a la realidad virtual.' },
-        { id: 'UNIDAD2', n: 2, rgb: '10, 143, 156', img: 'images/temas/u22_quest.jpg', nombre: 'Realidad aumentada',
+        { id: 'UNIDAD2', n: 2, rgb: '10, 143, 156', img: 'images/temas/u22_quest.webp', nombre: 'Realidad aumentada',
           texto: 'De dónde viene la realidad virtual, los entornos y motores para crearla, los lenguajes de desarrollo y las tecnologías emergentes, con el perrito 3D.' },
-        { id: 'UNIDAD3', n: 3, rgb: '46, 139, 79', img: 'images/temas/t3_hololens.jpg', nombre: 'Multimedia en la informática',
+        { id: 'UNIDAD3', n: 3, rgb: '46, 139, 79', img: 'images/temas/t3_hololens.webp', nombre: 'Multimedia en la informática',
           texto: 'Interfaces, web, videojuegos, streaming, IA, RA y RV, accesibilidad y derechos de autor; con el pasillo virtual y el filtro del burro.' },
     ];
     const diapo = (u) => {

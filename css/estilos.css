@@ -485,6 +485,7 @@ body.dark-mode .tab-panel h4 {
     margin: 10px auto 0;
     border-radius: 4px;
     max-width: 100%;
+    height: auto;          /* con width/height en el HTML, guarda la proporción */
 }
 
 a {
@@ -1779,3 +1780,14 @@ body.en-sonido[data-tema] .fondo-xr-pagina { opacity: 0; visibility: hidden; }
 .demo-sonido.sin-fondo .tarea-contenido { border-color: rgba(126, 232, 250, 0.5); }
 body.sonido-activo .sonido-btn { box-shadow: 0 0 0 0 rgba(126, 232, 250, 0.7); animation: latido 1.2s ease-out infinite; }
 @keyframes latido { to { box-shadow: 0 0 0 16px rgba(126, 232, 250, 0); } }
+
+/* ===== OPTIMIZACIÓN: lo que no se ve no se anima ===== */
+/* Los fondos de cada unidad se quedan quietos mientras otra sección está abierta,
+   y los perritos dejan de moverse dentro de las unidades (ahí los tapa el fondo de la unidad) */
+body:not([data-tema="UNIDAD1"]) .fondo-u1, body:not([data-tema="UNIDAD1"]) .fondo-u1 *,
+body:not([data-tema="UNIDAD2"]) .fondo-u2, body:not([data-tema="UNIDAD2"]) .fondo-u2 *,
+body:not([data-tema="UNIDAD3"]) .fondo-xr-pagina, body:not([data-tema="UNIDAD3"]) .fondo-xr-pagina *,
+body.en-sonido .fondo-xr-pagina, body.en-sonido .fondo-xr-pagina * { animation-play-state: paused !important; }
+body[data-tema^="UNIDAD"]::before { animation-play-state: paused; }
+/* Las secciones fuera de pantalla no se dibujan hasta acercarse */
+.a-fondo { content-visibility: auto; contain-intrinsic-size: auto 700px; }
