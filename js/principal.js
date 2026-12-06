@@ -79,6 +79,64 @@ tabButtons.forEach((btn) => {
 });
 document.body.dataset.tema = document.querySelector('.tab-btn.active')?.dataset.tab || 'INICIO';
 
+/* ============ SONIDITO AL CAMBIAR DE UNIDAD ============
+   Campanitas suaves hechas en el momento con Web Audio (no se descarga ningún archivo).
+   Cada sección tiene su propia melodía corta; suena con cualquier forma de entrar
+   (menú, carrusel, chips, migas) porque escucha el cambio de body[data-tema]. */
+(() => {
+    const MELODIAS = {
+        INICIO:      [[1046.5, 0], [783.99, 0.09]],                       // Do6 → Sol5: «de vuelta a casa»
+        UNIDAD1:     [[659.25, 0], [830.61, 0.07], [987.77, 0.14]],       // Mi mayor, cálido
+        UNIDAD2:     [[880, 0], [1108.73, 0.07], [1318.51, 0.14]],        // La mayor, brillante
+        UNIDAD3:     [[1174.66, 0], [1479.98, 0.06], [1760, 0.12], [1975.53, 0.18]], // Re mayor con destello
+        REFERENCIAS: [[783.99, 0], [1174.66, 0.1]]                         // Sol5 → Re6, quinta tranquila
+    };
+    let ctx = null, salida = null;
+    function preparar() {
+        if (ctx) return true;
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return false;
+        ctx = new AC();
+        // Cadena: volumen general → un eco muy corto que da sensación de espacio
+        salida = ctx.createGain(); salida.gain.value = 0.16;
+        const eco = ctx.createDelay(); eco.delayTime.value = 0.13;
+        const retro = ctx.createGain(); retro.gain.value = 0.22;
+        const filtro = ctx.createBiquadFilter(); filtro.type = 'lowpass'; filtro.frequency.value = 2600;
+        salida.connect(ctx.destination);
+        salida.connect(eco); eco.connect(filtro); filtro.connect(retro); retro.connect(eco); retro.connect(ctx.destination);
+        return true;
+    }
+    // Una campanita: tono puro + armónico suave que se apaga rápido (timbre de cristal)
+    function campana(f, t, fuerza) {
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(fuerza, t + 0.008);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.9);
+        g.connect(salida);
+        const o1 = ctx.createOscillator(); o1.type = 'sine'; o1.frequency.value = f; o1.connect(g);
+        const g2 = ctx.createGain();
+        g2.gain.setValueAtTime(0.35, t); g2.gain.exponentialRampToValueAtTime(0.001, t + 0.25);
+        const o2 = ctx.createOscillator(); o2.type = 'sine'; o2.frequency.value = f * 2.76; o2.connect(g2); g2.connect(g);
+        [o1, o2].forEach((o) => { o.start(t); o.stop(t + 1); });
+    }
+    function sonar(tema) {
+        const notas = MELODIAS[tema];
+        if (!notas || !preparar()) return;
+        if (ctx.state === 'suspended') ctx.resume();
+        const t0 = ctx.currentTime + 0.02;
+        notas.forEach(([f, d], i) => campana(f, t0 + d, i === notas.length - 1 ? 0.5 : 0.38));
+    }
+    let anterior = document.body.dataset.tema;
+    new MutationObserver(() => {
+        const tema = document.body.dataset.tema;
+        if (tema === anterior) return;
+        anterior = tema;
+        // Solo después de que la persona ya tocó la página (los navegadores lo exigen)
+        if (navigator.userActivation && !navigator.userActivation.hasBeenActive) return;
+        sonar(tema);
+    }).observe(document.body, { attributes: true, attributeFilter: ['data-tema'] });
+})();
+
 /* ============ SUBTEMAS: CARRUSEL, PESTAÑAS, MENÚ Y MIGAS ============
    Cada unidad ya no es un pergamino: cada subtema (.subtema) es una pestaña y solo
    se ve uno a la vez. Arriba de los subtemas hay un carrusel que avanza solo y
