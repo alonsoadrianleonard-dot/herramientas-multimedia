@@ -19,7 +19,7 @@
     }
     </script>
     <!-- Estilos de la página -->
-    <link rel="stylesheet" href="css/estilos.css?v=202612051400">
+    <link rel="stylesheet" href="css/estilos.css?v=202612051830">
     <title>HMGRANREPOSITORIO</title>
 </head>
 <body>
@@ -1686,8 +1686,8 @@
                     <div class="tarea demo demo-textura">
                         <div class="tarea-fondo textura-papel" aria-hidden="true"></div>
                         <div class="tarea-contenido">
-                            <p class="tarea-etiqueta">Pruébalo aquí · fondo con textura</p>
-                            <h4 class="tarea-titulo">Texturas en interfaces y en la web</h4>
+                            <p class="tarea-etiqueta">Unidad 3 · 3.1.1 Interfaces y experiencia de usuario</p>
+                            <h4 class="tarea-titulo">El material de una interfaz: las texturas</h4>
                             <div class="textura-botones" role="group" aria-label="Cambiar la textura del fondo">
                                 <span>Cambia el fondo:</span>
                                 <button type="button" data-textura="papel" class="activo">Papel</button>
@@ -1891,8 +1891,8 @@
                     <div class="tarea demo demo-sonido">
                         <canvas class="tarea-fondo ondas" aria-hidden="true"></canvas>
                         <div class="tarea-contenido">
-                            <p class="tarea-etiqueta">Pruébalo aquí · fondo con sonido y movimiento</p>
-                            <h4 class="tarea-titulo">Sonido y movimiento en el software</h4>
+                            <p class="tarea-etiqueta">Unidad 3 · 3.1.3 Videojuegos y simulación</p>
+                            <h4 class="tarea-titulo">El sonido y el movimiento en videojuegos y aplicaciones</h4>
                             <button type="button" class="sonido-btn" aria-pressed="false">&#9835; Activar el sonido del fondo</button>
                             <p class="sonido-nota">Las ondas de atrás se mueven solas. Con el sonido activado, crecen al ritmo del acorde, que el navegador genera en el momento.</p>
                             <p><strong>El sonido en una aplicación.</strong> El audio cumple tres funciones: avisar (el sonido de un mensaje nuevo), confirmar una acción (el clic de un botón o el de la cámara al tomar una foto) y crear ambiente (la música de un videojuego). Un buen sonido de interfaz es corto, suave y no se repite tanto como para cansar.</p>
@@ -2060,19 +2060,12 @@
                         </div>
                         <p>También trae riesgos, como los <em>deepfakes</em> (videos falsos muy realistas), por lo que hay que usarla con responsabilidad.</p>
                     </div>
-                    <div class="tarea demo demo-xr">
-                        <div class="tarea-fondo fondo-xr" aria-hidden="true">
-                            <canvas class="xr-clics"></canvas>
-                            <div class="xr-piso"></div>
-                            <div class="xr-cubo"><b></b><b></b><b></b><b></b><b></b><b></b></div>
-                            <div class="xr-visor"><i></i><i></i><i></i><i></i><span class="xr-mira"></span><span class="xr-dato">RA · seguimiento activo</span></div>
-                        </div>
+                    <div class="tarea demo-xr sin-fondo">
                         <div class="tarea-contenido">
-                            <p class="tarea-etiqueta">Pruébalo aquí · fondo de RA y RV que reacciona a tus clics</p>
-                            <h4 class="tarea-titulo">Realidad aumentada y virtual en aplicaciones</h4>
-                            <p class="xr-nota">Mueve el mouse sobre esta sección: el piso virtual y el cubo se inclinan como si movieras la cabeza. Haz clic en cualquier parte: el fondo reacciona y «ancla» un objeto, como una app de realidad aumentada. Mientras estés en esta unidad, el fondo de toda la página es ese mismo mundo virtual: haz clic fuera del texto y mira cómo reacciona.</p>
+                            <p class="tarea-etiqueta">Unidad 3 · 3.2.2 Inteligencia artificial en la multimedia</p>
+                            <h4 class="tarea-titulo">La realidad aumentada, la virtual y la IA que las hace posibles</h4>
                             <p><strong>La IA detrás de la RA.</strong> Para poner un objeto sobre la mesa o una máscara sobre tu cara, el programa primero tiene que entender lo que ve la cámara. De eso se encarga la visión por computadora, una rama de la inteligencia artificial: reconoce caras, manos, el piso y las paredes en cada cuadro del video.</p>
-                            <p><strong>Las diferencias.</strong> La realidad virtual (RV) te lleva a un mundo hecho por computadora y tapa lo que te rodea, normalmente con un visor. La realidad aumentada (RA) deja ver el mundo real y le agrega objetos digitales encima, casi siempre con la cámara del celular. Azuma (1997) define la RA por tres rasgos: combina lo real con lo virtual, responde en tiempo real y acomoda los objetos en el espacio en tres dimensiones. El fondo de esta sección mezcla las dos: un piso y un cubo virtuales, y encima las marcas de un visor de RA.</p>
+                            <p><strong>Las diferencias.</strong> La realidad virtual (RV) te lleva a un mundo hecho por computadora y tapa lo que te rodea, normalmente con un visor. La realidad aumentada (RA) deja ver el mundo real y le agrega objetos digitales encima, casi siempre con la cámara del celular. Azuma (1997) define la RA por tres rasgos: combina lo real con lo virtual, responde en tiempo real y acomoda los objetos en el espacio en tres dimensiones. El fondo de toda esta unidad mezcla las dos: un piso y cubos virtuales, y encima las marcas de un visor de RA que reacciona a tus clics.</p>
                             <p><strong>Cómo saben dónde estás.</strong> La RA del celular usa SLAM: compara cuadro a cuadro los puntos que ve la cámara y con eso calcula cómo se mueve el teléfono y dónde están el piso y las paredes. ARCore (Google) y ARKit (Apple) hacen ese trabajo en Android y en iPhone (Google, s.f.). Los filtros de cara buscan los puntos del rostro, como el filtro del burro de esta página. Un visor de RV, como el Meta Quest, tiene cámaras que siguen tu cabeza y tus manos.</p>
                             <p><strong>En la web.</strong> Una textura se pone con <code>background-image</code> en CSS y se repite con <code>background-repeat</code>. Para que la página cargue rápido conviene usar imágenes pequeñas que se repitan, o texturas hechas con CSS o SVG, que no son archivos aparte. En 3D, como en el pasillo virtual de esta página, las texturas miden potencias de 2 (512 o 1024 píxeles) porque así las procesa mejor la tarjeta de video.</p>
                             <div class="galeria">
@@ -2483,7 +2476,7 @@
     <div id="google_translate_element"></div>
 
     <!-- Interactividad de la página (pestañas, tema, traductor, etc.) -->
-    <script src="js/principal.js?v=202612051400"></script>
+    <script src="js/principal.js?v=202612051830"></script>
 
     <!-- ===== PERRITO 3D: se construye con figuras básicas de Three.js ===== -->
     <script type="module">

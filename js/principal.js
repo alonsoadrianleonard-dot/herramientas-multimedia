@@ -731,76 +731,6 @@ if (tareaTextura) {
         requestAnimationFrame(dibujarOndas);
     }
     requestAnimationFrame(dibujarOndas);
-
-    /* --- 3.2.2: el fondo se inclina con el mouse y reacciona a los clics --- */
-    const tareaXR = document.querySelector('.demo-xr');
-    const fondoXR = tareaXR.querySelector('.fondo-xr');
-    tareaXR.addEventListener('mousemove', (e) => {
-        const r = tareaXR.getBoundingClientRect();
-        const x = (e.clientX - r.left) / r.width - 0.5;     // -0.5 a 0.5
-        const y = (e.clientY - r.top) / r.height - 0.5;
-        fondoXR.style.setProperty('--rx', `${(-y * 10).toFixed(2)}deg`);
-        fondoXR.style.setProperty('--ry', `${(x * 12).toFixed(2)}deg`);
-    });
-    tareaXR.addEventListener('mouseleave', () => {
-        fondoXR.style.setProperty('--rx', '0deg');
-        fondoXR.style.setProperty('--ry', '0deg');
-    });
-
-    // Cada clic «ancla» un objeto como en una app de RA: ondas que se expanden, chispas y un rombo
-    const capa = fondoXR.querySelector('.xr-clics');
-    const lapiz = capa.getContext('2d');
-    const efectos = [];
-    const COLORES_XR = ['0, 240, 255', '255, 95, 210', '160, 140, 255'];
-    tareaXR.addEventListener('click', (e) => {
-        const r = capa.getBoundingClientRect();
-        const x = e.clientX - r.left, y = e.clientY - r.top;
-        const color = COLORES_XR[efectos.length % COLORES_XR.length];
-        efectos.push({ tipo: 'onda', x, y, t: 0, color });
-        efectos.push({ tipo: 'ancla', x, y, t: 0, color });
-        for (let k = 0; k < 18; k++) {
-            const ang = Math.random() * Math.PI * 2, v = 60 + Math.random() * 160;
-            efectos.push({ tipo: 'chispa', x, y, vx: Math.cos(ang) * v, vy: Math.sin(ang) * v, t: 0, color });
-        }
-        fondoXR.classList.remove('pulso-clic'); void fondoXR.offsetWidth; fondoXR.classList.add('pulso-clic');
-    });
-    let antes = performance.now();
-    function dibujarClics(ahora) {
-        const dt = Math.min(0.05, (ahora - antes) / 1000); antes = ahora;
-        if (capa.offsetParent !== null) {
-            const w = capa.clientWidth, h = capa.clientHeight;
-            if (capa.width !== w || capa.height !== h) { capa.width = w; capa.height = h; }
-            lapiz.clearRect(0, 0, w, h);
-            for (let i = efectos.length - 1; i >= 0; i--) {
-                const f = efectos[i];
-                f.t += dt;
-                if (f.tipo === 'onda') {
-                    const vida = 1.6, p = f.t / vida;
-                    for (const extra of [0, 0.25]) {
-                        const q = p - extra; if (q <= 0 || q >= 1) continue;
-                        lapiz.beginPath(); lapiz.arc(f.x, f.y, 20 + q * 520, 0, Math.PI * 2);
-                        lapiz.strokeStyle = `rgba(${f.color}, ${0.8 * (1 - q)})`; lapiz.lineWidth = 3; lapiz.stroke();
-                    }
-                    if (p >= 1.25) efectos.splice(i, 1);
-                } else if (f.tipo === 'chispa') {
-                    f.x += f.vx * dt; f.y += f.vy * dt; f.vy += 120 * dt;
-                    const a = 1 - f.t / 1.2;
-                    if (a <= 0) { efectos.splice(i, 1); continue; }
-                    lapiz.fillStyle = `rgba(${f.color}, ${a})`;
-                    lapiz.fillRect(f.x - 2, f.y - 2, 4, 4);
-                } else {
-                    const a = 1 - f.t / 2.5;
-                    if (a <= 0) { efectos.splice(i, 1); continue; }
-                    const s = 14 + Math.sin(f.t * 6) * 3;
-                    lapiz.save(); lapiz.translate(f.x, f.y); lapiz.rotate(Math.PI / 4 + f.t);
-                    lapiz.strokeStyle = `rgba(${f.color}, ${a})`; lapiz.lineWidth = 2; lapiz.strokeRect(-s / 2, -s / 2, s, s);
-                    lapiz.restore();
-                }
-            }
-        }
-        requestAnimationFrame(dibujarClics);
-    }
-    requestAnimationFrame(dibujarClics);
 }
 
 /* ============ FONDO DE HUMO QUE SIGUE AL MOUSE ============
@@ -866,7 +796,7 @@ if (tareaTextura) {
     let antes = performance.now(), reloj = 0, ultimoAmbiente = 0;
     function cuadro(ahora) {
         requestAnimationFrame(cuadro);
-        if (document.hidden || document.body.dataset.tema === 'UNIDAD3' || ahora - antes < 33) return;   // 30 cuadros por segundo bastan; en la Unidad 3 manda el fondo de RA
+        if (document.hidden || /^UNIDAD[123]$/.test(document.body.dataset.tema) || ahora - antes < 33) return;   // 30 cuadros por segundo bastan; en las unidades manda su propio fondo
         const dt = Math.min(0.1, (ahora - antes) / 1000);
         antes = ahora; reloj += dt;
         // Tres corrientes lentas para que el fondo se mueva aunque no toques nada
@@ -987,6 +917,179 @@ if (tareaTextura) {
                 lapiz.strokeStyle = `rgba(${f.color}, ${a})`; lapiz.lineWidth = 2; lapiz.strokeRect(-s / 2, -s / 2, s, s);
                 lapiz.restore();
             }
+        }
+    }
+    requestAnimationFrame(cuadro);
+})();
+
+/* ============ UNIDAD 1: FONDO DE ESTUDIO DE CINE Y ANIMACIÓN ============
+   Tiras de película que corren, dos carretes que giran y el visor de una
+   cámara grabando (REC y código de tiempo a 24 cuadros por segundo).
+   El mouse mueve la escena en capas (paralaje) y cada clic es una «toma»:
+   destello de obturador y cuadros de película que salen volando. */
+(() => {
+    const capa = document.createElement('div');
+    capa.className = 'fondo-u1';
+    capa.setAttribute('aria-hidden', 'true');
+    capa.innerHTML = `
+        <div class="u1-luz"></div>
+        <div class="u1-carrete r1"></div><div class="u1-carrete r2"></div>
+        <div class="u1-tira t1"></div><div class="u1-tira t2"></div>
+        <canvas class="u1-clics"></canvas>
+        <div class="u1-tercios"></div>
+        <div class="u1-visor"><i></i><i></i><i></i><i></i><span class="u1-mira"></span>
+            <span class="u1-rec">● REC</span>
+            <span class="u1-tc">00:00:00:00</span>
+            <span class="u1-datos">24 fps · 1/50 · f2.8 · toma 0</span>
+        </div>
+        <div class="u1-flash"></div>`;
+    document.body.appendChild(capa);
+    const activo = () => document.body.dataset.tema === 'UNIDAD1';
+    const tc = capa.querySelector('.u1-tc'), datos = capa.querySelector('.u1-datos');
+    let tomas = 0;
+
+    addEventListener('pointermove', (e) => {
+        if (!activo()) return;
+        capa.style.setProperty('--mx', (e.clientX / innerWidth - 0.5).toFixed(3));
+        capa.style.setProperty('--my', (e.clientY / innerHeight - 0.5).toFixed(3));
+    }, { passive: true });
+
+    const lienzo = capa.querySelector('.u1-clics'), ctx = lienzo.getContext('2d');
+    const cuadros = [];
+    addEventListener('pointerdown', (e) => {
+        if (!activo() || pocoMovimientoGlobal) return;
+        tomas++;
+        datos.textContent = `24 fps · 1/50 · f2.8 · toma ${tomas}`;
+        capa.classList.remove('toma'); void capa.offsetWidth; capa.classList.add('toma');
+        for (let k = 0; k < 10; k++) {
+            const ang = Math.random() * Math.PI * 2, v = 90 + Math.random() * 220;
+            cuadros.push({ x: e.clientX, y: e.clientY, vx: Math.cos(ang) * v, vy: Math.sin(ang) * v - 60,
+                           r: Math.random() * 6, vr: (Math.random() - 0.5) * 6, t: 0, s: 16 + Math.random() * 14 });
+        }
+        cuadros.push({ texto: `TOMA ${tomas}`, x: e.clientX, y: e.clientY, t: 0 });
+        if (cuadros.length > 200) cuadros.splice(0, cuadros.length - 200);
+    }, { passive: true });
+
+    const inicio = performance.now();
+    let antes = inicio;
+    function cuadro(ahora) {
+        requestAnimationFrame(cuadro);
+        const dt = Math.min(0.05, (ahora - antes) / 1000); antes = ahora;
+        if (!activo() || document.hidden) return;
+        // código de tiempo horas:minutos:segundos:cuadros, a 24 cuadros por segundo
+        const f = Math.floor((ahora - inicio) / 1000 * 24), dos = (n) => String(n).padStart(2, '0');
+        tc.textContent = `${dos(Math.floor(f / 86400))}:${dos(Math.floor(f / 1440) % 60)}:${dos(Math.floor(f / 24) % 60)}:${dos(f % 24)}`;
+        const w = innerWidth, h = innerHeight;
+        if (lienzo.width !== w || lienzo.height !== h) { lienzo.width = w; lienzo.height = h; }
+        ctx.clearRect(0, 0, w, h);
+        for (let i = cuadros.length - 1; i >= 0; i--) {
+            const c = cuadros[i];
+            c.t += dt;
+            if (c.texto) {
+                const a = 1 - c.t / 1.4;
+                if (a <= 0) { cuadros.splice(i, 1); continue; }
+                ctx.fillStyle = `rgba(255, 196, 120, ${a})`;
+                ctx.font = 'bold 15px Menlo, Consolas, monospace';
+                ctx.fillText(c.texto, c.x + 14, c.y - 14 - c.t * 40);
+                continue;
+            }
+            c.x += c.vx * dt; c.y += c.vy * dt; c.vy += 260 * dt; c.r += c.vr * dt;
+            const a = 1 - c.t / 1.6;
+            if (a <= 0) { cuadros.splice(i, 1); continue; }
+            ctx.save(); ctx.translate(c.x, c.y); ctx.rotate(c.r);
+            ctx.globalAlpha = a;
+            ctx.fillStyle = 'rgba(30, 14, 6, 0.85)'; ctx.fillRect(-c.s * 0.7, -c.s / 2, c.s * 1.4, c.s);
+            ctx.strokeStyle = '#ffb347'; ctx.lineWidth = 2; ctx.strokeRect(-c.s * 0.5, -c.s * 0.34, c.s, c.s * 0.68);
+            ctx.fillStyle = '#ffb347';
+            for (let k = -2; k <= 2; k++) { ctx.fillRect(k * c.s * 0.25 - 1.5, -c.s / 2 + 1, 3, 2); ctx.fillRect(k * c.s * 0.25 - 1.5, c.s / 2 - 3, 3, 2); }
+            ctx.restore();
+        }
+        ctx.globalAlpha = 1;
+    }
+    requestAnimationFrame(cuadro);
+})();
+
+/* ============ UNIDAD 2: FONDO DE REALIDAD VIRTUAL (NUBE DE PUNTOS) ============
+   Un terreno hecho de puntos, como lo que «ve» el escáner de un visor de RV,
+   que ondula despacio. El mouse gira la cámara (como mover la cabeza en un
+   visor de 6DoF) y cada clic lanza un pulso de sonar que levanta el terreno.
+   Son ~2,500 puntos dibujados en un canvas a 30 cuadros por segundo. */
+(() => {
+    const capa = document.createElement('div');
+    capa.className = 'fondo-u2';
+    capa.setAttribute('aria-hidden', 'true');
+    capa.innerHTML = `<canvas class="u2-puntos"></canvas><div class="u2-lentes"></div>
+        <div class="u2-hud"><span class="u2-modo">RV · 6DoF · 90 Hz</span><span class="u2-datos">giro 0° · inclinación 0° · pulsos 0</span></div>`;
+    document.body.appendChild(capa);
+    const activo = () => document.body.dataset.tema === 'UNIDAD2';
+    const lienzo = capa.querySelector('.u2-puntos'), ctx = lienzo.getContext('2d');
+    const datos = capa.querySelector('.u2-datos');
+    const COLS = 70, FILAS = 40;
+    let giro = 0, incl = 0, giroMeta = 0, inclMeta = 0, pulsos = [], total = 0;
+    const proy = new Float32Array(COLS * FILAS * 3);    // x, y en pantalla y profundidad de cada punto
+
+    addEventListener('pointermove', (e) => {
+        if (!activo()) return;
+        giroMeta = (e.clientX / innerWidth - 0.5) * 0.7;
+        inclMeta = (e.clientY / innerHeight - 0.5) * 0.25;
+    }, { passive: true });
+    addEventListener('pointerdown', (e) => {
+        if (!activo() || pocoMovimientoGlobal) return;
+        // busca el punto del terreno más cercano al clic y lanza el pulso desde ahí
+        let mejor = -1, dMin = Infinity;
+        for (let i = 0; i < COLS * FILAS; i++) {
+            const d = (proy[i * 3] - e.clientX) ** 2 + (proy[i * 3 + 1] - e.clientY) ** 2;
+            if (proy[i * 3 + 2] > 0 && d < dMin) { dMin = d; mejor = i; }
+        }
+        if (mejor < 0) return;
+        pulsos.push({ c: mejor % COLS, f: Math.floor(mejor / COLS), t: 0 });
+        if (pulsos.length > 6) pulsos.shift();
+        total++;
+    }, { passive: true });
+
+    let antes = performance.now(), reloj = 0;
+    function cuadro(ahora) {
+        requestAnimationFrame(cuadro);
+        if (!activo() || document.hidden || ahora - antes < 33) return;
+        const dt = Math.min(0.1, (ahora - antes) / 1000); antes = ahora;
+        if (!pocoMovimientoGlobal) reloj += dt;
+        giro += (giroMeta - giro) * 0.08; incl += (inclMeta - incl) * 0.08;
+        pulsos.forEach((p) => { p.t += dt; });
+        pulsos = pulsos.filter((p) => p.t < 3);
+        datos.textContent = `giro ${Math.round(giro * 57.3)}° · inclinación ${Math.round(incl * 57.3)}° · pulsos ${total}`;
+
+        const w = innerWidth, h = innerHeight;
+        if (lienzo.width !== w || lienzo.height !== h) { lienzo.width = w; lienzo.height = h; }
+        ctx.clearRect(0, 0, w, h);
+        const foco = Math.max(w, h) * 0.75, cx = w / 2, cy = h * 0.5;
+        const cg = Math.cos(giro), sg = Math.sin(giro), ci = Math.cos(0.12 + incl), si = Math.sin(0.12 + incl);
+        for (let f = 0; f < FILAS; f++) {
+            ctx.beginPath();
+            for (let c = 0; c < COLS; c++) {
+                const z = 3 * Math.pow(1.06, f), x = (c / (COLS - 1) - 0.5) * (z * 1.7 + 4);   // filas más juntas cerca y cada fila cubre el ancho
+                let y = (Math.sin(x * 0.45 + reloj * 0.8) * 0.35 + Math.cos(z * 0.35 - reloj * 0.6) * 0.45 + Math.sin(x * 0.22 + 1) * Math.sin(z * 0.25 + reloj * 0.15) * 1.1) * 0.35;
+                let brillo = 0;
+                for (const p of pulsos) {
+                    const d = Math.hypot(c - p.c, (f - p.f) * 1.4), frente = p.t * 14;
+                    const cerca = Math.exp(-((d - frente) ** 2) / 6) * (1 - p.t / 3);
+                    y += cerca * 0.9; brillo = Math.max(brillo, cerca);
+                }
+                // giro (eje vertical) y luego inclinación (eje horizontal) de la «cabeza»
+                const xr = x * cg - z * sg, zr = x * sg + z * cg;
+                const yc = y - 1.7, yr = yc * ci + zr * si, zr2 = -yc * si + zr * ci;   // cámara a 1.7 de altura, mirando un poco hacia abajo
+                const i = (f * COLS + c) * 3;
+                if (zr2 <= 0.5) { proy[i + 2] = 0; continue; }
+                const px = cx + (xr / zr2) * foco, py = cy - (yr / zr2) * foco;
+                proy[i] = px; proy[i + 1] = py; proy[i + 2] = zr2;
+                const a = 0.35 + 0.65 * Math.min(1, 5 / zr2);
+                ctx.fillStyle = brillo > 0.05 ? `rgba(255, 255, 255, ${Math.min(1, a + brillo)})` : `rgba(34, 199, 214, ${a})`;
+                const r = Math.min(3, Math.max(1.2, 8 / zr2)) + brillo * 2.5;
+                ctx.fillRect(px - r / 2, py - r / 2, r, r);
+                if (c === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+            }
+            ctx.strokeStyle = `rgba(34, 199, 214, ${0.32 * (1 - f / FILAS) + 0.06})`;
+            ctx.lineWidth = 1;
+            ctx.stroke();
         }
     }
     requestAnimationFrame(cuadro);
