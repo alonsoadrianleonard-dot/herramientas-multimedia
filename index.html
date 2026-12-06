@@ -19,7 +19,7 @@
     }
     </script>
     <!-- Estilos de la página -->
-    <link rel="stylesheet" href="css/estilos.css?v=202612060130">
+    <link rel="stylesheet" href="css/estilos.css?v=202612060300">
     <title>HMGRANREPOSITORIO</title>
 </head>
 <body>
@@ -1891,6 +1891,27 @@
 
                 <div class="subtema" id="u3-313" data-num="3.1.3" data-grupo="3.1 La multimedia en el desarrollo de software" data-corto="Videojuegos y simulación" data-resumen="Motores de juego, sonido, movimiento y simuladores." data-img="images/temas/u31_pong.jpg">
                     <h3 class="subtema-titulo">3.1.3 Videojuegos y simulación</h3>
+                    <div class="tarea demo-sonido sin-fondo">
+                        <div class="tarea-contenido">
+                            <p class="tarea-etiqueta">Unidad 3 · 3.1.3 Videojuegos y simulación</p>
+                            <h4 class="tarea-titulo">El sonido y el movimiento en videojuegos y aplicaciones</h4>
+                            <button type="button" class="sonido-btn" aria-pressed="false">&#9835; Activar el sonido del fondo</button>
+                            <p class="sonido-nota">Mientras estás en este tema, <strong>el fondo de toda la página son ondas de sonido</strong>. Se mueven solas, se doblan hacia el mouse y cada clic suelta una onda. Con el sonido activado crecen al ritmo de un acorde que el navegador genera en el momento, y cada clic toca una nota: más a la izquierda, más grave; más a la derecha, más aguda.</p>
+                            <p><strong>El sonido en una aplicación.</strong> El audio cumple tres funciones: avisar (el sonido de un mensaje nuevo), confirmar una acción (el clic de un botón o el de la cámara al tomar una foto) y crear ambiente (la música de un videojuego). Un buen sonido de interfaz es corto, suave y no se repite tanto como para cansar.</p>
+                            <p><strong>Sonido en la web.</strong> Se puede reproducir un archivo con la etiqueta <code>&lt;audio&gt;</code> o generarlo con la Web Audio API, que conecta osciladores, filtros y controles de volumen como si fueran cables de un estudio (Mozilla, s.f.-f). Así está hecho el fondo de esta página: tres osciladores forman un acorde, un filtro lo suaviza y un analizador mide su volumen para mover las ondas. Los navegadores no dejan que una página suene sola: el sonido solo empieza después de que la persona da clic, como con el botón de arriba.</p>
+                            <p><strong>Movimiento.</strong> Una animación de interfaz debe ser rápida, entre 200 y 500 milisegundos, y tener aceleración suave al empezar y al terminar para que se sienta natural. En videojuegos se mide en cuadros por segundo: 30 es lo mínimo para que se vea fluido y 60 es lo común. Algunas personas se marean con el movimiento en pantalla; por eso los sistemas tienen la opción «reducir movimiento» y las páginas la pueden leer con <code>prefers-reduced-motion</code> (Mozilla, s.f.-g). Si la tienes activada, las ondas de este fondo se quedan quietas.</p>
+                            <div class="galeria">
+                                <figure>
+                                    <img src="images/temas/t2_onda.jpg" alt="Forma de onda de un audio" loading="lazy">
+                                    <figcaption>Forma de onda: así se ve un sonido digital. <span class="credito">Ktmartin · CC BY 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Audio_Waveform_and_Close-up.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span></figcaption>
+                                </figure>
+                                <figure>
+                                    <img src="images/temas/t2_sintetizador.jpg" alt="Sintetizador modular analógico con perillas" loading="lazy">
+                                    <figcaption>Sintetizador modular: genera sonido con osciladores, como el fondo de esta sección. <span class="credito">Pete Brown from Gambrills, MD, USA · CC BY 2.0 · <a href="https://commons.wikimedia.org/wiki/File:Stg-soundlabs_5U_rack_analog_modular_synthesizer_modules_-_2015_NAMM_Show.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span></figcaption>
+                                </figure>
+                            </div>
+                        </div>
+                    </div>
                     <div class="tema-texto">
                         <p>Los videojuegos son el ejemplo más completo de multimedia: integran gráficos, animación, audio, video e interactividad al mismo tiempo.</p>
                         <div class="media-grid">
@@ -1908,28 +1929,6 @@
                                 <svg class="chip-icon"><use href="#icon-vr"/></svg>
                                 <strong>Simuladores</strong>
                                 <p>Entrenamiento de pilotos, médicos o conductores en entornos virtuales seguros.</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="tarea demo demo-sonido">
-                        <canvas class="tarea-fondo ondas" aria-hidden="true"></canvas>
-                        <div class="tarea-contenido">
-                            <p class="tarea-etiqueta">Unidad 3 · 3.1.3 Videojuegos y simulación</p>
-                            <h4 class="tarea-titulo">El sonido y el movimiento en videojuegos y aplicaciones</h4>
-                            <button type="button" class="sonido-btn" aria-pressed="false">&#9835; Activar el sonido del fondo</button>
-                            <p class="sonido-nota">Las ondas de atrás se mueven solas. Con el sonido activado, crecen al ritmo del acorde, que el navegador genera en el momento.</p>
-                            <p><strong>El sonido en una aplicación.</strong> El audio cumple tres funciones: avisar (el sonido de un mensaje nuevo), confirmar una acción (el clic de un botón o el de la cámara al tomar una foto) y crear ambiente (la música de un videojuego). Un buen sonido de interfaz es corto, suave y no se repite tanto como para cansar.</p>
-                            <p><strong>Sonido en la web.</strong> Se puede reproducir un archivo con la etiqueta <code>&lt;audio&gt;</code> o generarlo con la Web Audio API, que conecta osciladores, filtros y controles de volumen como si fueran cables de un estudio (Mozilla, s.f.-f). Así está hecho el fondo de esta sección: tres osciladores forman un acorde, un filtro lo suaviza y un analizador mide su volumen para mover las ondas. Los navegadores no dejan que una página suene sola: el sonido solo empieza después de que la persona da clic, como con el botón de arriba.</p>
-                            <p><strong>Movimiento.</strong> Una animación de interfaz debe ser rápida, entre 200 y 500 milisegundos, y tener aceleración suave al empezar y al terminar para que se sienta natural. En videojuegos se mide en cuadros por segundo: 30 es lo mínimo para que se vea fluido y 60 es lo común. Algunas personas se marean con el movimiento en pantalla; por eso los sistemas tienen la opción «reducir movimiento» y las páginas la pueden leer con <code>prefers-reduced-motion</code> (Mozilla, s.f.-g). Si la tienes activada, las ondas de este fondo se quedan quietas.</p>
-                            <div class="galeria">
-                                <figure>
-                                    <img src="images/temas/t2_onda.jpg" alt="Forma de onda de un audio" loading="lazy">
-                                    <figcaption>Forma de onda: así se ve un sonido digital. <span class="credito">Ktmartin · CC BY 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Audio_Waveform_and_Close-up.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span></figcaption>
-                                </figure>
-                                <figure>
-                                    <img src="images/temas/t2_sintetizador.jpg" alt="Sintetizador modular analógico con perillas" loading="lazy">
-                                    <figcaption>Sintetizador modular: genera sonido con osciladores, como el fondo de esta sección. <span class="credito">Pete Brown from Gambrills, MD, USA · CC BY 2.0 · <a href="https://commons.wikimedia.org/wiki/File:Stg-soundlabs_5U_rack_analog_modular_synthesizer_modules_-_2015_NAMM_Show.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span></figcaption>
-                                </figure>
                             </div>
                         </div>
                     </div>
@@ -2499,7 +2498,7 @@
     <div id="google_translate_element"></div>
 
     <!-- Interactividad de la página (pestañas, tema, traductor, etc.) -->
-    <script src="js/principal.js?v=202612060130"></script>
+    <script src="js/principal.js?v=202612060300"></script>
 
     <!-- ===== PERRITO 3D: se construye con figuras básicas de Three.js ===== -->
     <script type="module">

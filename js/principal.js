@@ -666,8 +666,13 @@ if (tareaTextura) {
     /* 3.1.1: el laboratorio de texturas está al final del archivo */
 
     /* --- 3.1.3: ondas en movimiento y un acorde generado con la Web Audio API --- */
-    const lienzo = document.querySelector('.demo-sonido .ondas');
-    const idSonido = lienzo.closest('.subtema').id;
+    // Las ondas son el fondo de TODA la página mientras estás en 3.1.3
+    const lienzo = document.createElement('canvas');
+    lienzo.className = 'fondo-sonido';
+    lienzo.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(lienzo);
+    const idSonido = document.querySelector('.demo-sonido').closest('.subtema').id;
+    const enSonido = () => document.body.dataset.tema === 'UNIDAD3' && !document.getElementById(idSonido).hidden;
     const botonSonido = document.querySelector('.sonido-btn');
     let audio = null;           // { ctx, analizador, datos, salida }
 
@@ -698,6 +703,7 @@ if (tareaTextura) {
         });
         filtro.connect(salida).connect(analizador).connect(ctx.destination);
         audio = { ctx, analizador, datos: new Uint8Array(analizador.frequencyBinCount), salida };
+        document.body.classList.add('sonido-activo');
         botonSonido.setAttribute('aria-pressed', 'true');
         botonSonido.innerHTML = '&#10073;&#10073; Apagar el sonido';
     }
@@ -708,6 +714,7 @@ if (tareaTextura) {
         salida.gain.linearRampToValueAtTime(0, ctx.currentTime + 0.4);
         setTimeout(() => ctx.close(), 450);
         audio = null;
+        document.body.classList.remove('sonido-activo');
         botonSonido.setAttribute('aria-pressed', 'false');
         botonSonido.innerHTML = '&#9835; Activar el sonido del fondo';
     }
@@ -726,30 +733,73 @@ if (tareaTextura) {
         return suma / audio.datos.length / 255;          // 0 = silencio, 1 = muy fuerte
     }
 
+    // Cada clic en la página lanza una onda; con el sonido encendido además toca una nota
+    // (escala pentatónica: de izquierda a derecha va de grave a agudo)
+    const NOTAS = [261.63, 293.66, 329.63, 392.0, 440.0, 523.25, 587.33, 659.25, 783.99, 880.0];
+    const golpes = [];
+    let ratonX = -9999, ratonY = -9999;
+    addEventListener('pointermove', (e) => { ratonX = e.clientX; ratonY = e.clientY; }, { passive: true });
+    addEventListener('pointerdown', (e) => {
+        if (!enSonido() || pocoMovimientoGlobal) return;
+        golpes.push({ x: e.clientX, y: e.clientY, t: 0 });
+        if (golpes.length > 8) golpes.shift();
+        if (!audio) return;
+        const { ctx, analizador } = audio;
+        const f = NOTAS[Math.min(NOTAS.length - 1, Math.floor(e.clientX / innerWidth * NOTAS.length))];
+        const osc = ctx.createOscillator(), vol = ctx.createGain();
+        osc.type = 'triangle'; osc.frequency.value = f;
+        vol.gain.setValueAtTime(0.0001, ctx.currentTime);
+        vol.gain.exponentialRampToValueAtTime(0.18, ctx.currentTime + 0.02);
+        vol.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 1.4);
+        osc.connect(vol).connect(analizador);
+        osc.start(); osc.stop(ctx.currentTime + 1.5);
+    }, { passive: true });
+
     const pincel = lienzo.getContext('2d');
-    let tiempo = 0;
-    function dibujarOndas() {
-        if (lienzo.offsetParent !== null) {
-            const w = lienzo.clientWidth, h = lienzo.clientHeight;
-            if (lienzo.width !== w || lienzo.height !== h) { lienzo.width = w; lienzo.height = h; }
-            pincel.clearRect(0, 0, w, h);
-            const fuerza = 1 + nivelDeSonido() * 6;
-            const colores = ['rgba(126, 232, 250, 0.55)', 'rgba(238, 192, 198, 0.45)', 'rgba(160, 140, 255, 0.4)', 'rgba(126, 250, 190, 0.35)'];
-            colores.forEach((color, k) => {
-                pincel.beginPath();
-                for (let x = 0; x <= w; x += 8) {
-                    const y = 50 + k * 34                     // las ondas van en la franja de arriba, que no tapa el texto
-                        + Math.sin(x * (0.006 + k * 0.002) + tiempo * (0.9 + k * 0.3)) * 22 * fuerza
-                        + Math.sin(x * 0.017 - tiempo * 1.7 + k) * 8 * fuerza;
-                    if (x === 0) pincel.moveTo(x, y); else pincel.lineTo(x, y);
-                }
-                pincel.lineTo(w, h); pincel.lineTo(0, h); pincel.closePath();
-                pincel.fillStyle = color;
-                pincel.fill();
-            });
-            if (!pocoMovimientoGlobal) tiempo += 0.016;
-        }
+    let tiempo = 0, antesOndas = performance.now();
+    function dibujarOndas(ahora) {
         requestAnimationFrame(dibujarOndas);
+        const dt = Math.min(0.05, (ahora - antesOndas) / 1000); antesOndas = ahora;
+        const activo = enSonido();
+        document.body.classList.toggle('en-sonido', activo);
+        if (!activo || document.hidden) return;
+        const w = innerWidth, h = innerHeight;
+        if (lienzo.width !== w || lienzo.height !== h) { lienzo.width = w; lienzo.height = h; }
+        pincel.clearRect(0, 0, w, h);
+        const fuerza = 1 + nivelDeSonido() * 6;
+        golpes.forEach((g) => { g.t += dt; });
+        while (golpes.length && golpes[0].t > 4) golpes.shift();
+        const colores = ['rgba(126, 232, 250, 0.42)', 'rgba(238, 192, 198, 0.34)', 'rgba(160, 140, 255, 0.34)', 'rgba(126, 250, 190, 0.28)', 'rgba(90, 160, 255, 0.3)'];
+        colores.forEach((color, k) => {
+            const base = h * (0.16 + k * 0.17);
+            pincel.beginPath();
+            for (let x = 0; x <= w + 10; x += 10) {
+                let y = base
+                    + Math.sin(x * (0.004 + k * 0.0015) + tiempo * (0.7 + k * 0.25)) * 34 * fuerza
+                    + Math.sin(x * 0.013 - tiempo * 1.5 + k) * 12 * fuerza;
+                // el mouse jala las ondas hacia él, como un imán
+                const gx = Math.exp(-((x - ratonX) ** 2) / (2 * 170 * 170));
+                const gy = Math.exp(-Math.abs(ratonY - base) / 260);
+                y += (ratonY - y) * 0.35 * gx * gy;
+                // los clics sueltan una onda que viaja a los lados
+                for (const g of golpes) {
+                    const d = Math.abs(x - g.x);
+                    y += Math.sin(d * 0.035 - g.t * 9) * 46 * Math.exp(-g.t * 1.1) * Math.exp(-d / 420) * (d < g.t * 520 ? 1 : 0);
+                }
+                if (x === 0) pincel.moveTo(x, y); else pincel.lineTo(x, y);
+            }
+            pincel.lineTo(w, h); pincel.lineTo(0, h); pincel.closePath();
+            pincel.fillStyle = color;
+            pincel.fill();
+        });
+        // anillos donde hiciste clic
+        for (const g of golpes) {
+            const a = Math.max(0, 1 - g.t / 1.6);
+            if (!a) continue;
+            pincel.beginPath(); pincel.arc(g.x, g.y, 12 + g.t * 260, 0, Math.PI * 2);
+            pincel.strokeStyle = `rgba(200, 240, 255, ${a * 0.6})`; pincel.lineWidth = 2; pincel.stroke();
+        }
+        if (!pocoMovimientoGlobal) tiempo += dt;
     }
     requestAnimationFrame(dibujarOndas);
 }
@@ -909,7 +959,7 @@ if (tareaTextura) {
     function cuadro(ahora) {
         requestAnimationFrame(cuadro);
         const dt = Math.min(0.05, (ahora - antes) / 1000); antes = ahora;
-        if (!enU3() || document.hidden) return;
+        if (!enU3() || document.hidden || document.body.classList.contains('en-sonido')) return;
         const w = innerWidth, h = innerHeight;
         if (capa.width !== w || capa.height !== h) { capa.width = w; capa.height = h; }
         lapiz.clearRect(0, 0, w, h);
