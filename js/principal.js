@@ -663,14 +663,7 @@ if (letraHimno && videoHimno) {
    con el mouse y reaccionan a cada clic con ondas y partículas. */
 const tareaTextura = document.querySelector('.demo-textura');
 if (tareaTextura) {
-    /* --- 3.1.1: cambiar la textura del fondo --- */
-    const fondoTextura = tareaTextura.querySelector('.tarea-fondo');
-    document.querySelectorAll('[data-textura]').forEach((b) => {
-        b.addEventListener('click', () => {
-            fondoTextura.className = `tarea-fondo textura-${b.dataset.textura}`;
-            document.querySelectorAll('[data-textura]').forEach((o) => o.classList.toggle('activo', o === b));
-        });
-    });
+    /* 3.1.1: el laboratorio de texturas está al final del archivo */
 
     /* --- 3.1.3: ondas en movimiento y un acorde generado con la Web Audio API --- */
     const lienzo = document.querySelector('.demo-sonido .ondas');
@@ -1222,4 +1215,285 @@ if (tareaTextura) {
             panel.style.setProperty('--py', `${Math.round(e.clientY - r.top)}px`);
         });
     }, { passive: true });
+})();
+
+/* ============ 3.1.1: LABORATORIO DE TEXTURAS (WebGL) ============
+   Cinco materiales hechos 100 % con fórmulas en un shader: pelaje, metal
+   cepillado con remaches, concreto con piedras y grietas, madera en tablones
+   y mezclilla. No carga ninguna imagen (el código pesa unos KB).
+   - El puntero es una lámpara: el relieve se ilumina en tiempo real.
+   - En el pelaje, arrastrar «peina» el pelo: un campo de desplazamiento de
+     48 × 32 celdas se guarda en una textura pequeña y deforma los pelos.
+   - Las vistas Color / Relieve / Normales muestran las capas con que se
+     arma una textura en videojuegos y 3D.
+   Solo dibuja mientras el cuadro está en pantalla. */
+(() => {
+    const caja = document.querySelector('.lab-textura');
+    if (!caja) return;
+    const lienzo = caja.querySelector('.lab-lienzo');
+    const gl = lienzo.getContext('webgl', { antialias: false, premultipliedAlpha: false });
+    if (!gl) {
+        caja.querySelector('.lab-sin-webgl').hidden = false;
+        lienzo.hidden = true;
+        return;
+    }
+    const VERT = 'attribute vec2 a; void main(){ gl_Position = vec4(a, 0., 1.); }';
+    const FRAG = `precision highp float;
+uniform vec2 uRes; uniform float uTime; uniform vec2 uLuz; uniform int uMat; uniform int uVista;
+uniform float uEsc; uniform float uRelieve; uniform float uBrillo; uniform vec3 uTono; uniform sampler2D uPeine;
+float hash(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+float ruido(vec2 p){ vec2 i = floor(p), f = fract(p); vec2 u = f * f * (3. - 2. * f);
+  return mix(mix(hash(i), hash(i + vec2(1., 0.)), u.x), mix(hash(i + vec2(0., 1.)), hash(i + vec2(1., 1.)), u.x), u.y); }
+float fbm(vec2 p){ float s = 0., a = .5; for (int i = 0; i < 5; i++) { s += a * ruido(p); p = p * 2.03 + 17.1; a *= .5; } return s; }
+vec3 voronoi(vec2 p){ vec2 i = floor(p), f = fract(p); float d1 = 8., d2 = 8., id = 0.;
+  for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) {
+    vec2 g = vec2(float(x), float(y)); vec2 o = vec2(hash(i + g), hash(i + g + 19.19)); vec2 r = g + o - f; float d = dot(r, r);
+    if (d < d1) { d2 = d1; d1 = d; id = hash(i + g + 7.7); } else if (d < d2) { d2 = d; } }
+  return vec3(sqrt(d1), sqrt(d2) - sqrt(d1), id); }
+vec2 peine(vec2 frag){ vec4 t = texture2D(uPeine, frag / uRes); return (t.xy - .5) * 4.; }
+
+/* ---------- alturas de cada material ---------- */
+float hPelo(vec2 p, vec2 frag){
+  vec2 q = p + peine(frag);
+  q.x += sin(q.y * 1.7 + uTime * 1.3) * .035 + fbm(q * 1.3) * .18;
+  float s1 = ruido(vec2(q.x * 75., q.y * 2.6));
+  float s2 = ruido(vec2(q.x * 150. + 5., q.y * 4.5));
+  return pow(s1 * .6 + s2 * .4, 1.6); }
+float hMetal(vec2 p){
+  float cep = ruido(vec2(p.x * 2.5, p.y * 230.)) * .6 + ruido(vec2(p.x * 1.2, p.y * 70.)) * .4;
+  float ray = 0.;
+  for (int k = 0; k < 3; k++) { float an = float(k) * 1.3 + .4; vec2 r = mat2(cos(an), -sin(an), sin(an), cos(an)) * p;
+    ray += smoothstep(.975, 1., ruido(vec2(r.x * .7 + float(k) * 9., r.y * 55.))); }
+  vec2 m = mod(p, 2.); vec2 e = min(m, 2. - m);
+  float remache = smoothstep(.13, 0., length(e - .24));
+  float junta = smoothstep(.035, 0., min(e.x, e.y));
+  return cep * .18 - ray * .35 + sqrt(remache) * 1.3 - junta * .8; }
+float hConcreto(vec2 p){
+  vec3 v = voronoi(p * 2.4);
+  float piedra = step(.55, v.z) * smoothstep(.0, .3, v.y) * (.3 + .4 * v.z);
+  vec3 pv = voronoi(p * 7.); float poros = smoothstep(.26, .1, pv.x) * step(.7, pv.z);
+  vec3 g = voronoi(p * .45 + fbm(p * .9) * .7);
+  float grieta = smoothstep(.035, 0., g.y);
+  return fbm(p * 3.) * .35 + fbm(p * 12.) * .2 + piedra * .4 + ruido(p * 70.) * .14 - poros * .4 - grieta * .9; }
+float hMadera(vec2 p){
+  float tabla = floor(p.y / 1.15); float fy = fract(p.y / 1.15);
+  float off = hash(vec2(tabla, 3.)) * 40.;
+  float n = fbm(vec2((p.x + off) * .35, p.y * 2.6)) * 1.3;
+  float anillo = fract((p.y * .5 + n + .12 * sin((p.x + off) * .25)) * 5.);
+  float veta = smoothstep(0., .5, anillo) * smoothstep(1., .55, anillo);
+  float poro = ruido(vec2((p.x + off) * 1.5, p.y * 90.)) * .15;
+  float juntaY = smoothstep(.03, 0., min(fy, 1. - fy));
+  float fx = fract((p.x + off) / 6.); float juntaX = smoothstep(.006, 0., min(fx, 1. - fx));
+  return veta * .35 + poro - max(juntaY, juntaX) * .9; }
+float hTela(vec2 p){
+  vec2 q = p * 13.; vec2 c = floor(q); vec2 f = fract(q);
+  bool urdimbre = mod(c.x + c.y, 4.) < 2.;            // sarga, como la mezclilla
+  float a = sin(f.x * 3.14159), b = sin(f.y * 3.14159);
+  float h = urdimbre ? a * .85 + b * .15 : b * .85 + a * .15;
+  return h + ruido(p * 110.) * .18; }
+float altura(vec2 p, vec2 frag){
+  if (uMat == 0) return hPelo(p, frag);
+  if (uMat == 1) return hMetal(p);
+  if (uMat == 2) return hConcreto(p);
+  if (uMat == 3) return hMadera(p);
+  return hTela(p); }
+
+/* ---------- color de cada material ---------- */
+vec3 colorBase(vec2 p, vec2 frag, float h){
+  if (uMat == 0) { float manchas = fbm(p * .7 + 4.); return uTono * mix(.22, 1.05, h) * (.75 + .5 * manchas); }
+  if (uMat == 1) { return mix(vec3(.62, .64, .68), uTono, .35) * (.85 + .15 * ruido(vec2(p.x * 2., p.y * 40.))); }
+  if (uMat == 2) { vec3 v = voronoi(p * 2.4); vec3 c = uTono * (.8 + .35 * fbm(p * 2.));
+    if (v.z > .55 && v.y > .02) c = mix(c, vec3(.55 + .2 * v.z, .5 + .1 * v.z, .45), .45);
+    vec3 pv = voronoi(p * 7.); c *= 1. - smoothstep(.26, .1, pv.x) * step(.7, pv.z) * .5;
+    vec3 g = voronoi(p * .45 + fbm(p * .9) * .7); c *= 1. - smoothstep(.035, 0., g.y) * .8; return c; }
+  if (uMat == 3) { float tabla = floor(p.y / 1.15); vec3 c = uTono * (.8 + .4 * hash(vec2(tabla, 1.)));
+    return mix(c * 1.15, c * .55, smoothstep(.05, .5, h)); }
+  vec2 c = floor(p * 13.); bool urd = mod(c.x + c.y, 4.) < 2.;
+  return (urd ? uTono : mix(uTono, vec3(.92), .55)) * (.75 + .35 * h); }
+
+void main(){
+  vec2 frag = gl_FragCoord.xy;
+  float px = 4. * uEsc / uRes.y;                       // tamaño de un píxel en unidades de textura
+  vec2 p = frag * px + vec2(3.1, 7.3);
+  float h0 = altura(p, frag);
+  float hx = altura(p + vec2(px, 0.), frag + vec2(1., 0.));
+  float hy = altura(p + vec2(0., px), frag + vec2(0., 1.));
+  float K = uRelieve * 5.;
+  vec3 N = normalize(vec3(-(hx - h0) * K, -(hy - h0) * K, 1.));
+  vec3 alb = colorBase(p, frag, h0);
+  if (uVista == 1) { gl_FragColor = vec4(alb, 1.); return; }
+  if (uVista == 2) { gl_FragColor = vec4(vec3(clamp(h0 * .8 + .15, 0., 1.)), 1.); return; }
+  if (uVista == 3) { gl_FragColor = vec4(N * .5 + .5, 1.); return; }
+  vec3 luz = vec3(uLuz, uRes.y * .38);
+  vec3 Ld = luz - vec3(frag, 0.); float dist = length(Ld); vec3 L = Ld / dist;
+  float aten = 1. / (1. + pow(dist / (uRes.y * 1.1), 2.));
+  vec3 V = vec3(0., 0., 1.); vec3 H = normalize(L + V);
+  float dif = max(dot(N, L), 0.);
+  vec2 g = vec2(hx - h0, hy - h0);
+  vec3 T = normalize(vec3(-g.y, g.x, 0.) + 1e-5);        // los pelos y las líneas del cepillado van de lado a lado del relieve
+  float aniso = pow(sqrt(max(0., 1. - pow(dot(T, H), 2.))), 1.);
+  vec3 col;
+  if (uMat == 0) {
+    float s1 = pow(aniso, 90.), s2 = pow(aniso, 18.);
+    col = alb * (.18 + dif * 1.05) * aten + (vec3(1.) * s1 * .5 + uTono * s2 * .35) * uBrillo * aten * h0;
+  } else if (uMat == 1) {
+    vec3 Tm = vec3(1., 0., 0.);
+    float sA = pow(sqrt(max(0., 1. - pow(dot(Tm, H), 2.))), 140.);
+    float sB = pow(max(dot(N, H), 0.), 160.);
+    float amb = .25 + .25 * N.y;
+    col = alb * (amb * .9 + .25 + dif * .6) * aten + vec3(1.) * (sA * .8 + sB * 1.3) * uBrillo * aten;
+  } else if (uMat == 2) {
+    col = alb * (.22 + dif * 1.05) * aten + vec3(pow(max(dot(N, H), 0.), 24.)) * .08 * uBrillo * aten;
+  } else if (uMat == 3) {
+    col = alb * (.2 + dif * 1.) * aten + vec3(1., .9, .8) * pow(max(dot(N, H), 0.), 60.) * .35 * uBrillo * aten;
+  } else {
+    col = alb * (.2 + dif * 1.05) * aten + vec3(pow(max(dot(N, H), 0.), 12.)) * .06 * uBrillo * aten;
+  }
+  float d2 = length(frag - uLuz);
+  col += vec3(1., .95, .8) * exp(-d2 * d2 / 90.) * .9;    // la lámpara
+  gl_FragColor = vec4(col, 1.); }`;
+    function compilar(tipo, codigo) {
+        const sh = gl.createShader(tipo); gl.shaderSource(sh, codigo); gl.compileShader(sh);
+        if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) console.warn(gl.getShaderInfoLog(sh));
+        return sh;
+    }
+    const prog = gl.createProgram();
+    gl.attachShader(prog, compilar(gl.VERTEX_SHADER, VERT));
+    gl.attachShader(prog, compilar(gl.FRAGMENT_SHADER, FRAG));
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+        caja.querySelector('.lab-sin-webgl').hidden = false; lienzo.hidden = true; return;
+    }
+    gl.useProgram(prog);
+    const buf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    const aPos = gl.getAttribLocation(prog, 'a');
+    gl.enableVertexAttribArray(aPos); gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
+    const U = {};
+    ['uRes', 'uTime', 'uLuz', 'uMat', 'uVista', 'uEsc', 'uRelieve', 'uBrillo', 'uTono', 'uPeine'].forEach((n) => { U[n] = gl.getUniformLocation(prog, n); });
+
+    // Campo de «peinado»: desplazamiento (x, y) por celda, de -0.5 a 0.5 unidades guardado en 0..255
+    const PW = 48, PH = 32;
+    const campo = new Float32Array(PW * PH * 2);
+    const bytes = new Uint8Array(PW * PH * 4);
+    const tex = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    function subirCampo() {
+        for (let i = 0; i < PW * PH; i++) {
+            bytes[i * 4] = Math.round((campo[i * 2] / 4 + 0.5) * 255);
+            bytes[i * 4 + 1] = Math.round((campo[i * 2 + 1] / 4 + 0.5) * 255);
+            bytes[i * 4 + 2] = 128; bytes[i * 4 + 3] = 255;
+        }
+        gl.bindTexture(gl.TEXTURE_2D, tex);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, PW, PH, 0, gl.RGBA, gl.UNSIGNED_BYTE, bytes);
+    }
+    subirCampo();
+
+    const MATERIALES = [
+        { nombre: 'Pelaje', tono: '#c98b4f', pista: 'Mueve el mouse: es la luz · Arrastra para peinar el pelo' },
+        { nombre: 'Metal cepillado', tono: '#9aa4b2', pista: 'Mueve la luz y mira cómo corre el brillo sobre las líneas del cepillado' },
+        { nombre: 'Concreto', tono: '#9b9892', pista: 'Pon la luz de lado (cerca de un borde): así se notan los poros y las grietas' },
+        { nombre: 'Madera', tono: '#a0662f', pista: 'Sube el «Tamaño» para ver los tablones; la veta brilla un poco con barniz' },
+        { nombre: 'Mezclilla', tono: '#2f5d9e', pista: 'Baja el «Tamaño» para ver el tejido en diagonal (sarga) de los hilos' },
+    ];
+    const VISTAS = [
+        'Resultado: el color, el relieve y la luz juntos, como se ve en un juego o en una app.',
+        'Color (albedo): solo el color de la superficie, sin luz ni sombras. Es la «foto» plana del material.',
+        'Relieve (mapa de alturas): blanco es alto y negro es bajo. Con esto se calculan las sombras pequeñas.',
+        'Normales: hacia dónde «mira» cada punto de la superficie, guardado como color (rojo = x, verde = y, azul = z). Los juegos usan estos mapas para fingir relieve sin agregar polígonos.',
+    ];
+    const est = { mat: 0, vista: 0, esc: 1, relieve: 1, brillo: 1, tono: [0.79, 0.55, 0.31], auto: false };
+    const nombre = caja.querySelector('.lab-nombre'), pista = caja.querySelector('.lab-pista'), explica = caja.querySelector('.lab-explica');
+    const inTono = caja.querySelector('.lab-tono');
+    const aRGB = (hex) => [1, 3, 5].map((k) => parseInt(hex.slice(k, k + 2), 16) / 255);
+    function ponerMaterial(k) {
+        est.mat = k;
+        nombre.textContent = MATERIALES[k].nombre;
+        pista.textContent = MATERIALES[k].pista;
+        inTono.value = MATERIALES[k].tono; est.tono = aRGB(inTono.value);
+        caja.querySelectorAll('[data-mat]').forEach((b) => b.classList.toggle('activo', Number(b.dataset.mat) === k));
+        caja.querySelector('.lab-peinar').hidden = k !== 0;
+        caja.dataset.mat = k;
+    }
+    function ponerVista(k) {
+        est.vista = k;
+        explica.textContent = VISTAS[k];
+        caja.querySelectorAll('[data-vista]').forEach((b) => b.classList.toggle('activo', Number(b.dataset.vista) === k));
+    }
+    caja.querySelectorAll('[data-mat]').forEach((b) => b.addEventListener('click', () => ponerMaterial(Number(b.dataset.mat))));
+    caja.querySelectorAll('[data-vista]').forEach((b) => b.addEventListener('click', () => ponerVista(Number(b.dataset.vista))));
+    caja.querySelector('.lab-escala').addEventListener('input', (e) => { est.esc = Number(e.target.value); });
+    caja.querySelector('.lab-relieve').addEventListener('input', (e) => { est.relieve = Number(e.target.value); });
+    caja.querySelector('.lab-brillo').addEventListener('input', (e) => { est.brillo = Number(e.target.value); });
+    inTono.addEventListener('input', () => { est.tono = aRGB(inTono.value); });
+    const botonAuto = caja.querySelector('.lab-auto');
+    botonAuto.addEventListener('click', () => { est.auto = !est.auto; botonAuto.setAttribute('aria-pressed', est.auto); });
+    caja.querySelector('.lab-peinar').addEventListener('click', () => { campo.fill(0); subirCampo(); });
+    ponerMaterial(0); ponerVista(0);
+
+    // La luz sigue al puntero; arrastrar sobre el pelaje lo peina
+    let luz = null, ultimoMov = 0, arrastrando = false, prev = null;
+    function aLienzo(e) {
+        const r = lienzo.getBoundingClientRect();
+        return { x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height, r };
+    }
+    lienzo.addEventListener('pointermove', (e) => {
+        const c = aLienzo(e);
+        luz = c; ultimoMov = performance.now();
+        if (arrastrando && est.mat === 0 && prev) {
+            // cuánto se movió, en unidades de textura (4 * escala unidades = alto del cuadro)
+            const k = 4 * est.esc;
+            const dx = (c.x - prev.x) * k * (c.r.width / c.r.height), dy = -(c.y - prev.y) * k;
+            const cx = c.x * PW, cy = (1 - c.y) * PH, R = 4.5;
+            for (let j = Math.max(0, Math.floor(cy - R * 2)); j < Math.min(PH, cy + R * 2); j++) {
+                for (let i = Math.max(0, Math.floor(cx - R * 2)); i < Math.min(PW, cx + R * 2); i++) {
+                    const w = Math.exp(-((i + 0.5 - cx) ** 2 + (j + 0.5 - cy) ** 2) / (R * R));
+                    const n = (j * PW + i) * 2;
+                    // el pelo se «arrastra» en sentido contrario para que se doble hacia donde peinas
+                    campo[n] = Math.max(-1.9, Math.min(1.9, campo[n] - dx * w * 0.9));
+                    campo[n + 1] = Math.max(-1.9, Math.min(1.9, campo[n + 1] - dy * w * 0.9));
+                }
+            }
+            subirCampo();
+        }
+        prev = c;
+    });
+    lienzo.addEventListener('pointerdown', (e) => { arrastrando = true; prev = aLienzo(e); lienzo.setPointerCapture(e.pointerId); });
+    const soltar = () => { arrastrando = false; prev = null; };
+    lienzo.addEventListener('pointerup', soltar);
+    lienzo.addEventListener('pointercancel', soltar);
+    lienzo.addEventListener('pointerleave', () => { if (!arrastrando) ultimoMov = 0; });
+
+    let visible = false;
+    new IntersectionObserver((ents) => { visible = ents[0].isIntersecting; }).observe(lienzo);
+    const t0 = performance.now();
+    function cuadro(ahora) {
+        requestAnimationFrame(cuadro);
+        if (!visible || document.hidden) return;
+        const dpr = Math.min(devicePixelRatio || 1, 1.5);
+        const w = Math.round(lienzo.clientWidth * dpr), h = Math.round(lienzo.clientHeight * dpr);
+        if (lienzo.width !== w || lienzo.height !== h) { lienzo.width = w; lienzo.height = h; }
+        gl.viewport(0, 0, w, h);
+        const t = (ahora - t0) / 1000;
+        let lx, ly;
+        if (!est.auto && luz && ahora - ultimoMov < 2500) { lx = luz.x * w; ly = (1 - luz.y) * h; }
+        else { lx = w * (0.5 + 0.38 * Math.cos(t * 0.6)); ly = h * (0.5 + 0.32 * Math.sin(t * 0.9)); }
+        gl.uniform2f(U.uRes, w, h);
+        gl.uniform1f(U.uTime, pocoMovimientoGlobal ? 0 : t);
+        gl.uniform2f(U.uLuz, lx, ly);
+        gl.uniform1i(U.uMat, est.mat);
+        gl.uniform1i(U.uVista, est.vista);
+        gl.uniform1f(U.uEsc, est.esc);
+        gl.uniform1f(U.uRelieve, est.relieve);
+        gl.uniform1f(U.uBrillo, est.brillo);
+        gl.uniform3f(U.uTono, ...est.tono);
+        gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex); gl.uniform1i(U.uPeine, 0);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+    }
+    requestAnimationFrame(cuadro);
 })();

@@ -1723,3 +1723,49 @@ body.dark-mode #UNIDAD3.tab-panel {
 :is(#UNIDAD1, #UNIDAD2, #UNIDAD3) :is(.saber-mas, .a-fondo, .topic-item, .media-chip, .competencia, .tarea.sin-fondo .tarea-contenido) {
     background-color: color-mix(in srgb, var(--vidrio) 70%, transparent); }
 @media (prefers-reduced-motion: reduce) { :is(#UNIDAD1, #UNIDAD2, #UNIDAD3).tab-panel::before { animation: none; } }
+
+/* ---------- Inicio: sin título «Inicio» y todo centrado ---------- */
+#INICIO { text-align: center; }
+#INICIO .anthem-block { justify-content: center; text-align: left; }
+#INICIO .inicio-carrusel { text-align: left; }
+
+/* ---------- 3.1.1: laboratorio de texturas ---------- */
+.lab-textura { margin: 14px 0 22px; }
+.lab-vista { position: relative; border-radius: 16px; overflow: hidden; background: #111; box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35), 0 0 0 2px rgba(var(--tema-rgb), 0.5); }
+.lab-lienzo { display: block; width: 100%; height: 440px; cursor: crosshair; touch-action: none; }
+.lab-textura[data-mat="0"] .lab-lienzo { cursor: grab; }
+.lab-textura[data-mat="0"] .lab-lienzo:active { cursor: grabbing; }
+.lab-nombre { position: absolute; left: 16px; top: 14px; padding: 6px 14px; border-radius: 999px; font-weight: 900; font-size: 1.05rem; color: #fff;
+              background: rgba(0, 0, 0, 0.45); backdrop-filter: blur(6px); pointer-events: none; }
+.lab-pista { position: absolute; left: 16px; right: 16px; bottom: 14px; width: fit-content; padding: 6px 12px; border-radius: 10px; font-size: 0.85rem; color: #fff;
+             background: rgba(0, 0, 0, 0.45); backdrop-filter: blur(6px); pointer-events: none; }
+.lab-sin-webgl { padding: 40px; color: #fff; text-align: center; }
+.lab-materiales { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 12px 0 10px; }
+.lab-materiales button { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px 4px; border-radius: 12px; cursor: pointer; font: inherit;
+                         font-size: 0.85rem; font-weight: bold; color: var(--text); background: var(--card-bg); border: 2px solid rgba(var(--tema-rgb), 0.35);
+                         transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s; }
+.lab-materiales button:hover { transform: translateY(-3px); }
+.lab-materiales button.activo { border-color: var(--tema); box-shadow: 0 0 0 3px rgba(var(--tema-rgb), 0.3); }
+.lab-materiales i { display: block; width: 46px; height: 46px; border-radius: 10px; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.2); }
+.m-pelo { background: repeating-linear-gradient(100deg, #6e4422 0 2px, #d9a066 2px 3px, #a0662f 3px 5px); }
+.m-metal { background: linear-gradient(135deg, #6f7680, #e9eef3 45%, #8b939d 55%, #c9d0d8); }
+.m-concreto { background: radial-gradient(circle at 30% 30%, #77736c 0 3px, transparent 4px), radial-gradient(circle at 70% 60%, #5d5a55 0 2px, transparent 3px), #9b9892; background-size: 14px 14px, 11px 11px, auto; }
+.m-madera { background: repeating-linear-gradient(0deg, #8a5426 0 3px, #b57a42 3px 8px); }
+.m-tela { background: repeating-linear-gradient(45deg, #2f5d9e 0 3px, #c8d3e6 3px 4px); }
+.lab-panel { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 12px 14px; border-radius: 12px;
+             background: rgba(var(--tema-rgb), 0.08); border: 1px solid rgba(var(--tema-rgb), 0.25); font-size: 0.88rem; }
+.lab-panel label { display: flex; align-items: center; gap: 6px; font-weight: bold; }
+.lab-panel input[type="range"] { width: 110px; accent-color: var(--tema); }
+.lab-panel input[type="color"] { width: 38px; height: 28px; padding: 0; border: 0; background: none; cursor: pointer; }
+.lab-vistas { display: flex; gap: 4px; padding: 3px; border-radius: 999px; background: rgba(var(--tema-rgb), 0.15); }
+.lab-vistas button, .lab-auto, .lab-peinar { padding: 6px 12px; border-radius: 999px; border: 0; cursor: pointer; font: inherit; font-weight: bold; font-size: 0.82rem;
+                                             background: transparent; color: var(--text); }
+.lab-vistas button.activo { background: var(--tema); color: #fff; }
+.lab-auto, .lab-peinar { border: 2px solid var(--tema); }
+.lab-auto[aria-pressed="true"] { background: var(--tema); color: #fff; }
+.lab-explica { margin: 10px 2px 0; font-size: 0.9rem; color: var(--muted-text); }
+@media (max-width: 700px) {
+    .lab-lienzo { height: 300px; }
+    .lab-materiales { grid-template-columns: repeat(3, 1fr); }
+    .lab-materiales i { width: 36px; height: 36px; }
+}

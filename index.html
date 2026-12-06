@@ -19,7 +19,7 @@
     }
     </script>
     <!-- Estilos de la página -->
-    <link rel="stylesheet" href="css/estilos.css?v=202612052200">
+    <link rel="stylesheet" href="css/estilos.css?v=202612060130">
     <title>HMGRANREPOSITORIO</title>
 </head>
 <body>
@@ -197,8 +197,6 @@
 
                 <!-- Carrusel grande de las tres unidades: lo arma principal.js -->
                 <section class="inicio-carrusel" aria-roledescription="carrusel" aria-label="Las tres unidades de la materia"></section>
-
-                <h2 class="i18n" data-es="Inicio" data-en="Home">Inicio</h2>
 
                 <a href="plan-de-estudios-2021.pdf" target="_blank" rel="noopener" class="i18n" data-es="Plan de estudios:" data-en="Study plan:">Plan de estudios:</a>
                 <span class="i18n" data-es="AQUÍ ESTÁ EL PLAN." data-en="HERE IS THE PLAN.">AQUÍ ESTÁ EL PLAN.</span>
@@ -1665,6 +1663,61 @@
 
                 <div class="subtema" id="u3-311" data-num="3.1.1" data-grupo="3.1 La multimedia en el desarrollo de software" data-corto="Interfaces y experiencia de usuario" data-resumen="Íconos, microinteracciones y texturas que guían al usuario." data-img="images/temas/u31_alto.jpg">
                     <h3 class="subtema-titulo">3.1.1 Interfaces y experiencia de usuario</h3>
+                    <div class="tarea demo-textura sin-fondo">
+                        <div class="tarea-contenido">
+                            <p class="tarea-etiqueta">Unidad 3 · 3.1.1 Interfaces y experiencia de usuario</p>
+                            <h4 class="tarea-titulo">El material de una interfaz: las texturas</h4>
+                            <div class="lab-textura">
+                                <div class="lab-vista">
+                                    <canvas class="lab-lienzo" role="img" aria-label="Textura generada en tiempo real; la luz sigue al puntero"></canvas>
+                                    <span class="lab-nombre">Pelaje</span>
+                                    <span class="lab-pista">Mueve el mouse: es la luz · Arrastra para peinar el pelo</span>
+                                    <p class="lab-sin-webgl" hidden>Tu navegador no puede mostrar este laboratorio porque no tiene WebGL.</p>
+                                </div>
+                                <div class="lab-materiales" role="group" aria-label="Elige un material">
+                                    <button type="button" data-mat="0" class="activo"><i class="m-pelo"></i>Pelaje</button>
+                                    <button type="button" data-mat="1"><i class="m-metal"></i>Metal</button>
+                                    <button type="button" data-mat="2"><i class="m-concreto"></i>Concreto</button>
+                                    <button type="button" data-mat="3"><i class="m-madera"></i>Madera</button>
+                                    <button type="button" data-mat="4"><i class="m-tela"></i>Mezclilla</button>
+                                </div>
+                                <div class="lab-panel">
+                                    <div class="lab-vistas" role="group" aria-label="Qué capa de la textura ver">
+                                        <button type="button" data-vista="0" class="activo">Resultado</button>
+                                        <button type="button" data-vista="1">Color</button>
+                                        <button type="button" data-vista="2">Relieve</button>
+                                        <button type="button" data-vista="3">Normales</button>
+                                    </div>
+                                    <label>Tamaño <input type="range" class="lab-escala" min="0.4" max="3" step="0.05" value="1"></label>
+                                    <label>Relieve <input type="range" class="lab-relieve" min="0" max="3" step="0.05" value="1"></label>
+                                    <label>Brillo <input type="range" class="lab-brillo" min="0" max="2" step="0.05" value="1"></label>
+                                    <label>Tono <input type="color" class="lab-tono" value="#c98b4f"></label>
+                                    <button type="button" class="lab-auto" aria-pressed="false">&#9788; Luz que gira</button>
+                                    <button type="button" class="lab-peinar">Despeinar</button>
+                                </div>
+                                <p class="lab-explica" aria-live="polite"></p>
+                            </div>
+                            <p><strong>¿Qué es una textura?</strong> Es la imagen o el patrón que le da a una superficie la apariencia de un material: papel, piedra, madera, tela. En una pantalla todo es plano, así que la textura es lo que hace que algo parezca rugoso, suave o gastado. El laboratorio de arriba es un ejemplo: ninguna de sus texturas es una foto. La tarjeta de video las calcula con fórmulas en cada cuadro, así que pesan unos cuantos kilobytes de código y se pueden cambiar en vivo.</p>
+                            <p><strong>Tres formas de hacerla.</strong></p>
+                            <ul>
+                                <li><strong>Fotográfica:</strong> una foto del material real, recortada para que se pueda repetir sin que se note la unión. Se ve muy realista, pero pesa más.</li>
+                                <li><strong>Patrón:</strong> un dibujo pequeño que se repite, como cuadros, rayas o puntos. Pesa casi nada.</li>
+                                <li><strong>Procedural:</strong> la calcula el programa con fórmulas de ruido. El laboratorio de arriba usa un <em>shader</em> de WebGL: un programa pequeño que corre en la tarjeta de video y mezcla capas de ruido (como el filtro <code>feTurbulence</code> de SVG; Mozilla, s.f.-h) para sacar pelo, metal, concreto, madera o mezclilla. Cambiando unos números cambia el material.</li>
+                            </ul>
+                            <p><strong>En las interfaces.</strong> Hace años las aplicaciones imitaban materiales reales (el bloc de notas parecía papel amarillo, la agenda tenía cuero). A ese estilo se le llama esqueumorfismo. Después se impuso el diseño plano, sin texturas, porque se lee mejor en pantallas pequeñas. Hoy se usan texturas sutiles: un poco de grano en un fondo o en una tarjeta da profundidad sin quitar atención al contenido.</p>
+                            <p><strong>Buenas prácticas.</strong> La textura debe ser tenue: si tiene mucho contraste, el texto encima se vuelve difícil de leer. Las pautas de accesibilidad WCAG piden un contraste de al menos 4.5 a 1 entre el texto normal y su fondo (World Wide Web Consortium [W3C], 2023). Por eso este texto va aparte y no encima de la textura.</p>
+                            <div class="galeria">
+                                <figure>
+                                    <img src="images/temas/t1_madera.jpg" alt="Fotografía de la veta de una tabla de madera" loading="lazy">
+                                    <figcaption>Textura fotográfica de madera. <span class="credito">Roman Eisele · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Beilstein_-_Schmidhausen_-_Hebelstra%C3%9Fe_-_Holzzaun_-_Augen_(1).jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span></figcaption>
+                                </figure>
+                                <figure>
+                                    <img src="images/temas/t1_papel.jpg" alt="Textura de una hoja de papel viejo" loading="lazy">
+                                    <figcaption>Textura de papel viejo. <span class="credito">leonardoai · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Old_Paper_texture.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span></figcaption>
+                                </figure>
+                            </div>
+                        </div>
+                    </div>
                     <div class="tema-texto">
                         <p>La interfaz gráfica (GUI) es la parte del software que el usuario ve y toca. La multimedia hace que la interfaz comunique mejor y que la experiencia de usuario (UX) sea agradable:</p>
                         <div class="media-grid">
@@ -1685,39 +1738,6 @@
                             </div>
                         </div>
                         <p>Algunos principios básicos son la <strong>consistencia</strong>, la <strong>retroalimentación</strong> inmediata y una <strong>jerarquía visual</strong> clara.</p>
-                    </div>
-                    <div class="tarea demo demo-textura">
-                        <div class="tarea-fondo textura-papel" aria-hidden="true"></div>
-                        <div class="tarea-contenido">
-                            <p class="tarea-etiqueta">Unidad 3 · 3.1.1 Interfaces y experiencia de usuario</p>
-                            <h4 class="tarea-titulo">El material de una interfaz: las texturas</h4>
-                            <div class="textura-botones" role="group" aria-label="Cambiar la textura del fondo">
-                                <span>Cambia el fondo:</span>
-                                <button type="button" data-textura="papel" class="activo">Papel</button>
-                                <button type="button" data-textura="concreto">Concreto</button>
-                                <button type="button" data-textura="madera">Madera</button>
-                                <button type="button" data-textura="tela">Tela</button>
-                            </div>
-                            <p><strong>¿Qué es una textura?</strong> Es la imagen o el patrón que le da a una superficie la apariencia de un material: papel, piedra, madera, tela. En una pantalla todo es plano, así que la textura es lo que hace que algo parezca rugoso, suave o gastado. El fondo de esta sección es un ejemplo: con los botones de arriba cambia de material sin cargar ninguna foto.</p>
-                            <p><strong>Tres formas de hacerla.</strong></p>
-                            <ul>
-                                <li><strong>Fotográfica:</strong> una foto del material real, recortada para que se pueda repetir sin que se note la unión. Se ve muy realista, pero pesa más.</li>
-                                <li><strong>Patrón:</strong> un dibujo pequeño que se repite, como cuadros, rayas o puntos. Pesa casi nada.</li>
-                                <li><strong>Procedural:</strong> la calcula el programa con fórmulas de ruido. El fondo de arriba usa el filtro <code>feTurbulence</code> de SVG, que genera ruido parecido al de la naturaleza (Mozilla, s.f.-h); cambiando sus números sale papel, concreto, madera o tela.</li>
-                            </ul>
-                            <p><strong>En las interfaces.</strong> Hace años las aplicaciones imitaban materiales reales (el bloc de notas parecía papel amarillo, la agenda tenía cuero). A ese estilo se le llama esqueumorfismo. Después se impuso el diseño plano, sin texturas, porque se lee mejor en pantallas pequeñas. Hoy se usan texturas sutiles: un poco de grano en un fondo o en una tarjeta da profundidad sin quitar atención al contenido.</p>
-                            <p><strong>Buenas prácticas.</strong> La textura debe ser tenue: si tiene mucho contraste, el texto encima se vuelve difícil de leer. Las pautas de accesibilidad WCAG piden un contraste de al menos 4.5 a 1 entre el texto normal y su fondo (World Wide Web Consortium [W3C], 2023). Por eso este texto va sobre una tarjeta clara.</p>
-                            <div class="galeria">
-                                <figure>
-                                    <img src="images/temas/t1_madera.jpg" alt="Fotografía de la veta de una tabla de madera" loading="lazy">
-                                    <figcaption>Textura fotográfica de madera. <span class="credito">Roman Eisele · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Beilstein_-_Schmidhausen_-_Hebelstra%C3%9Fe_-_Holzzaun_-_Augen_(1).jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span></figcaption>
-                                </figure>
-                                <figure>
-                                    <img src="images/temas/t1_papel.jpg" alt="Textura de una hoja de papel viejo" loading="lazy">
-                                    <figcaption>Textura de papel viejo. <span class="credito">leonardoai · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Old_Paper_texture.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span></figcaption>
-                                </figure>
-                            </div>
-                        </div>
                     </div>
                     <section class="a-fondo">
 <h4 class="a-fondo-titulo">A fondo: cómo se diseña una buena interfaz</h4>
@@ -2479,7 +2499,7 @@
     <div id="google_translate_element"></div>
 
     <!-- Interactividad de la página (pestañas, tema, traductor, etc.) -->
-    <script src="js/principal.js?v=202612052200"></script>
+    <script src="js/principal.js?v=202612060130"></script>
 
     <!-- ===== PERRITO 3D: se construye con figuras básicas de Three.js ===== -->
     <script type="module">
