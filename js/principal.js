@@ -866,7 +866,7 @@ if (tareaTextura) {
     let antes = performance.now(), reloj = 0, ultimoAmbiente = 0;
     function cuadro(ahora) {
         requestAnimationFrame(cuadro);
-        if (document.hidden || ahora - antes < 33) return;            // 30 cuadros por segundo bastan
+        if (document.hidden || document.body.dataset.tema === 'UNIDAD3' || ahora - antes < 33) return;   // 30 cuadros por segundo bastan; en la Unidad 3 manda el fondo de RA
         const dt = Math.min(0.1, (ahora - antes) / 1000);
         antes = ahora; reloj += dt;
         // Tres corrientes lentas para que el fondo se mueva aunque no toques nada
@@ -894,6 +894,100 @@ if (tareaTextura) {
             ctx.drawImage(mancha, h.x - h.r, h.y - h.r, h.r * 2, h.r * 2);
         }
         ctx.globalAlpha = 1;
+    }
+    requestAnimationFrame(cuadro);
+})();
+
+/* ============ FONDO DE RA Y RV EN TODA LA UNIDAD 3 ============
+   Al entrar a la Unidad 3 el fondo de toda la página se vuelve un mundo
+   virtual: piso de neón que avanza, cubos que giran y las marcas de un
+   visor de realidad aumentada. El piso y los cubos son CSS 3D (casi no
+   cuestan); el mouse inclina la escena como si movieras la cabeza y cada
+   clic «ancla» un objeto con ondas y chispas en un canvas.
+   Fuera de la Unidad 3 está oculto y no dibuja nada. */
+(() => {
+    const capaXR = document.createElement('div');
+    capaXR.className = 'fondo-xr-pagina';
+    capaXR.setAttribute('aria-hidden', 'true');
+    capaXR.innerHTML = `
+        <div class="xrp-cielo"></div>
+        <div class="xrp-escena">
+            <div class="xrp-piso"></div>
+            <div class="xrp-cubo c1"><b></b><b></b><b></b><b></b><b></b><b></b></div>
+            <div class="xrp-cubo c2"><b></b><b></b><b></b><b></b><b></b><b></b></div>
+            <div class="xrp-cubo c3"><b></b><b></b><b></b><b></b><b></b><b></b></div>
+        </div>
+        <canvas class="xrp-clics"></canvas>
+        <div class="xrp-visor"><i></i><i></i><i></i><i></i>
+            <span class="xrp-dato">RA · seguimiento activo</span>
+            <span class="xrp-coords">x 0.00 · y 0.00 · anclas 0</span>
+        </div>`;
+    document.body.appendChild(capaXR);
+    const enU3 = () => document.body.dataset.tema === 'UNIDAD3';
+    const coords = capaXR.querySelector('.xrp-coords');
+    let anclas = 0;
+
+    addEventListener('pointermove', (e) => {
+        if (!enU3()) return;
+        const x = e.clientX / innerWidth - 0.5, y = e.clientY / innerHeight - 0.5;
+        capaXR.style.setProperty('--rx', `${(-y * 8).toFixed(2)}deg`);
+        capaXR.style.setProperty('--ry', `${(x * 10).toFixed(2)}deg`);
+        capaXR.style.setProperty('--mx', `${(x * -30).toFixed(1)}px`);
+        coords.textContent = `x ${x.toFixed(2)} · y ${y.toFixed(2)} · anclas ${anclas}`;
+    }, { passive: true });
+
+    const capa = capaXR.querySelector('.xrp-clics');
+    const lapiz = capa.getContext('2d');
+    const efectos = [];
+    const COLORES = ['0, 240, 255', '255, 95, 210', '160, 140, 255'];
+    addEventListener('pointerdown', (e) => {
+        if (!enU3() || pocoMovimientoGlobal) return;
+        const color = COLORES[anclas++ % COLORES.length];
+        const x = e.clientX, y = e.clientY;
+        efectos.push({ tipo: 'onda', x, y, t: 0, color }, { tipo: 'ancla', x, y, t: 0, color });
+        for (let k = 0; k < 14; k++) {
+            const ang = Math.random() * Math.PI * 2, v = 60 + Math.random() * 160;
+            efectos.push({ tipo: 'chispa', x, y, vx: Math.cos(ang) * v, vy: Math.sin(ang) * v, t: 0, color });
+        }
+        if (efectos.length > 300) efectos.splice(0, efectos.length - 300);
+        capaXR.classList.remove('pulso'); void capaXR.offsetWidth; capaXR.classList.add('pulso');
+        coords.textContent = coords.textContent.replace(/anclas \d+/, `anclas ${anclas}`);
+    }, { passive: true });
+
+    let antes = performance.now();
+    function cuadro(ahora) {
+        requestAnimationFrame(cuadro);
+        const dt = Math.min(0.05, (ahora - antes) / 1000); antes = ahora;
+        if (!enU3() || document.hidden) return;
+        const w = innerWidth, h = innerHeight;
+        if (capa.width !== w || capa.height !== h) { capa.width = w; capa.height = h; }
+        lapiz.clearRect(0, 0, w, h);
+        for (let i = efectos.length - 1; i >= 0; i--) {
+            const f = efectos[i];
+            f.t += dt;
+            if (f.tipo === 'onda') {
+                const p = f.t / 1.6;
+                for (const extra of [0, 0.25]) {
+                    const q = p - extra; if (q <= 0 || q >= 1) continue;
+                    lapiz.beginPath(); lapiz.arc(f.x, f.y, 20 + q * 600, 0, Math.PI * 2);
+                    lapiz.strokeStyle = `rgba(${f.color}, ${0.7 * (1 - q)})`; lapiz.lineWidth = 3; lapiz.stroke();
+                }
+                if (p >= 1.25) efectos.splice(i, 1);
+            } else if (f.tipo === 'chispa') {
+                f.x += f.vx * dt; f.y += f.vy * dt; f.vy += 120 * dt;
+                const a = 1 - f.t / 1.2;
+                if (a <= 0) { efectos.splice(i, 1); continue; }
+                lapiz.fillStyle = `rgba(${f.color}, ${a})`;
+                lapiz.fillRect(f.x - 2, f.y - 2, 4, 4);
+            } else {
+                const a = 1 - f.t / 3;
+                if (a <= 0) { efectos.splice(i, 1); continue; }
+                const s = 16 + Math.sin(f.t * 6) * 3;
+                lapiz.save(); lapiz.translate(f.x, f.y); lapiz.rotate(Math.PI / 4 + f.t);
+                lapiz.strokeStyle = `rgba(${f.color}, ${a})`; lapiz.lineWidth = 2; lapiz.strokeRect(-s / 2, -s / 2, s, s);
+                lapiz.restore();
+            }
+        }
     }
     requestAnimationFrame(cuadro);
 })();

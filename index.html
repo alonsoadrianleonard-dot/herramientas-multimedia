@@ -19,7 +19,7 @@
     }
     </script>
     <!-- Estilos de la página -->
-    <link rel="stylesheet" href="css/estilos.css?v=202612051000">
+    <link rel="stylesheet" href="css/estilos.css?v=202612051400">
     <title>HMGRANREPOSITORIO</title>
 </head>
 <body>
@@ -1716,6 +1716,39 @@
                             </div>
                         </div>
                     </div>
+                    <section class="a-fondo">
+<h4 class="a-fondo-titulo">A fondo: cómo se diseña una buena interfaz</h4>
+
+<p><strong>UI y UX no son lo mismo.</strong> La UI (interfaz de usuario) es lo que se ve: botones, colores, tipografía, íconos. La UX (experiencia de usuario) es lo que se siente al usarla: si encuentras rápido lo que buscas, si te equivocas poco y si te dan ganas de regresar. Una app puede ser bonita (buena UI) y aun así desesperarte (mala UX).</p>
+<h5>Las 10 reglas de Nielsen</h5>
+<p>Jakob Nielsen publicó en 1994 diez principios para revisar cualquier interfaz. Se siguen usando en escuelas y empresas:</p>
+<ol class="lista-num">
+<li><b>Mostrar el estado del sistema:</b> barras de carga, palomitas de «enviado», el botón que cambia al presionarlo.</li>
+<li><b>Hablar el idioma del usuario:</b> «Papelera» en vez de «directorio de eliminación».</li>
+<li><b>Control y libertad:</b> siempre debe haber «deshacer» o «cancelar».</li>
+<li><b>Consistencia:</b> el mismo botón hace lo mismo en todas las pantallas.</li>
+<li><b>Prevenir errores:</b> desactivar «Pagar» hasta que el formulario esté completo.</li>
+<li><b>Reconocer en vez de recordar:</b> mostrar las opciones en un menú y no obligar a memorizar comandos.</li>
+<li><b>Flexibilidad:</b> atajos de teclado para expertos sin estorbar a los principiantes.</li>
+<li><b>Diseño minimalista:</b> cada elemento extra le quita atención a lo importante.</li>
+<li><b>Mensajes de error claros:</b> decir qué pasó y cómo arreglarlo, no «Error 0x80004005».</li>
+<li><b>Ayuda y documentación:</b> fácil de buscar y con pasos concretos.</li>
+</ol>
+<h5>Dos leyes que se miden</h5>
+<p><strong>Ley de Fitts (1954):</strong> el tiempo para alcanzar un objetivo con el mouse o el dedo crece con la distancia y baja con el tamaño. Por eso los botones importantes son grandes y están cerca del pulgar. Apple pide que los objetivos táctiles midan al menos 44 × 44 puntos y Material Design de Google, 48 × 48.</p>
+<p><strong>Ley de Hick:</strong> entre más opciones hay, más tarda la persona en decidir. Un menú con 4 opciones claras funciona mejor que uno con 20.</p>
+<h5>El proceso, paso a paso</h5>
+<div class="tabla-scroll"><table class="tabla-u3"><thead><tr><th>Etapa</th><th>Qué se hace</th><th>Qué se entrega</th></tr></thead><tbody><tr><td>1. Investigar</td><td>Entrevistas, encuestas, ver cómo usa la gente apps parecidas</td><td>Perfiles de usuario (personas)</td></tr><tr><td>2. Ordenar</td><td>Decidir qué pantallas hay y cómo se conectan</td><td>Mapa del sitio, flujo de usuario</td></tr><tr><td>3. Bocetar</td><td>Cajas y líneas sin color</td><td>Wireframes</td></tr><tr><td>4. Diseñar</td><td>Colores, tipografía, íconos, imágenes</td><td>Maquetas (mockups) y guía de estilo</td></tr><tr><td>5. Prototipar</td><td>Pantallas que se pueden tocar, sin programar</td><td>Prototipo en Figma o Penpot</td></tr><tr><td>6. Probar</td><td>Gente real intenta hacer tareas mientras se le observa</td><td>Lista de problemas y mejoras</td></tr></tbody></table></div>
+<p>El ciclo se repite: después de probar se corrige y se vuelve a probar. Con solo cinco usuarios ya aparecen la mayoría de los problemas grandes (Nielsen, 2000).</p>
+<h5>La multimedia dentro de la interfaz</h5>
+<ul>
+<li><b>Íconos:</b> se entienden más rápido que el texto, pero solo los muy conocidos (casa, lupa, engrane). Los demás deben llevar etiqueta.</li>
+<li><b>Animación:</b> explica de dónde sale y a dónde va algo (una ventana que crece desde el botón que la abrió).</li>
+<li><b>Sonido:</b> confirma acciones, pero siempre debe poder apagarse.</li>
+<li><b>Vibración (háptica):</b> el celular «responde» al tacto, como cuando ajustas un temporizador.</li>
+<li><b>Modo oscuro:</b> cansa menos la vista de noche y ahorra batería en pantallas OLED. Esta página lo tiene en el botón de la luna.</li>
+</ul>
+                    </section>
                     <div class="saber-mas">
                         <h4 class="saber-titulo">Para saber más</h4>
                         <p>La Xerox Alto (1973) fue la primera computadora con interfaz gráfica: ventanas, íconos, menús y ratón. Steve Jobs la vio en 1979 y esa idea llegó a la Apple Lisa y a la Macintosh (1984); después Windows la llevó a la mayoría de las computadoras.</p>
@@ -1747,6 +1780,9 @@
                                 <div class="opciones"><button type="button">Esqueumorfismo</button><button type="button">Diseño plano</button><button type="button">Wireframe</button></div>
                                 <p class="retro" aria-live="polite"></p>
                             </div>
+                            <div class="pregunta" data-correcta="0" data-explica="El tiempo baja con el tamaño y sube con la distancia."><p class="q">Según la ley de Fitts, ¿qué hace más fácil tocar un botón?</p><div class="opciones"><button type="button">Que sea más grande y esté más cerca</button><button type="button">Que tenga más colores</button><button type="button">Que esté escondido en un menú</button></div><p class="retro" aria-live="polite"></p></div>
+                            <div class="pregunta" data-correcta="1" data-explica="Una app puede verse bonita y aun así ser difícil de usar."><p class="q">¿Cuál es la diferencia entre UI y UX?</p><div class="opciones"><button type="button">Son lo mismo</button><button type="button">La UI es lo que se ve y la UX es cómo se siente usarla</button><button type="button">La UX es solo el color</button></div><p class="retro" aria-live="polite"></p></div>
+                            <div class="pregunta" data-correcta="0" data-explica="El usuario siempre debe poder salir de un error."><p class="q">¿Qué regla de Nielsen se cumple con un botón de «deshacer»?</p><div class="opciones"><button type="button">Control y libertad del usuario</button><button type="button">Diseño minimalista</button><button type="button">Ayuda y documentación</button></div><p class="retro" aria-live="polite"></p></div>
                         </div>
                     </div>
                 </div>
@@ -1780,6 +1816,27 @@
                         <p>Esta misma página usa SVG para los íconos, un &lt;iframe&gt; para el video del himno y CSS para animar el fondo de perritos.</p>
                     </div>
                     <p><strong>En la web.</strong> Una textura se pone con <code>background-image</code> en CSS y se repite con <code>background-repeat</code>. Para que la página cargue rápido conviene usar imágenes pequeñas que se repitan, o texturas hechas con CSS o SVG, que no son archivos aparte. En 3D, como en el pasillo virtual de esta página, las texturas miden potencias de 2 (512 o 1024 píxeles) porque así las procesa mejor la tarjeta de video.</p>
+                    <section class="a-fondo">
+<h4 class="a-fondo-titulo">A fondo: video, audio e imágenes en una página</h4>
+
+<h5>Las etiquetas, con ejemplos</h5>
+<p><code>&lt;video src="clase.mp4" controls poster="portada.jpg"&gt;</code> muestra un video con sus controles y una imagen mientras carga. Dentro se puede poner <code>&lt;track kind="captions" src="subtitulos.vtt" srclang="es"&gt;</code>: un archivo WebVTT con los subtítulos y el momento exacto en que aparece cada línea.</p>
+<p>Los navegadores <strong>no dejan que un video arranque solo con sonido</strong>. Si quieres <code>autoplay</code>, el video tiene que llevar también <code>muted</code>; así nadie se espanta con un ruido al abrir la página.</p>
+<p><code>&lt;picture&gt;</code> y el atributo <code>srcset</code> le ofrecen al navegador varias versiones de la misma imagen (chica, mediana, grande; o AVIF y JPG) y él descarga solo la que le conviene a esa pantalla. <code>loading="lazy"</code> hace que una imagen se descargue hasta que estás por llegar a ella: todas las fotos de esta página lo usan.</p>
+<h5>Contenedor y códec</h5>
+<p>Un archivo de video es como una caja (el <strong>contenedor</strong>) con dos cosas adentro: la imagen y el sonido, cada una comprimida con su <strong>códec</strong>. Por eso dos archivos .mp4 pueden comportarse distinto.</p>
+<div class="tabla-scroll"><table class="tabla-u3"><thead><tr><th>Contenedor</th><th>Códecs de video</th><th>Códecs de audio</th><th>Dónde funciona</th></tr></thead><tbody><tr><td>MP4</td><td>H.264, H.265, AV1</td><td>AAC</td><td>En todos los navegadores (H.264)</td></tr><tr><td>WebM</td><td>VP8, VP9, AV1</td><td>Opus, Vorbis</td><td>Chrome, Firefox, Edge y Safari reciente</td></tr><tr><td>MP3 / OGG</td><td>—</td><td>MP3 / Vorbis u Opus</td><td>Solo audio</td></tr></tbody></table></div>
+<h5>Cuatro formas de dibujar</h5>
+<div class="tabla-scroll"><table class="tabla-u3"><thead><tr><th>Tecnología</th><th>Cómo dibuja</th><th>Ideal para</th><th>En esta página</th></tr></thead><tbody><tr><td>SVG</td><td>Formas descritas con texto (vectores)</td><td>Íconos, logos, gráficas</td><td>Los íconos del menú y los perritos del fondo</td></tr><tr><td>Canvas 2D</td><td>Pinta píxeles con JavaScript</td><td>Juegos 2D, efectos, gráficas con muchos datos</td><td>Las ondas de 3.1.3 y el humo del fondo</td></tr><tr><td>WebGL</td><td>Usa la tarjeta de video para 3D</td><td>Modelos 3D, recorridos virtuales</td><td>El pasillo virtual y el perrito 3D</td></tr><tr><td>WebGPU</td><td>Lo nuevo: acceso más directo a la tarjeta</td><td>3D pesado, IA en el navegador</td><td>—</td></tr></tbody></table></div>
+<h5>Que cargue rápido</h5>
+<p>Google mide la experiencia de una página con las <strong>Core Web Vitals</strong>:</p>
+<ul>
+<li><b>LCP</b> (lo más grande que se pinta): debería aparecer en menos de 2.5 segundos.</li>
+<li><b>CLS</b> (saltos de diseño): menos de 0.1. Pasa cuando una imagen carga sin tamaño reservado y empuja el texto que estabas leyendo; se evita poniendo <code>width</code> y <code>height</code> en las imágenes.</li>
+<li><b>INP</b> (respuesta a tus clics): menos de 200 milisegundos.</li>
+</ul>
+<p>Trucos que sí usa esta página: imágenes en WebP o JPG comprimido a no más de 1200 píxeles, el fondo de humo dibujado a 1/8 del tamaño de la pantalla, animaciones que se detienen cuando la pestaña no se ve y una versión sin movimiento para quien la pide en su sistema (<code>prefers-reduced-motion</code>).</p>
+                    </section>
                     <div class="saber-mas">
                         <h4 class="saber-titulo">Para saber más</h4>
                         <p>Hasta 2010 casi todos los videos y juegos de las páginas necesitaban Adobe Flash, un complemento que había que instalar aparte. El iPhone nunca lo aceptó y HTML5 lo fue reemplazando con las etiquetas &lt;video&gt;, &lt;audio&gt; y &lt;canvas&gt;. Adobe dejó de darle soporte el 31 de diciembre de 2020.</p>
@@ -1802,6 +1859,9 @@
                                 <div class="opciones"><button type="button">JPG</button><button type="button">SVG</button><button type="button">GIF</button></div>
                                 <p class="retro" aria-live="polite"></p>
                             </div>
+                            <div class="pregunta" data-correcta="0" data-explica="Los navegadores bloquean el autoplay con sonido."><p class="q">¿Qué necesita un video para poder arrancar solo (autoplay) en el navegador?</p><div class="opciones"><button type="button">Ir sin sonido (muted)</button><button type="button">Durar menos de un minuto</button><button type="button">Estar en formato GIF</button></div><p class="retro" aria-live="polite"></p></div>
+                            <div class="pregunta" data-correcta="1" data-explica="Carga un archivo WebVTT con el texto y sus tiempos."><p class="q">¿Para qué sirve la etiqueta &lt;track&gt; dentro de &lt;video&gt;?</p><div class="opciones"><button type="button">Para la música de fondo</button><button type="button">Para los subtítulos</button><button type="button">Para el botón de pausa</button></div><p class="retro" aria-live="polite"></p></div>
+                            <div class="pregunta" data-correcta="1" data-explica="El pasillo virtual de esta página está hecho con WebGL (Three.js)."><p class="q">¿Qué tecnología usa la tarjeta de video para mostrar 3D en una página?</p><div class="opciones"><button type="button">SVG</button><button type="button">WebGL</button><button type="button">CSS</button></div><p class="retro" aria-live="polite"></p></div>
                         </div>
                     </div>
                 </div>
@@ -1850,6 +1910,33 @@
                             </div>
                         </div>
                     </div>
+                    <section class="a-fondo">
+<h4 class="a-fondo-titulo">A fondo: por dentro de un videojuego</h4>
+
+<h5>Las piezas de un motor</h5>
+<ul>
+<li><b>Render:</b> dibuja cada cuadro con luces, sombras y texturas.</li>
+<li><b>Física:</b> gravedad, choques, rebotes, objetos que caen.</li>
+<li><b>Audio:</b> sonido en 3D que cambia según dónde está la fuente y hacia dónde miras.</li>
+<li><b>Entrada:</b> teclado, mouse, control, pantalla táctil, visor de RV.</li>
+<li><b>Scripts:</b> las reglas del juego, escritas por el programador.</li>
+<li><b>IA de personajes:</b> enemigos que te persiguen, buscan caminos y reaccionan.</li>
+</ul>
+<div class="tabla-scroll"><table class="tabla-u3"><thead><tr><th>Motor</th><th>Lenguaje</th><th>Licencia</th><th>Juegos conocidos</th></tr></thead><tbody><tr><td>Unity</td><td>C#</td><td>Gratis hasta cierto ingreso</td><td>Hollow Knight, Pokémon GO, Cuphead</td></tr><tr><td>Unreal Engine</td><td>C++ y Blueprints (bloques visuales)</td><td>Gratis; cobra regalías al pasar de cierta venta</td><td>Fortnite, Final Fantasy VII Remake</td></tr><tr><td>Godot</td><td>GDScript y C#</td><td>Libre (MIT), sin costo</td><td>Brotato, Dome Keeper</td></tr></tbody></table></div>
+<h5>Cómo se produce un juego</h5>
+<ol class="lista-num">
+<li><b>Concepto:</b> la idea, el público y el documento de diseño (GDD), que reúne historia, reglas, niveles y estilo.</li>
+<li><b>Preproducción:</b> prototipos rápidos para ver si el juego es divertido antes de gastar en arte.</li>
+<li><b>Producción:</b> modelado 3D, animación, música, efectos, programación y niveles. Es la etapa más larga.</li>
+<li><b>Pruebas (QA):</b> jugar una y otra vez buscando errores.</li>
+<li><b>Lanzamiento y mantenimiento:</b> parches, actualizaciones y contenido nuevo.</li>
+</ol>
+<h5>Un poco de historia</h5>
+<ol class="linea-u3"><li><b>1958</b><span>Tennis for Two: William Higinbotham hace un juego de tenis en un osciloscopio.</span></li><li><b>1962</b><span>Spacewar!, en el MIT: dos naves que se disparan; se copió a muchas universidades.</span></li><li><b>1972</b><span>Pong de Atari: el primer éxito en las máquinas de arcade.</span></li><li><b>1980</b><span>Pac-Man: personajes con personalidad y fantasmas con «IA» distinta cada uno.</span></li><li><b>1996</b><span>Super Mario 64: cámara libre en 3D, el modelo de muchos juegos actuales.</span></li><li><b>2016</b><span>Pokémon GO: la realidad aumentada llega a millones de celulares.</span></li></ol>
+<h5>Simulación: practicar sin riesgo</h5>
+<p>Un simulador reproduce una situación real para entrenar. El primero famoso fue el <strong>Link Trainer</strong> (1929) de Edwin Link, una cabina que se movía para enseñar a volar con instrumentos. Hoy hay simuladores de vuelo en los que los pilotos acumulan horas oficiales, simuladores de cirugía que miden la precisión del médico y de manejo para choferes de transporte. Los <strong>gemelos digitales</strong> van más allá: una copia virtual de una fábrica o un edificio que se alimenta de sensores reales para probar cambios antes de hacerlos.</p>
+<p>La <strong>gamificación</strong> toma ideas de los juegos (puntos, rachas, niveles, insignias) y las pone en otras apps. Duolingo es el ejemplo clásico; el «Ponte a prueba» de esta página, con su calificación al final, usa la misma idea.</p>
+                    </section>
                     <div class="saber-mas">
                         <h4 class="saber-titulo">Para saber más</h4>
                         <p>Pong (Atari, 1972) fue el primer videojuego de arcade con éxito comercial: dos barras y una pelota. Desde entonces los videojuegos han impulsado los gráficos por computadora, el sonido en 3D y la captura de movimiento, que luego usan otras áreas, como la medicina y la capacitación con simuladores.</p>
@@ -1871,6 +1958,9 @@
                                 <div class="opciones"><button type="button">12</button><button type="button">60</button><button type="button">500</button></div>
                                 <p class="retro" aria-live="polite"></p>
                             </div>
+                            <div class="pregunta" data-correcta="1" data-explica="Su código es abierto y no cobra regalías."><p class="q">¿Qué motor de videojuegos es libre (licencia MIT) y gratuito?</p><div class="opciones"><button type="button">Unreal Engine</button><button type="button">Godot</button><button type="button">Unity</button></div><p class="retro" aria-live="polite"></p></div>
+                            <div class="pregunta" data-correcta="0" data-explica="Se escribe en la etapa de concepto."><p class="q">¿Cómo se llama el documento que reúne la historia, las reglas y los niveles de un juego?</p><div class="opciones"><button type="button">GDD (documento de diseño)</button><button type="button">Manual de usuario</button><button type="button">Wireframe</button></div><p class="retro" aria-live="polite"></p></div>
+                            <div class="pregunta" data-correcta="1" data-explica="Era una cabina que simulaba el vuelo con instrumentos."><p class="q">¿Para qué se creó el Link Trainer en 1929?</p><div class="opciones"><button type="button">Para jugar Pong</button><button type="button">Para entrenar pilotos</button><button type="button">Para grabar música</button></div><p class="retro" aria-live="polite"></p></div>
                         </div>
                     </div>
                 </div>
@@ -1898,6 +1988,27 @@
                         </div>
                     </div>
                     <p><strong>Streaming.</strong> Plataformas como Spotify, YouTube o Netflix no envían el archivo completo: lo mandan en pedazos mientras lo ves. Usan códecs que comprimen mucho, como AAC u Opus para audio y H.264 o AV1 para video, y cambian la calidad según tu conexión (streaming adaptativo), para que no se detenga aunque el internet baje.</p>
+                    <section class="a-fondo">
+<h4 class="a-fondo-titulo">A fondo: el viaje de un video hasta tu pantalla</h4>
+
+<ol class="lista-num">
+<li><b>Codificar:</b> la plataforma comprime el video original en varias calidades, por ejemplo 240p, 480p, 720p, 1080p y 4K. A esa lista se le llama escalera de bitrates.</li>
+<li><b>Partir en pedazos:</b> cada versión se corta en segmentos de 2 a 10 segundos.</li>
+<li><b>Hacer el índice:</b> un archivo llamado manifiesto dice qué calidades hay y dónde está cada pedazo (<code>.m3u8</code> en HLS, <code>.mpd</code> en DASH).</li>
+<li><b>Repartir:</b> los pedazos se copian a servidores de una CDN en muchas ciudades.</li>
+<li><b>Reproducir:</b> el reproductor lee el manifiesto, mide tu internet y pide el siguiente pedazo en la calidad que alcanza a bajar a tiempo. Si tu señal baja, el siguiente pedazo llega en menor calidad en vez de que el video se congele.</li>
+</ol>
+<h5>Bajo demanda y en vivo</h5>
+<div class="tabla-scroll"><table class="tabla-u3"><thead><tr><th>Tipo</th><th>Ejemplo</th><th>Retraso típico</th><th>Cómo se sube / envía</th></tr></thead><tbody><tr><td>Bajo demanda (VOD)</td><td>Netflix, YouTube, Spotify</td><td>No importa: el archivo ya existe</td><td>Se sube completo y se procesa</td></tr><tr><td>En vivo</td><td>Twitch, transmisiones de partidos</td><td>De 2 a 30 segundos</td><td>El streamer manda su señal por RTMP o SRT y la plataforma la reparte por HLS</td></tr><tr><td>Tiempo real</td><td>Videollamadas (Meet, Zoom)</td><td>Menos de medio segundo</td><td>WebRTC, de persona a persona o con un servidor intermedio</td></tr></tbody></table></div>
+<h5>Cuántos datos gasta</h5>
+<p>Netflix calcula alrededor de 1 GB por hora en definición estándar, hasta 3 GB en HD y unos 7 GB en 4K (Netflix, s.f.). Por eso, con datos móviles conviene bajar la calidad, y por eso un códec más eficiente como AV1 importa: la misma imagen con menos megas.</p>
+<h5>Protección del contenido</h5>
+<p>Las series y películas van cifradas con <strong>DRM</strong> (gestión de derechos digitales): Widevine en Chrome y Android, FairPlay en Apple y PlayReady en Windows. El reproductor recibe una llave solo si tu cuenta tiene permiso; por eso una captura de pantalla de Netflix sale negra.</p>
+<h5>Historia rápida</h5>
+<ol class="linea-u3"><li><b>1995</b><span>RealAudio: primeras transmisiones de radio por internet, con mucha espera.</span></li><li><b>2005</b><span>Nace YouTube; cualquiera puede publicar video.</span></li><li><b>2007</b><span>Netflix, que rentaba DVD por correo, empieza a transmitir películas.</span></li><li><b>2008</b><span>Spotify abre en Europa: música sin descargar archivos.</span></li><li><b>2011</b><span>Twitch: transmisiones en vivo de videojuegos.</span></li><li><b>2020</b><span>La pandemia dispara las videollamadas y las clases en línea.</span></li></ol>
+<h5>Los algoritmos de recomendación</h5>
+<p>La página de inicio de cada persona es distinta: la plataforma analiza qué ves, cuánto tiempo, qué saltas y qué ven personas parecidas a ti, y ordena el catálogo con eso. Incluso las portadas cambian: Netflix prueba varias imágenes del mismo título y te muestra la que cree que te hará dar clic.</p>
+                    </section>
                     <div class="saber-mas">
                         <h4 class="saber-titulo">Para saber más</h4>
                         <p>El streaming funciona gracias a centros de datos con miles de servidores que guardan y envían el contenido. Usan mucha electricidad y agua para enfriarse, así que comprimir bien los archivos y no cargar más de lo necesario también es una forma de cuidar el ambiente.</p>
@@ -1919,6 +2030,9 @@
                                 <div class="opciones"><button type="button">Cambia la calidad según tu conexión</button><button type="button">Descarga todo antes de reproducir</button><button type="button">Quita el sonido</button></div>
                                 <p class="retro" aria-live="polite"></p>
                             </div>
+                            <div class="pregunta" data-correcta="0" data-explica="Es un archivo .m3u8 o .mpd que lee el reproductor."><p class="q">¿Qué es el manifiesto en HLS o DASH?</p><div class="opciones"><button type="button">El índice que dice qué calidades y pedazos hay</button><button type="button">El contrato del usuario</button><button type="button">El video completo</button></div><p class="retro" aria-live="polite"></p></div>
+                            <div class="pregunta" data-correcta="1" data-explica="Tiene menos de medio segundo de retraso."><p class="q">¿Qué tecnología se usa para videollamadas con casi nada de retraso?</p><div class="opciones"><button type="button">HLS</button><button type="button">WebRTC</button><button type="button">MP3</button></div><p class="retro" aria-live="polite"></p></div>
+                            <div class="pregunta" data-correcta="0" data-explica="El video va cifrado y protegido."><p class="q">¿Por qué una captura de pantalla de una serie de Netflix sale negra?</p><div class="opciones"><button type="button">Por el DRM que protege el contenido</button><button type="button">Porque la pantalla se apaga</button><button type="button">Porque el video es SVG</button></div><p class="retro" aria-live="polite"></p></div>
                         </div>
                     </div>
                 </div>
@@ -1956,7 +2070,7 @@
                         <div class="tarea-contenido">
                             <p class="tarea-etiqueta">Pruébalo aquí · fondo de RA y RV que reacciona a tus clics</p>
                             <h4 class="tarea-titulo">Realidad aumentada y virtual en aplicaciones</h4>
-                            <p class="xr-nota">Mueve el mouse sobre esta sección: el piso virtual y el cubo se inclinan como si movieras la cabeza. Haz clic en cualquier parte: el fondo reacciona y «ancla» un objeto, como una app de realidad aumentada.</p>
+                            <p class="xr-nota">Mueve el mouse sobre esta sección: el piso virtual y el cubo se inclinan como si movieras la cabeza. Haz clic en cualquier parte: el fondo reacciona y «ancla» un objeto, como una app de realidad aumentada. Mientras estés en esta unidad, el fondo de toda la página es ese mismo mundo virtual: haz clic fuera del texto y mira cómo reacciona.</p>
                             <p><strong>La IA detrás de la RA.</strong> Para poner un objeto sobre la mesa o una máscara sobre tu cara, el programa primero tiene que entender lo que ve la cámara. De eso se encarga la visión por computadora, una rama de la inteligencia artificial: reconoce caras, manos, el piso y las paredes en cada cuadro del video.</p>
                             <p><strong>Las diferencias.</strong> La realidad virtual (RV) te lleva a un mundo hecho por computadora y tapa lo que te rodea, normalmente con un visor. La realidad aumentada (RA) deja ver el mundo real y le agrega objetos digitales encima, casi siempre con la cámara del celular. Azuma (1997) define la RA por tres rasgos: combina lo real con lo virtual, responde en tiempo real y acomoda los objetos en el espacio en tres dimensiones. El fondo de esta sección mezcla las dos: un piso y un cubo virtuales, y encima las marcas de un visor de RA.</p>
                             <p><strong>Cómo saben dónde estás.</strong> La RA del celular usa SLAM: compara cuadro a cuadro los puntos que ve la cámara y con eso calcula cómo se mueve el teléfono y dónde están el piso y las paredes. ARCore (Google) y ARKit (Apple) hacen ese trabajo en Android y en iPhone (Google, s.f.). Los filtros de cara buscan los puntos del rostro, como el filtro del burro de esta página. Un visor de RV, como el Meta Quest, tiene cámaras que siguen tu cabeza y tus manos.</p>
@@ -1990,6 +2104,60 @@
                             <p><strong>Nota:</strong> la cámara y el modo VR solo funcionan en la página publicada (HTTPS). La versión para TikTok se monta en Effect House.</p>
                         </div>
                     </div>
+                    <section class="a-fondo">
+<h4 class="a-fondo-titulo">A fondo: realidad aumentada, virtual y mixta</h4>
+
+<h5>El continuo de la virtualidad</h5>
+<p>Milgram y Kishino (1994) explicaron que no hay solo «real» y «virtual», sino una línea con muchos puntos intermedios. A todo lo que está entre los extremos le llamaron <strong>realidad mixta</strong>. Hoy se usa <strong>XR</strong> (realidad extendida) para hablar de todas a la vez.</p>
+<div class="continuo-xr" role="img" aria-label="Línea que va del entorno real a la realidad aumentada, la virtualidad aumentada y el entorno virtual">
+<span>Entorno real</span><span>Realidad aumentada</span><span>Virtualidad aumentada</span><span>Entorno virtual</span>
+</div>
+<p>Ejemplos de izquierda a derecha: la calle tal cual; un Pokémon encima de la banqueta; un videojuego en el que aparece tu cara real grabada por la cámara; y un mundo 100 % hecho por computadora dentro de un visor.</p>
+<h5>Historia</h5>
+<ol class="linea-u3"><li><b>1962</b><span>Morton Heilig patenta el Sensorama: cine con imagen 3D, viento, vibración y olores.</span></li><li><b>1968</b><span>Ivan Sutherland crea la «Espada de Damocles», el primer casco con gráficos por computadora; colgaba del techo por lo pesado.</span></li><li><b>1990</b><span>Tom Caudell, en Boeing, usa el término «realidad aumentada» para ayudar a armar cables de aviones.</span></li><li><b>1992</b><span>Louis Rosenberg crea Virtual Fixtures para la Fuerza Aérea de EE. UU., uno de los primeros sistemas de RA completos.</span></li><li><b>1999</b><span>Hirokazu Kato publica ARToolKit: RA con marcadores impresos y una cámara web.</span></li><li><b>2012</b><span>Oculus Rift junta 2.4 millones de dólares en Kickstarter y revive la RV.</span></li><li><b>2016</b><span>Pokémon GO, HTC Vive y PlayStation VR: la RA y la RV llegan al público.</span></li><li><b>2017–2018</b><span>Apple lanza ARKit y Google ARCore: RA en cientos de millones de celulares.</span></li><li><b>2019</b><span>Oculus Quest: visor autónomo, sin cables ni computadora.</span></li><li><b>2024</b><span>Apple Vision Pro: Apple lo llama «computación espacial».</span></li></ol>
+<h5>Tipos de realidad aumentada</h5>
+<div class="tabla-scroll"><table class="tabla-u3"><thead><tr><th>Tipo</th><th>Cómo sabe dónde poner el objeto</th><th>Ejemplo</th></tr></thead><tbody><tr><td>Con marcador</td><td>Reconoce una imagen impresa (un código o un dibujo)</td><td>Libros y empaques que «cobran vida»</td></tr><tr><td>Sin marcador (SLAM)</td><td>Detecta el piso, la mesa y las paredes con la cámara</td><td>IKEA Place para probar muebles en tu cuarto</td></tr><tr><td>Por ubicación</td><td>Usa el GPS y la brújula del teléfono</td><td>Pokémon GO, flechas de Google Maps Live View</td></tr><tr><td>De rostro</td><td>Encuentra cientos de puntos de la cara</td><td>Filtros de TikTok, Instagram y Snapchat; el burro de esta página</td></tr><tr><td>Por proyección</td><td>Proyecta luz sobre objetos reales</td><td>Mapping en fachadas, mesas interactivas</td></tr></tbody></table></div>
+<h5>Tipos de realidad virtual</h5>
+<ul>
+<li><b>No inmersiva:</b> un mundo 3D en un monitor normal; lo controlas con mouse y teclado. El pasillo de esta página en la computadora es así.</li>
+<li><b>Semiinmersiva:</b> pantallas grandes que te rodean en parte, como los simuladores de vuelo o las salas CAVE de las universidades.</li>
+<li><b>Inmersiva:</b> visor que tapa todo tu campo de visión y sigue tu cabeza; el pasillo con «Entrar en VR».</li>
+</ul>
+<p><strong>3DoF y 6DoF.</strong> Un visor de 3 grados de libertad solo sabe hacia dónde giras la cabeza (como el viejo Google Cardboard). Uno de 6 grados también sabe si te agachas, das un paso o te inclinas: ahí sí puedes caminar por el espacio virtual.</p>
+<h5>Por qué marea (y cómo se evita)</h5>
+<p>Si lo que ves no coincide con lo que siente tu oído interno, el cerebro se confunde y aparece el mareo (cinetosis). Para evitarlo, el tiempo entre mover la cabeza y que la imagen cambie debe ser menor a unos 20 milisegundos, la pantalla debe ir a 72, 90 o 120 cuadros por segundo y conviene moverse por teletransporte y girar por pasos. Por eso en el pasillo virtual giras de 30° en 30° y no de forma continua.</p>
+<h5>Equipos actuales</h5>
+<div class="tabla-scroll"><table class="tabla-u3"><thead><tr><th>Equipo</th><th>Tipo</th><th>Para qué se usa</th></tr></thead><tbody><tr><td>Celular con ARCore o ARKit</td><td>RA</td><td>Filtros, juegos, medir distancias, probar muebles</td></tr><tr><td>Meta Quest 3</td><td>RV y RM (cámaras a color)</td><td>Juegos, ejercicio, educación; recorre el pasillo de esta página</td></tr><tr><td>Apple Vision Pro</td><td>RM / «computación espacial»</td><td>Ventanas flotantes, video 3D, trabajo</td></tr><tr><td>Microsoft HoloLens 2</td><td>RA con lentes transparentes</td><td>Industria y medicina; Microsoft dejó de fabricarlo en 2024</td></tr><tr><td>Lentes con IA (Ray-Ban Meta)</td><td>Cámara y asistente, sin pantalla 3D</td><td>Fotos, traducción, preguntas por voz</td></tr></tbody></table></div>
+<h5>Dónde se usa</h5>
+<div class="media-grid">
+<div class="media-chip"><strong>Educación</strong><p>Explorar el cuerpo humano en 3D, visitar Teotihuacan sin salir del salón.</p></div>
+<div class="media-chip"><strong>Medicina</strong><p>Planear cirugías con el modelo 3D del paciente y tratar fobias exponiéndose poco a poco en RV.</p></div>
+<div class="media-chip"><strong>Industria</strong><p>Instrucciones encima de la máquina que se está reparando; un experto guía a distancia.</p></div>
+<div class="media-chip"><strong>Comercio</strong><p>Probarse lentes, maquillaje o tenis con la cámara; ver un sillón en tu sala antes de comprarlo.</p></div>
+<div class="media-chip"><strong>Arquitectura</strong><p>Caminar dentro de un edificio antes de construirlo, como en el pasillo de UPIICSA.</p></div>
+<div class="media-chip"><strong>Entretenimiento</strong><p>Juegos como Beat Saber, conciertos virtuales y filtros de redes sociales.</p></div>
+</div>
+<h5>La IA que hace funcionar la RA</h5>
+<ol class="lista-num">
+<li><b>Detectar:</b> una red neuronal encuentra la cara, la mano o el piso en la imagen de la cámara. MediaPipe Face Mesh, de Google, ubica 468 puntos del rostro en tiempo real.</li>
+<li><b>Seguir:</b> esos puntos se recalculan en cada cuadro, 30 o 60 veces por segundo.</li>
+<li><b>Entender la profundidad:</b> se estima qué tan lejos está cada cosa para que un objeto virtual pueda quedar <em>detrás</em> de tu mano (oclusión).</li>
+<li><b>Separar:</b> la segmentación recorta a la persona del fondo, como en el desenfoque de las videollamadas.</li>
+<li><b>Iluminar:</b> se calcula la luz del lugar para que el objeto virtual tenga sombras creíbles.</li>
+</ol>
+<h5>IA generativa: cómo crea imágenes, video, voz y música</h5>
+<p>Los generadores de imágenes como Stable Diffusion, Midjourney o DALL·E usan <strong>modelos de difusión</strong>: durante el entrenamiento ven millones de imágenes a las que se les agrega ruido poco a poco, y aprenden a quitarlo. Para crear algo nuevo empiezan con puro ruido y lo van «limpiando» guiados por tu texto hasta que aparece una imagen. Sora (OpenAI) y Veo (Google) hacen lo mismo con video; ElevenLabs clona voces con pocos minutos de audio y Suno compone canciones con letra.</p>
+<div class="tabla-scroll"><table class="tabla-u3"><thead><tr><th>Lo que hace la IA</th><th>Herramientas</th><th>Uso en multimedia</th></tr></thead><tbody><tr><td>Texto → imagen</td><td>Stable Diffusion, Midjourney, DALL·E, Firefly</td><td>Bocetos, conceptos, texturas</td></tr><tr><td>Texto → video</td><td>Sora, Veo, Runway</td><td>Storyboards, efectos, clips cortos</td></tr><tr><td>Texto → voz</td><td>ElevenLabs, voces de Google y Microsoft</td><td>Doblaje, narración, accesibilidad</td></tr><tr><td>Voz → texto</td><td>Whisper, subtítulos automáticos de YouTube</td><td>Subtítulos y transcripciones</td></tr><tr><td>Edición</td><td>Relleno generativo de Photoshop, quitar fondos</td><td>Retoque en segundos</td></tr></tbody></table></div>
+<h5>Con cuidado</h5>
+<ul>
+<li><b>Sesgos:</b> si la IA aprendió de fotos donde casi todos los médicos son hombres, eso es lo que va a dibujar.</li>
+<li><b>Privacidad:</b> la forma de tu cara es un dato biométrico; un filtro no debería guardarla ni enviarla. El filtro del burro de esta página funciona solo en tu navegador y no sube nada.</li>
+<li><b>Etiquetas:</b> la iniciativa C2PA (Content Credentials) agrega a las imágenes y videos un registro firmado de cómo se hicieron y si se usó IA.</li>
+<li><b>Crédito:</b> si usas IA en una tarea, dilo y explica qué parte hizo.</li>
+</ul>
+<h5>Cómo están hechos mis proyectos</h5>
+<p><strong>El pasillo</strong> está programado con Three.js, una biblioteca de JavaScript que usa WebGL; el modo de visor lo da la API WebXR del navegador, así que no hay que instalar nada. <strong>El filtro del burro</strong> sigue los puntos de la cara con la cámara y mueve el modelo 3D encima, y detecta si abres la boca midiendo la distancia entre los labios. Y el <strong>fondo de esta unidad</strong> es puro CSS 3D (el piso y los cubos) con un canvas para las ondas de los clics.</p>
+                    </section>
                     <div class="saber-mas">
                         <h4 class="saber-titulo">Para saber más</h4>
                         <p>Los generadores de imágenes aprenden de millones de fotos con su descripción y después crean imágenes nuevas a partir de un texto. Como aprenden de obras que hicieron otras personas, todavía se discute quién es el autor de lo que generan y si los artistas deben dar permiso para que sus obras se usen así.</p>
@@ -2006,6 +2174,11 @@
                                 <div class="opciones"><button type="button">La visión por computadora</button><button type="button">La compresión de audio</button><button type="button">El streaming</button></div>
                                 <p class="retro" aria-live="polite"></p>
                             </div>
+                            <div class="pregunta" data-correcta="0" data-explica="Incluye la realidad aumentada y la virtualidad aumentada."><p class="q">En el continuo de Milgram, ¿qué hay entre el entorno real y el virtual?</p><div class="opciones"><button type="button">La realidad mixta</button><button type="button">Solo la televisión</button><button type="button">Nada</button></div><p class="retro" aria-live="polite"></p></div>
+                            <div class="pregunta" data-correcta="1" data-explica="Se llamaba «Espada de Damocles»."><p class="q">¿Quién creó en 1968 el primer casco con gráficos por computadora?</p><div class="opciones"><button type="button">Steve Jobs</button><button type="button">Ivan Sutherland</button><button type="button">Morton Heilig</button></div><p class="retro" aria-live="polite"></p></div>
+                            <div class="pregunta" data-correcta="1" data-explica="Usa el GPS y la brújula del celular."><p class="q">¿Qué tipo de RA usa Pokémon GO para poner a los Pokémon en el mapa?</p><div class="opciones"><button type="button">Con marcador</button><button type="button">Por ubicación (GPS)</button><button type="button">Por proyección</button></div><p class="retro" aria-live="polite"></p></div>
+                            <div class="pregunta" data-correcta="1" data-explica="3DoF solo detecta hacia dónde giras la cabeza."><p class="q">¿Qué permite un visor de 6DoF que uno de 3DoF no?</p><div class="opciones"><button type="button">Ver en color</button><button type="button">Caminar, agacharse e inclinarse en el mundo virtual</button><button type="button">Escuchar música</button></div><p class="retro" aria-live="polite"></p></div>
+                            <div class="pregunta" data-correcta="1" data-explica="Aprendió a quitar ruido durante su entrenamiento."><p class="q">¿Cómo crea una imagen un modelo de difusión?</p><div class="opciones"><button type="button">Copia una foto de internet</button><button type="button">Empieza con ruido y lo va limpiando guiado por el texto</button><button type="button">La dibuja con SVG</button></div><p class="retro" aria-live="polite"></p></div>
                         </div>
                     </div>
                 </div>
@@ -2038,6 +2211,40 @@
                         </div>
                     </div>
                     <p><strong>Ética y accesibilidad.</strong> Una aplicación de RA usa la cámara y, a veces, la forma de tu cara: son datos personales y deben pedirse con permiso y no guardarse sin avisar. En RV hay que evitar el mareo (por eso el pasillo se recorre con teletransporte y giros de 30°), dar opciones para jugar sentado y no depender solo del sonido o solo del color para avisar algo.</p>
+                    <section class="a-fondo">
+<h4 class="a-fondo-titulo">A fondo: hacer multimedia que todos puedan usar</h4>
+
+<p>La Organización Mundial de la Salud calcula que unas 1,300 millones de personas, una de cada seis, viven con una discapacidad importante (OMS, 2023). Y todos tenemos discapacidades temporales o de momento: un brazo enyesado, el sol sobre la pantalla, un camión ruidoso que no te deja oír el video.</p>
+<h5>Los cuatro principios de las WCAG</h5>
+<p>Las Pautas de Accesibilidad para el Contenido Web (WCAG 2.2; World Wide Web Consortium, 2023) se resumen en la palabra POUR:</p>
+<div class="tabla-scroll"><table class="tabla-u3"><thead><tr><th>Principio</th><th>Qué significa</th><th>Ejemplo</th></tr></thead><tbody><tr><td>Perceptible</td><td>Que se pueda ver, oír o tocar de alguna forma</td><td>Texto alternativo en imágenes, subtítulos en videos</td></tr><tr><td>Operable</td><td>Que se pueda usar con cualquier método</td><td>Todo funciona con teclado; hay tiempo suficiente</td></tr><tr><td>Comprensible</td><td>Que se entienda</td><td>Lenguaje claro, menús que no cambian de lugar, errores explicados</td></tr><tr><td>Robusto</td><td>Que funcione con distintas tecnologías</td><td>HTML correcto que el lector de pantalla pueda leer</td></tr></tbody></table></div>
+<p>Cada pauta tiene tres niveles: <strong>A</strong> (lo mínimo), <strong>AA</strong> (lo que piden la mayoría de las leyes y empresas) y <strong>AAA</strong> (lo más exigente).</p>
+<h5>Tecnologías de apoyo</h5>
+<ul>
+<li><b>Lectores de pantalla:</b> NVDA (gratis, para Windows), JAWS, VoiceOver (Apple) y TalkBack (Android) leen en voz alta lo que hay en pantalla.</li>
+<li><b>Línea braille:</b> un aparato con puntos que suben y bajan para leer con los dedos.</li>
+<li><b>Magnificadores</b> y ajustes de tamaño de letra y contraste.</li>
+<li><b>Control por voz y por conmutadores:</b> para quien no puede usar mouse ni teclado.</li>
+<li><b>Subtítulos en vivo:</b> Android, iPhone y Chrome ya los generan solos con IA.</li>
+</ul>
+<h5>Lista de revisión para tu proyecto multimedia</h5>
+<ol class="lista-num">
+<li>Toda imagen con información tiene <code>alt</code>; las decorativas, <code>alt=""</code> para que el lector las salte.</li>
+<li>Los videos tienen subtítulos, y si hay acciones importantes sin diálogo, audiodescripción.</li>
+<li>Los audios y podcasts tienen transcripción.</li>
+<li>El texto normal contrasta al menos 4.5 a 1 con su fondo; el texto grande, 3 a 1.</li>
+<li>La información no depende solo del color (en el quiz de esta página, además del verde y el rojo, sale el texto «Correcto» o la respuesta buena).</li>
+<li>Se puede llegar a todo con la tecla Tab y se ve dónde está el foco.</li>
+<li>Nada parpadea más de tres veces por segundo: puede provocar crisis epilépticas.</li>
+<li>Los videos y sonidos no arrancan solos con volumen, y se pueden pausar.</li>
+<li>Se respeta «reducir movimiento» del sistema (esta página detiene sus fondos animados).</li>
+<li>La página declara su idioma (<code>lang="es"</code>) para que el lector use la pronunciación correcta.</li>
+</ol>
+<h5>Accesibilidad en videojuegos y RV</h5>
+<p>The Last of Us Part II (2020) se volvió un ejemplo con más de 60 opciones de accesibilidad: narración de menús, señales de sonido para guiar a jugadores ciegos y modo de alto contraste. Microsoft hizo el Xbox Adaptive Controller (2018) con botones grandes y entradas para conectar interruptores. En RV, los buenos juegos dejan jugar sentado, cambiar la altura y usar una sola mano.</p>
+<h5>En México</h5>
+<p>La Ley General para la Inclusión de las Personas con Discapacidad (2011) reconoce el derecho a acceder a la información y a las tecnologías de la comunicación, incluido internet.</p>
+                    </section>
                     <div class="saber-mas">
                         <h4 class="saber-titulo">Para saber más</h4>
                         <p>La accesibilidad hace que todas las personas puedan usar el contenido. Una persona ciega usa un lector de pantalla que lee en voz alta el texto y los textos alternativos de las imágenes, o una línea braille, que muestra el texto con puntos que suben y bajan. Los subtítulos ayudan a personas sordas y a cualquiera que vea un video sin sonido.</p>
@@ -2059,6 +2266,9 @@
                                 <div class="opciones"><button type="button">2 a 1</button><button type="button">4.5 a 1</button><button type="button">10 a 1</button></div>
                                 <p class="retro" aria-live="polite"></p>
                             </div>
+                            <div class="pregunta" data-correcta="0" data-explica="Son los cuatro principios de la accesibilidad web."><p class="q">¿Qué significan las letras POUR de las WCAG?</p><div class="opciones"><button type="button">Perceptible, operable, comprensible y robusto</button><button type="button">Programa, objeto, usuario y red</button><button type="button">Pantalla, oído, uso y ritmo</button></div><p class="retro" aria-live="polite"></p></div>
+                            <div class="pregunta" data-correcta="0" data-explica="Más destellos pueden provocar crisis epilépticas."><p class="q">¿Cuántas veces por segundo puede parpadear algo como máximo?</p><div class="opciones"><button type="button">Tres</button><button type="button">Diez</button><button type="button">Las que sean</button></div><p class="retro" aria-live="polite"></p></div>
+                            <div class="pregunta" data-correcta="1" data-explica="Lee en voz alta lo que hay en la pantalla de Windows."><p class="q">¿Qué es NVDA?</p><div class="opciones"><button type="button">Una tarjeta de video</button><button type="button">Un lector de pantalla gratuito</button><button type="button">Un formato de imagen</button></div><p class="retro" aria-live="polite"></p></div>
                         </div>
                     </div>
                 </div>
@@ -2088,6 +2298,40 @@
                     <h4 class="i18n" data-es="PA' QUE ESTÉ MÁS CLARO" data-en="TO MAKE IT CLEARER, BRO">PA' QUE ESTÉ MÁS CLARO</h4>
                     <p>La multimedia está en casi todo lo que haces en una computadora: desde los íconos de tu celular hasta la serie que ves en streaming.</p>
                     <p>Saber usarla bien, y de forma accesible y legal, es lo que hace que un programa se vea y se sienta profesional.</p>
+                    <section class="a-fondo">
+<h4 class="a-fondo-titulo">A fondo: las reglas para usar obras de otros</h4>
+
+<h5>En México</h5>
+<p>La <strong>Ley Federal del Derecho de Autor</strong> (1996) protege una obra desde el momento en que se crea: no hace falta registrarla. El registro en el <strong>INDAUTOR</strong> es opcional y sirve como prueba si hay un pleito.</p>
+<div class="tabla-scroll"><table class="tabla-u3"><thead><tr><th>Derechos morales</th><th>Derechos patrimoniales</th></tr></thead><tbody><tr><td>Que se reconozca quién hizo la obra y que no la deformen</td><td>Ganar dinero con la obra: copiarla, venderla, transmitirla, adaptarla</td></tr><tr><td>No se venden ni se pierden; duran para siempre</td><td>Se pueden vender o ceder; duran toda la vida del autor y 100 años más</td></tr></tbody></table></div>
+<p>Al terminar esos 100 años la obra pasa al <strong>dominio público</strong> y cualquiera la puede usar, siempre dando el crédito. Muchas pinturas y música clásica ya están ahí; la grabación que escuchas de esa música puede no estarlo, porque los intérpretes y las disqueras tienen sus propios derechos.</p>
+<p>La ley permite citar fragmentos de una obra para enseñar, criticar o investigar, siempre poniendo de dónde salió y sin tomar tanto que reemplace a la obra. En Estados Unidos existe algo parecido llamado <em>fair use</em> (uso justo), pero no es lo mismo y no aplica en México.</p>
+<h5>Las seis licencias Creative Commons</h5>
+<div class="tabla-scroll"><table class="tabla-u3"><thead><tr><th>Licencia</th><th>Puedes compartir</th><th>Puedes modificar</th><th>Uso comercial</th><th>Condición</th></tr></thead><tbody><tr><td>CC BY</td><td>Sí</td><td>Sí</td><td>Sí</td><td>Dar crédito</td></tr><tr><td>CC BY-SA</td><td>Sí</td><td>Sí</td><td>Sí</td><td>Crédito y compartir lo nuevo con la misma licencia</td></tr><tr><td>CC BY-ND</td><td>Sí</td><td>No</td><td>Sí</td><td>Crédito; sin cambios</td></tr><tr><td>CC BY-NC</td><td>Sí</td><td>Sí</td><td>No</td><td>Crédito</td></tr><tr><td>CC BY-NC-SA</td><td>Sí</td><td>Sí</td><td>No</td><td>Crédito y misma licencia</td></tr><tr><td>CC BY-NC-ND</td><td>Sí</td><td>No</td><td>No</td><td>Crédito; sin cambios (la más cerrada)</td></tr></tbody></table></div>
+<p>Aparte está <strong>CC0</strong>: el autor renuncia a todos sus derechos y la obra queda como si fuera de dominio público.</p>
+<h5>Cómo dar crédito: TASL</h5>
+<p>Creative Commons recomienda cuatro datos: <strong>T</strong>ítulo, <strong>A</strong>utor, <strong>S</strong>ource (fuente, con enlace) y <strong>L</strong>icencia. Todas las fotos de esta página lo siguen, por ejemplo: «Xerox Alto · The wub · CC BY-SA 4.0 · Wikimedia Commons».</p>
+<h5>Dónde conseguir material libre</h5>
+<ul>
+<li><b>Wikimedia Commons:</b> más de 100 millones de imágenes, audios y videos con licencia libre (de ahí salen las de esta página).</li>
+<li><b>Openverse:</b> buscador de obras con licencia CC.</li>
+<li><b>Freesound:</b> efectos de sonido; revisa si piden crédito.</li>
+<li><b>Free Music Archive</b> y la biblioteca de audio de YouTube: música para videos.</li>
+<li><b>Google Fonts:</b> tipografías libres para usar en páginas y diseños.</li>
+<li><b>Poly Haven:</b> texturas, modelos 3D y cielos en CC0.</li>
+</ul>
+<h5>Software y código</h5>
+<p>El código también tiene licencia. La <strong>MIT</strong> deja hacer casi todo si conservas el aviso del autor; la <strong>GPL</strong> obliga a que lo que hagas con ese código también sea libre (a eso se le llama <em>copyleft</em>). Three.js, que usa el pasillo de esta página, tiene licencia MIT.</p>
+<h5>¿Y lo que hace la IA?</h5>
+<p>La Oficina de Derechos de Autor de Estados Unidos ha dicho que una imagen generada solo por IA, sin aporte creativo humano, no se puede registrar; sí se protege lo que la persona agrega, como la selección, el acomodo o los cambios. En México la ley protege obras de «personas físicas», así que el tema sigue en discusión. Lo seguro: decir cuándo usaste IA y no hacerla pasar por obra tuya.</p>
+<h5>Errores comunes</h5>
+<ul>
+<li>«Lo encontré en Google, entonces es libre». No: casi todo lo que hay en internet tiene dueño.</li>
+<li>«Puse el crédito, ya puedo usarlo». Solo si la licencia lo permite; el crédito no reemplaza al permiso.</li>
+<li>«Son solo 10 segundos de la canción». No existe una regla de segundos permitidos.</li>
+<li>«Es para la escuela». Ayuda, pero si lo publicas en internet ya no es solo para tu clase.</li>
+</ul>
+                    </section>
                     <div class="saber-mas">
                         <h4 class="saber-titulo">Para saber más</h4>
                         <p>Las licencias Creative Commons (2002) le permiten al autor decir qué se puede hacer con su obra. BY pide reconocer al autor, SA pide compartir lo nuevo con la misma licencia, NC prohíbe el uso comercial y ND prohíbe modificarla. Las imágenes de esta página vienen de Wikimedia Commons con licencias así, y por eso cada una dice quién la hizo.</p>
@@ -2109,6 +2353,9 @@
                                 <div class="opciones"><button type="button">Modificar la obra</button><button type="button">Usarla para ganar dinero</button><button type="button">Citar al autor</button></div>
                                 <p class="retro" aria-live="polite"></p>
                             </div>
+                            <div class="pregunta" data-correcta="1" data-explica="Después la obra pasa al dominio público."><p class="q">En México, ¿cuánto duran los derechos patrimoniales de una obra?</p><div class="opciones"><button type="button">10 años</button><button type="button">La vida del autor y 100 años más</button><button type="button">Para siempre</button></div><p class="retro" aria-live="polite"></p></div>
+                            <div class="pregunta" data-correcta="0" data-explica="Es lo que recomienda Creative Commons."><p class="q">¿Qué significa TASL al dar crédito?</p><div class="opciones"><button type="button">Título, autor, fuente y licencia</button><button type="button">Texto, audio, sonido y luz</button><button type="button">Tamaño, ancho, sombra y largo</button></div><p class="retro" aria-live="polite"></p></div>
+                            <div class="pregunta" data-correcta="1" data-explica="La obra queda como de dominio público."><p class="q">¿Qué licencia significa que el autor renuncia a todos sus derechos?</p><div class="opciones"><button type="button">CC BY-NC-ND</button><button type="button">CC0</button><button type="button">Copyright</button></div><p class="retro" aria-live="polite"></p></div>
                         </div>
                     </div>
                 </div>
@@ -2124,6 +2371,8 @@
                     <p>Azuma, R. T. (1997). A survey of augmented reality. <em>Presence: Teleoperators and Virtual Environments, 6</em>(4), 355–385. <a href="https://doi.org/10.1162/pres.1997.6.4.355" target="_blank" rel="noopener">https://doi.org/10.1162/pres.1997.6.4.355</a></p>
                     <p>Blender Foundation. (s.f.). <em>Manual de Blender</em>. <a href="https://docs.blender.org/manual/es/latest/" target="_blank" rel="noopener">https://docs.blender.org/manual/es/latest/</a></p>
                     <p>Burdea, G. C. y Coiffet, P. (2003). <em>Virtual reality technology</em> (2.ª ed.). Wiley-Interscience.</p>
+                    <p>Cámara de Diputados del H. Congreso de la Unión. (1996). <em>Ley Federal del Derecho de Autor</em>. <a href="https://www.diputados.gob.mx/LeyesBiblio/pdf/LFDA.pdf" target="_blank" rel="noopener">https://www.diputados.gob.mx/LeyesBiblio/pdf/LFDA.pdf</a></p>
+                    <p>Creative Commons. (s.f.). <em>Recommended practices for attribution</em>. <a href="https://wiki.creativecommons.org/wiki/Recommended_practices_for_attribution" target="_blank" rel="noopener">https://wiki.creativecommons.org/wiki/Recommended_practices_for_attribution</a></p>
                     <p>de Vega, A. (2017). <em>Animación de elementos</em>. Alfaomega.</p>
                     <p>Epic Games. (s.f.). <em>Documentación de Unreal Engine</em>. <a href="https://dev.epicgames.com/documentation/es-es/unreal-engine" target="_blank" rel="noopener">https://dev.epicgames.com/documentation/es-es/unreal-engine</a></p>
                     <p>GitHub. (s.f.). <em>Acerca de GitHub Pages</em>. GitHub Docs. <a href="https://docs.github.com/es/pages/getting-started-with-github-pages/about-github-pages" target="_blank" rel="noopener">https://docs.github.com/es/pages/getting-started-with-github-pages/about-github-pages</a></p>
@@ -2146,7 +2395,11 @@
                     <p>Mozilla. (s.f.-f). <em>Web Audio API</em>. MDN Web Docs. <a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API" target="_blank" rel="noopener">https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API</a></p>
                     <p>Mozilla. (s.f.-g). <em>prefers-reduced-motion</em>. MDN Web Docs. <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion" target="_blank" rel="noopener">https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion</a></p>
                     <p>Mozilla. (s.f.-h). <em>&lt;feTurbulence&gt;</em>. MDN Web Docs. <a href="https://developer.mozilla.org/en-US/docs/Web/SVG/Element/feTurbulence" target="_blank" rel="noopener">https://developer.mozilla.org/en-US/docs/Web/SVG/Element/feTurbulence</a></p>
+                    <p>Netflix. (s.f.). <em>Cómo controlar el uso de datos de Netflix</em>. Centro de ayuda de Netflix. <a href="https://help.netflix.com/es/node/87" target="_blank" rel="noopener">https://help.netflix.com/es/node/87</a></p>
+                    <p>Nielsen, J. (1994). <em>10 usability heuristics for user interface design</em>. Nielsen Norman Group. <a href="https://www.nngroup.com/articles/ten-usability-heuristics/" target="_blank" rel="noopener">https://www.nngroup.com/articles/ten-usability-heuristics/</a></p>
+                    <p>Nielsen, J. (2000). <em>Why you only need to test with 5 users</em>. Nielsen Norman Group. <a href="https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/" target="_blank" rel="noopener">https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/</a></p>
                     <p>Ojeda, N. (2012). <em>Introducción a la multimedia</em>. Red Tercer Milenio.</p>
+                    <p>Organización Mundial de la Salud. (2023). <em>Discapacidad</em>. <a href="https://www.who.int/es/news-room/fact-sheets/detail/disability-and-health" target="_blank" rel="noopener">https://www.who.int/es/news-room/fact-sheets/detail/disability-and-health</a></p>
                     <p>Ruiz, D. (2018). <em>Manual de producción multimedia: De la idea al remake: Teatro, radio, cine, televisión, internet y más</em>. Ediciones Promonet.</p>
                     <p>Sherman, W. R. y Craig, A. B. (2018). <em>Understanding virtual reality: Interface, application, and design</em> (2.ª ed.). Morgan Kaufmann.</p>
                     <p>Slater, M. y Sanchez-Vives, M. V. (2016). Enhancing our lives with immersive virtual reality. <em>Frontiers in Robotics and AI, 3</em>, Artículo 74. <a href="https://doi.org/10.3389/frobt.2016.00074" target="_blank" rel="noopener">https://doi.org/10.3389/frobt.2016.00074</a></p>
@@ -2230,7 +2483,7 @@
     <div id="google_translate_element"></div>
 
     <!-- Interactividad de la página (pestañas, tema, traductor, etc.) -->
-    <script src="js/principal.js?v=202612051000"></script>
+    <script src="js/principal.js?v=202612051400"></script>
 
     <!-- ===== PERRITO 3D: se construye con figuras básicas de Three.js ===== -->
     <script type="module">
