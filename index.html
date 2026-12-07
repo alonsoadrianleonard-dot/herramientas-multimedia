@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- Ícono de la pestaña del navegador (el medallón del perrito) -->
+    <!-- Ícono de la pestaña: el isotipo del Taller de Señales (onda modulada); el PNG queda de respaldo -->
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
     <link rel="icon" type="image/png" href="images/favicon.png">
     <!-- Tipografía "Montserrat" para el nombre del logo (si no hay internet, usa Arial) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -19,8 +20,13 @@
     }
     </script>
     <!-- Estilos de la página -->
-    <link rel="stylesheet" href="css/estilos.css?v=202612061100">
-    <title>HMGRANREPOSITORIO</title>
+    <link rel="stylesheet" href="css/estilos.css?v=202612061200">
+    <title>Taller de Señales — Herramientas Multimedia</title>
+    <meta name="description" content="Taller de Señales: bitácora técnica y exploración de herramientas multimedia. Laboratorio de medios digitales de Alonso Adrián Leonard (IPN · UPIICSA).">
+    <meta name="author" content="Alonso Adrián Leonard">
+    <meta name="theme-color" content="#0b2a4a">
+    <meta property="og:title" content="Taller de Señales — Herramientas Multimedia">
+    <meta property="og:description" content="Bitácora técnica y exploración de herramientas multimedia.">
 </head>
 <body>
 
@@ -28,6 +34,16 @@
     <!-- Se oculta con tamaño 0 en vez de display:none, porque display:none
          impide que se dibuje el degradado guinda del logo -->
     <svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+        <!-- Isotipo del Taller de Señales: retícula con cruces de registro y una onda modulada que pasa por un nodo -->
+        <symbol id="isotipo" viewBox="0 0 64 64">
+            <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 12V4h8M52 4h8v8M60 52v8h-8M12 60H4v-8" stroke-width="2"/>
+                <path d="M32 6v6M32 52v6M6 32h4M54 32h4" stroke-width="1" opacity=".55"/>
+                <circle cx="32" cy="32" r="21" stroke-width="1" opacity=".35" stroke-dasharray="2 3"/>
+                <polyline points="8.0,32.0 9.0,31.6 10.0,30.7 11.0,29.5 12.0,28.4 13.0,27.8 14.0,28.2 15.0,29.6 16.0,32.0 17.0,35.0 18.0,38.0 19.0,40.5 20.0,41.9 21.0,41.7 22.0,39.9 23.0,36.5 24.0,32.0 25.0,27.2 26.0,22.9 27.0,19.8 28.0,18.5 29.0,19.3 30.0,22.2 31.0,26.7 32.0,32.0 33.0,37.3 34.0,41.8 35.0,44.7 36.0,45.5 37.0,44.2 38.0,41.1 39.0,36.8 40.0,32.0 41.0,27.5 42.0,24.1 43.0,22.3 44.0,22.1 45.0,23.5 46.0,26.0 47.0,29.0 48.0,32.0 49.0,34.4 50.0,35.8 51.0,36.2 52.0,35.6 53.0,34.5 54.0,33.3 55.0,32.4 56.0,32.0" stroke-width="2.6"/>
+            </g>
+            <circle cx="32" cy="32" r="3.2" fill="currentColor"/>
+        </symbol>
         <symbol id="icon-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
             <path d="M4 5h16M4 10h16M4 15h10M4 20h6"/>
         </symbol>
@@ -110,10 +126,10 @@
     <!-- ===== HEADER FIJO ===== -->
     <header class="site-header">
         <div class="header-content">
-            <span class="logo" role="img" aria-label="Logo de Alonso: perrito"></span>
+            <svg class="isotipo-header" role="img" aria-label="Isotipo del Taller de Señales"><use href="#isotipo"/></svg>
             <div class="header-text">
-                <h1 class="i18n" data-es="|| HERRAMIENTAS MULTIMEDIA" data-en="|| MULTIMEDIA TOOLS">|| HERRAMIENTAS MULTIMEDIA</h1>
-                <h2 class="i18n" data-es="Lo mero mero de la materia" data-en="The best part of the subject">Lo mero mero de la materia</h2>
+                <div class="marca-nombre notranslate">TALLER DE SEÑALES</div>
+                <div class="marca-autor i18n" data-es="Archivo por Alonso Adrián Leonard // MM" data-en="Archive by Alonso Adrián Leonard // MM">Archivo por Alonso Adrián Leonard // MM</div>
                 <!-- Migas: en qué unidad y subtema estás (las actualiza principal.js) -->
                 <nav class="migas" aria-label="Estás en"><span class="migas-unidad">Inicio</span><span class="migas-sep" hidden>&#8250;</span><span class="migas-subtema" hidden></span></nav>
             </div>
@@ -121,6 +137,7 @@
 
         <!-- Botones a la derecha: modo oscuro/claro y traducir -->
         <div class="header-actions">
+            <span class="estado-senal notranslate" aria-hidden="true"><i></i>[ SEÑAL ACTIVA ]</span>
             <button id="themeToggle" class="action-btn" aria-label="Cambiar modo claro/oscuro" title="Cambiar modo claro/oscuro">🌙</button>
             <button id="authorBtn" class="action-btn" aria-label="Ver autor" title="Ver autor">Autor</button>
             <button id="langToggle" class="action-btn notranslate" aria-label="Traducir a inglés" title="Translate to English">EN</button>
@@ -136,10 +153,10 @@
         <nav class="sidebar">
             <ul>
                 <li><button class="tab-btn active" data-tab="INICIO">
-                    <span class="i18n" data-es="INICIO" data-en="HOME">INICIO</span>
+                    <span class="num-tec notranslate" aria-hidden="true">00 //</span><span class="i18n" data-es="INICIO" data-en="HOME">INICIO</span>
                 </button></li>
                 <li><button class="tab-btn" data-tab="UNIDAD1">
-                    <span class="i18n" data-es="¿QUÉ ES LA MULTIMEDIA?" data-en="WHAT IS MULTIMEDIA?">¿QUÉ ES LA MULTIMEDIA?</span>
+                    <span class="num-tec notranslate" aria-hidden="true">01 //</span><span class="i18n" data-es="¿QUÉ ES LA MULTIMEDIA?" data-en="WHAT IS MULTIMEDIA?">¿QUÉ ES LA MULTIMEDIA?</span>
                 </button>
                     <!-- Submenú: temas de la Unidad 1 según el plan de estudios (se ve al abrir la unidad) -->
                     <ul class="submenu">
@@ -150,7 +167,7 @@
                     </ul>
                 </li>
                 <li><button class="tab-btn" data-tab="UNIDAD2">
-                    <span class="i18n" data-es="REALIDAD AUMENTADA" data-en="AUGMENTED REALITY">REALIDAD AUMENTADA</span>
+                    <span class="num-tec notranslate" aria-hidden="true">02 //</span><span class="i18n" data-es="REALIDAD AUMENTADA" data-en="AUGMENTED REALITY">REALIDAD AUMENTADA</span>
                 </button>
                     <!-- Submenú: temas de la Unidad 2 según el plan de estudios (se ve al abrir la unidad) -->
                     <ul class="submenu">
@@ -161,7 +178,7 @@
                     </ul>
                 </li>
                 <li><button class="tab-btn" data-tab="UNIDAD3">
-                    <span class="i18n" data-es="MULTIMEDIA EN LA INFORMÁTICA" data-en="MULTIMEDIA IN COMPUTING">MULTIMEDIA EN LA INFORMÁTICA</span>
+                    <span class="num-tec notranslate" aria-hidden="true">03 //</span><span class="i18n" data-es="MULTIMEDIA EN LA INFORMÁTICA" data-en="MULTIMEDIA IN COMPUTING">MULTIMEDIA EN LA INFORMÁTICA</span>
                 </button>
                     <!-- Submenú: subtemas de la Unidad 3 -->
                     <ul class="submenu">
@@ -175,7 +192,7 @@
                     </ul>
                 </li>
                 <li><button class="tab-btn" data-tab="REFERENCIAS">
-                    <span class="i18n" data-es="REFERENCIAS" data-en="REFERENCES">REFERENCIAS</span>
+                    <span class="num-tec notranslate" aria-hidden="true">04 //</span><span class="i18n" data-es="REFERENCIAS" data-en="REFERENCES">REFERENCIAS</span>
                 </button></li>
             </ul>
         </nav>
@@ -186,13 +203,22 @@
             <section id="INICIO" class="tab-panel active">
 
                 <!-- ===== MENSAJE DE BIENVENIDA (solo aparece en esta pestaña) ===== -->
-                <div class="hero">
+                <div class="hero hero-senal">
+                    <!-- Cruces de registro en las esquinas y coordenadas, como en un plano técnico -->
+                    <span class="registro r1" aria-hidden="true"></span><span class="registro r2" aria-hidden="true"></span>
+                    <span class="registro r3" aria-hidden="true"></span><span class="registro r4" aria-hidden="true"></span>
+                    <span class="coord coord-a notranslate" aria-hidden="true">X 19.395 · Y −99.091</span>
+                    <span class="coord coord-b notranslate" aria-hidden="true">REV. 2026 // MM</span>
                     <div class="hero-brand">
-                        <span class="hero-logo" role="img" aria-label="Logo de Alonso: perrito"></span>
-                        <div class="brand-name notranslate">ALONSO</div>
-                        <div class="brand-tagline"><span class="i18n" data-es="Herramientas Multimedia" data-en="Multimedia Tools">Herramientas Multimedia</span><b class="ipn notranslate">&nbsp;·&nbsp;IPN</b></div>
+                        <svg class="isotipo-hero" role="img" aria-label="Isotipo del Taller de Señales"><use href="#isotipo"/></svg>
+                        <p class="hero-eyebrow i18n" data-es="LABORATORIO DE MEDIOS DIGITALES" data-en="DIGITAL MEDIA LABORATORY">LABORATORIO DE MEDIOS DIGITALES</p>
+                        <h1 class="hero-titulo notranslate">Taller de Señales</h1>
+                        <div class="cota" aria-hidden="true"><span></span></div>
+                        <p class="hero-bajada i18n" data-es="Bitácora técnica y exploración de herramientas multimedia." data-en="Technical log and exploration of multimedia tools.">Bitácora técnica y exploración de herramientas multimedia.</p>
+                        <p class="hero-desc i18n" data-es="Espacio de documentación, pruebas y desarrollo de piezas dentro del ecosistema multimedia." data-en="A space for documentation, testing and development of pieces within the multimedia ecosystem.">Espacio de documentación, pruebas y desarrollo de piezas dentro del ecosistema multimedia.</p>
+                        <div class="brand-tagline"><span class="i18n" data-es="Herramientas Multimedia" data-en="Multimedia Tools">Herramientas Multimedia</span><b class="ipn notranslate">&nbsp;·&nbsp;IPN · UPIICSA</b></div>
                     </div>
-                    <h2 class="hero-text i18n" data-es="Bienvenido a mi página" data-en="Welcome to my page">Bienvenido a mi página</h2>
+                    <p class="hero-estado notranslate" aria-hidden="true">[ SEÑAL ACTIVA ] · 03 UNIDADES · CANAL 2CV22</p>
                 </div>
 
                 <!-- Carrusel grande de las tres unidades: lo arma principal.js -->
@@ -2472,14 +2498,17 @@
 
     <!-- ===== PIE DE PÁGINA / DERECHOS DE AUTOR ===== -->
     <footer class="site-footer">
-        <p><span class="i18n" data-es="© 2026 Alonso Adrian Leonard Orozco | IPN | UPIICSA. Todos los derechos reservados." data-en="© 2026 Alonso Adrian Leonard Orozco | IPN | UPIICSA. All rights reserved.">© 2026 Alonso Adrian Leonard Orozco | IPN | UPIICSA. Todos los derechos reservados.</span></p>
+        <p class="pie-marca notranslate"><span class="pie-cruz" aria-hidden="true">+</span> TALLER DE SEÑALES <i>•</i> PROYECTO HERRAMIENTAS MULTIMEDIA <i>•</i> ALONSO ADRIÁN LEONARD <span class="pie-cruz" aria-hidden="true">+</span></p>
+        <p class="pie-legal"><span class="i18n" data-es="© 2026 Alonso Adrian Leonard Orozco | IPN | UPIICSA. Todos los derechos reservados." data-en="© 2026 Alonso Adrian Leonard Orozco | IPN | UPIICSA. All rights reserved.">© 2026 Alonso Adrian Leonard Orozco | IPN | UPIICSA. Todos los derechos reservados.</span></p>
     </footer>
 
     <!-- ===== VENTANA FLOTANTE DE BIENVENIDA (aparece al cargar/refrescar) ===== -->
     <div id="welcomeModal" class="modal-overlay">
         <div class="modal-box">
             <button id="closeModal" class="modal-close" aria-label="Cerrar">&times;</button>
-            <h2 class="i18n" data-es="ESTO ES HERRAMIENTAS MULTIMEDIA, BURRO" data-en="THIS IS MULTIMEDIA TOOLS, YOU DONKEY">ESTO ES HERRAMIENTAS MULTIMEDIA, BURRO</h2>
+            <p class="modal-estado notranslate">[ SEÑAL ACTIVA ] · 00 // INICIO</p>
+            <h2 class="i18n" data-es="Bienvenido al Taller de Señales" data-en="Welcome to the Signal Workshop">Bienvenido al Taller de Señales</h2>
+            <p class="modal-sub i18n" data-es="Bitácora técnica y exploración de herramientas multimedia." data-en="Technical log and exploration of multimedia tools.">Bitácora técnica y exploración de herramientas multimedia.</p>
         </div>
     </div>
 
@@ -2498,7 +2527,7 @@
     <div id="google_translate_element"></div>
 
     <!-- Interactividad de la página (pestañas, tema, traductor, etc.) -->
-    <script src="js/principal.js?v=202612061100"></script>
+    <script src="js/principal.js?v=202612061200"></script>
 
     <!-- ===== PERRITO 3D: se construye con figuras básicas de Three.js ===== -->
     <script type="module">

@@ -1265,7 +1265,7 @@ if (tareaTextura) {
             <span class="ini-foto" style="background-image:url('${u.img}')" aria-hidden="true"></span>
             <b class="ini-num" aria-hidden="true">${u.n}</b>
             <div class="ini-texto">
-                <p class="ini-etiqueta">Unidad ${u.n} · ${subs.length} temas</p>
+                <p class="ini-etiqueta"><span class="ini-cod">0${u.n} // UNIDAD</span> ${subs.length} temas</p>
                 <h3>${u.nombre}</h3>
                 <p>${u.texto}</p>
                 <div class="ini-chips">${chips}</div>
