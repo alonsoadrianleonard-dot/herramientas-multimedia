@@ -1900,3 +1900,5 @@ body.dark-mode .hero-eyebrow { color: var(--cian); }
 /* El indicador de estado ocupa su propio renglón arriba de los botones */
 .header-actions .estado-senal { grid-column: 1 / -1; justify-content: center; }
 @media (max-width: 768px) { .header-actions .estado-senal { display: none; } .isotipo-header { width: 44px; height: 44px; } .marca-nombre { font-size: 1.1rem; letter-spacing: 0.16em; } .coord { display: none; } }
+/* Logo del perrito dentro de la identidad del taller */
+.hero-senal .hero-logo { margin-bottom: 16px; }

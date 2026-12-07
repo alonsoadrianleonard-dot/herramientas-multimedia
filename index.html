@@ -3,8 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- Ícono de la pestaña: el isotipo del Taller de Señales (onda modulada); el PNG queda de respaldo -->
-    <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+    <!-- Ícono de la pestaña del navegador (el medallón del perrito) -->
     <link rel="icon" type="image/png" href="images/favicon.png">
     <!-- Tipografía "Montserrat" para el nombre del logo (si no hay internet, usa Arial) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -20,7 +19,7 @@
     }
     </script>
     <!-- Estilos de la página -->
-    <link rel="stylesheet" href="css/estilos.css?v=202612061200">
+    <link rel="stylesheet" href="css/estilos.css?v=202612061300">
     <title>Taller de Señales — Herramientas Multimedia</title>
     <meta name="description" content="Taller de Señales: bitácora técnica y exploración de herramientas multimedia. Laboratorio de medios digitales de Alonso Adrián Leonard (IPN · UPIICSA).">
     <meta name="author" content="Alonso Adrián Leonard">
@@ -34,16 +33,6 @@
     <!-- Se oculta con tamaño 0 en vez de display:none, porque display:none
          impide que se dibuje el degradado guinda del logo -->
     <svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
-        <!-- Isotipo del Taller de Señales: retícula con cruces de registro y una onda modulada que pasa por un nodo -->
-        <symbol id="isotipo" viewBox="0 0 64 64">
-            <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M4 12V4h8M52 4h8v8M60 52v8h-8M12 60H4v-8" stroke-width="2"/>
-                <path d="M32 6v6M32 52v6M6 32h4M54 32h4" stroke-width="1" opacity=".55"/>
-                <circle cx="32" cy="32" r="21" stroke-width="1" opacity=".35" stroke-dasharray="2 3"/>
-                <polyline points="8.0,32.0 9.0,31.6 10.0,30.7 11.0,29.5 12.0,28.4 13.0,27.8 14.0,28.2 15.0,29.6 16.0,32.0 17.0,35.0 18.0,38.0 19.0,40.5 20.0,41.9 21.0,41.7 22.0,39.9 23.0,36.5 24.0,32.0 25.0,27.2 26.0,22.9 27.0,19.8 28.0,18.5 29.0,19.3 30.0,22.2 31.0,26.7 32.0,32.0 33.0,37.3 34.0,41.8 35.0,44.7 36.0,45.5 37.0,44.2 38.0,41.1 39.0,36.8 40.0,32.0 41.0,27.5 42.0,24.1 43.0,22.3 44.0,22.1 45.0,23.5 46.0,26.0 47.0,29.0 48.0,32.0 49.0,34.4 50.0,35.8 51.0,36.2 52.0,35.6 53.0,34.5 54.0,33.3 55.0,32.4 56.0,32.0" stroke-width="2.6"/>
-            </g>
-            <circle cx="32" cy="32" r="3.2" fill="currentColor"/>
-        </symbol>
         <symbol id="icon-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
             <path d="M4 5h16M4 10h16M4 15h10M4 20h6"/>
         </symbol>
@@ -126,7 +115,7 @@
     <!-- ===== HEADER FIJO ===== -->
     <header class="site-header">
         <div class="header-content">
-            <svg class="isotipo-header" role="img" aria-label="Isotipo del Taller de Señales"><use href="#isotipo"/></svg>
+            <span class="logo" role="img" aria-label="Logo de Alonso: perrito"></span>
             <div class="header-text">
                 <div class="marca-nombre notranslate">TALLER DE SEÑALES</div>
                 <div class="marca-autor i18n" data-es="Archivo por Alonso Adrián Leonard // MM" data-en="Archive by Alonso Adrián Leonard // MM">Archivo por Alonso Adrián Leonard // MM</div>
@@ -210,7 +199,7 @@
                     <span class="coord coord-a notranslate" aria-hidden="true">X 19.395 · Y −99.091</span>
                     <span class="coord coord-b notranslate" aria-hidden="true">REV. 2026 // MM</span>
                     <div class="hero-brand">
-                        <svg class="isotipo-hero" role="img" aria-label="Isotipo del Taller de Señales"><use href="#isotipo"/></svg>
+                        <span class="hero-logo" role="img" aria-label="Logo de Alonso: perrito"></span>
                         <p class="hero-eyebrow i18n" data-es="LABORATORIO DE MEDIOS DIGITALES" data-en="DIGITAL MEDIA LABORATORY">LABORATORIO DE MEDIOS DIGITALES</p>
                         <h1 class="hero-titulo notranslate">Taller de Señales</h1>
                         <div class="cota" aria-hidden="true"><span></span></div>
@@ -2527,7 +2516,7 @@
     <div id="google_translate_element"></div>
 
     <!-- Interactividad de la página (pestañas, tema, traductor, etc.) -->
-    <script src="js/principal.js?v=202612061200"></script>
+    <script src="js/principal.js?v=202612061300"></script>
 
     <!-- ===== PERRITO 3D: se construye con figuras básicas de Three.js ===== -->
     <script type="module">
