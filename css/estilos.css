@@ -1933,3 +1933,24 @@ body.dark-mode .hero-eyebrow { color: var(--cian); }
     transition: transform 0.2s, box-shadow 0.2s, background-color 0.2s;
 }
 .volver-btn:hover, .volver-btn:focus-visible { transform: translateY(-3px); background: var(--accent-hover); box-shadow: 0 10px 24px rgba(26, 95, 164, 0.5); }
+
+/* ===== BOTONCITO DE INICIO FIJO: en el hueco de arriba a la izquierda, junto al menú ===== */
+.boton-casa {
+    position: fixed; z-index: 950; top: calc(var(--header-h, 96px) + 16px); left: 216px;
+    display: inline-flex; align-items: center; gap: 7px; padding: 9px 15px 9px 12px;
+    border: 1px solid rgba(95, 212, 255, 0.55); border-radius: 999px; cursor: pointer;
+    font: inherit; font-weight: bold; font-size: 0.9rem; color: #fff;
+    background: rgba(11, 42, 74, 0.82); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+    transition: transform 0.2s, background-color 0.2s, box-shadow 0.2s, opacity 0.3s;
+}
+.boton-casa svg { width: 20px; height: 20px; flex-shrink: 0; color: var(--cian, #5fd4ff); }
+.boton-casa:hover, .boton-casa:focus-visible { transform: translateY(-2px) scale(1.05); background: var(--accent); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35); }
+.boton-casa:hover svg { color: #fff; }
+body[data-tema="INICIO"] .boton-casa { opacity: 0; pointer-events: none; visibility: hidden; }
+/* Si no hay hueco suficiente junto al contenido, queda solo el ícono */
+@media (max-width: 1340px) { .boton-casa { padding: 10px; left: 212px; } .boton-casa span { display: none; } }
+/* Pantallas medianas: ya no hay hueco junto al contenido, así que se acomoda abajo del menú lateral */
+@media (max-width: 1180px) and (min-width: 769px) { .boton-casa { top: auto; bottom: 18px; left: 16px; padding: 10px 16px 10px 12px; } .boton-casa span { display: inline; } }
+/* En celular el menú va arriba: el botón flota abajo a la izquierda, a la mano del pulgar */
+@media (max-width: 768px) { .boton-casa { top: auto; bottom: 18px; left: 14px; padding: 12px; } }

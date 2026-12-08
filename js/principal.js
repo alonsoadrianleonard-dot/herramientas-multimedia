@@ -430,6 +430,21 @@ document.querySelector('.sidebar')?.addEventListener('click', (e) => {
     }
 }, true);
 
+/* ============ BOTONCITO DE INICIO FIJO (esquina superior izquierda, dentro de las unidades) ============ */
+(() => {
+    const casa = document.createElement('button');
+    casa.type = 'button';
+    casa.className = 'boton-casa';
+    casa.title = 'Volver al inicio de la página';
+    casa.setAttribute('aria-label', 'Volver al inicio de la página');
+    casa.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.2 12 4l9 7.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 10v9.5h4.8v-5.6h3.4v5.6h4.8V10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg><span>Inicio</span>`;
+    document.body.appendChild(casa);
+    casa.addEventListener('click', () => {
+        const ir = document.querySelector('.tab-btn[data-tab="INICIO"]');
+        entrarCon(casa, 'Inicio', () => { pasoDirecto = true; try { ir.click(); } finally { pasoDirecto = false; } }, COLOR_SECCION.INICIO);
+    });
+})();
+
 /* ============ BOTÓN «VOLVER AL INICIO» AL FINAL DE CADA SECCIÓN ============ */
 document.querySelectorAll('.tab-panel').forEach((panel) => {
     const caja = document.createElement('div');
