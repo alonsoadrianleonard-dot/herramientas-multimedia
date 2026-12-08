@@ -268,7 +268,8 @@ document.querySelectorAll('.tab-panel').forEach((unidad) => {
             boton.setAttribute('aria-expanded', abierta);
             boton.textContent = abierta ? 'Ocultar la presentación ▴' : 'Sobre esta unidad ▾';
         });
-        h2.after(boton, intro);
+        // El carrusel va primero, justo bajo el título: es lo primero que se ve al entrar a la unidad
+        h2.after(carril, boton, intro);
     }
 
     // Pestañas (en la Unidad 3 se agrupan: 3.1 y 3.2)
@@ -401,6 +402,47 @@ document.addEventListener('click', (e) => {
     if (id && irAElemento(id)) e.preventDefault();
 });
 document.querySelectorAll('.model-jump').forEach((link) => link.setAttribute('href', '#u2-modelo'));
+
+/* ============ MENÚ LATERAL CON LA MISMA TRANSICIÓN QUE LOS CARRUSELES ============
+   El clic se detiene un momento: la opción se hunde, pasa la cortina con el nombre
+   y, ya tapada la pantalla, se abre la unidad o el subtema. */
+const COLOR_SECCION = { INICIO: '26, 95, 164', UNIDAD1: '224, 96, 27', UNIDAD2: '10, 143, 156', UNIDAD3: '46, 139, 79', REFERENCIAS: '138, 90, 43' };
+let pasoDirecto = false;                 // true mientras se reenvía el clic ya animado
+function abrirConCortina(el, texto, tema) {
+    entrarCon(el, texto, () => { pasoDirecto = true; try { el.click(); } finally { pasoDirecto = false; } }, COLOR_SECCION[tema]);
+}
+document.querySelector('.sidebar')?.addEventListener('click', (e) => {
+    // Solo los clics de la persona: los que hace el propio código (carrusel, chips, migas) pasan directo
+    if (!e.isTrusted || pasoDirecto) return;
+    if (entrando) { e.preventDefault(); e.stopImmediatePropagation(); return; }   // ya hay una cortina pasando
+    const btn = e.target.closest('.tab-btn');
+    const sub = e.target.closest('.sub-link');
+    if (btn) {
+        if (btn.classList.contains('active')) return;            // ya estás ahí: nada que animar
+        e.preventDefault(); e.stopImmediatePropagation();
+        abrirConCortina(btn, NOMBRES_UNIDAD[btn.dataset.tab] || btn.textContent.trim(), btn.dataset.tab);
+    } else if (sub) {
+        const st = document.getElementById(sub.dataset.target);
+        const yaAbierto = st && !st.hidden && document.getElementById(sub.dataset.tab)?.classList.contains('active');
+        if (!st || yaAbierto) return;
+        e.preventDefault(); e.stopImmediatePropagation();
+        abrirConCortina(sub, textoSubtema(st).replace(' ', ' · '), sub.dataset.tab);
+    }
+}, true);
+
+/* ============ BOTÓN «VOLVER AL INICIO» AL FINAL DE CADA SECCIÓN ============ */
+document.querySelectorAll('.tab-panel').forEach((panel) => {
+    const caja = document.createElement('div');
+    caja.className = 'volver-inicio';
+    const enInicio = panel.id === 'INICIO';
+    caja.innerHTML = `<button type="button" class="volver-btn">${enInicio ? '&#8593; Volver arriba' : '&#8593; Volver al inicio'}</button>`;
+    panel.appendChild(caja);
+    caja.querySelector('button').addEventListener('click', (e) => {
+        if (enInicio) { window.scrollTo({ top: 0, behavior: pocoMovimientoGlobal ? 'auto' : 'smooth' }); return; }
+        const ir = document.querySelector('.tab-btn[data-tab="INICIO"]');
+        entrarCon(e.currentTarget, 'Inicio', () => { pasoDirecto = true; try { ir.click(); } finally { pasoDirecto = false; } }, COLOR_SECCION.INICIO);
+    });
+});
 
 // Si la página se abre con una dirección como …/#u2-22, se abre ese subtema
 if (hashInicial.length > 1) irAElemento(decodeURIComponent(hashInicial.slice(1)), false);

@@ -1902,3 +1902,34 @@ body.dark-mode .hero-eyebrow { color: var(--cian); }
 @media (max-width: 768px) { .header-actions .estado-senal { display: none; } .isotipo-header { width: 44px; height: 44px; } .marca-nombre { font-size: 1.1rem; letter-spacing: 0.16em; } .coord { display: none; } }
 /* Logo del perrito dentro de la identidad del taller */
 .hero-senal .hero-logo { margin-bottom: 16px; }
+
+/* ===== CARRUSELES MÁS GRANDES Y PRIMERO ===== */
+#INICIO .inicio-carrusel { margin-top: 0; margin-bottom: 30px; }
+.ini-diapo { min-height: 560px; }
+.sub-carrusel { margin: 10px -6px 22px; }
+.car-tarjeta { flex-basis: 430px; border-radius: 20px; }
+.car-img { height: 250px; }
+.car-texto strong { font-size: 1.45rem; }
+.car-texto small { font-size: 1rem; }
+.car-abrir { padding: 11px 22px; font-size: 1.02rem; }
+.sub-carrusel .car-flecha { width: 62px; height: 62px; font-size: 2.3rem; }
+@media (max-width: 768px) {
+    .ini-diapo { min-height: 560px; }
+    .car-tarjeta { flex-basis: 300px; }
+    .car-img { height: 175px; }
+    .car-texto strong { font-size: 1.15rem; }
+    .sub-carrusel .car-flecha { width: 46px; height: 46px; font-size: 1.7rem; }
+}
+
+/* ===== EL MENÚ LATERAL TAMBIÉN SE HUNDE AL TOCARLO ===== */
+.sidebar .tab-btn, .sidebar .sub-link { position: relative; }
+
+/* ===== BOTÓN «VOLVER AL INICIO» ===== */
+.volver-inicio { display: flex; justify-content: center; margin: 34px 0 6px; padding-top: 22px; border-top: 1px solid var(--border); }
+.volver-btn {
+    position: relative; padding: 13px 30px; border: 1px solid var(--accent); border-radius: 999px; cursor: pointer;
+    font: inherit; font-weight: bold; font-size: 1rem; letter-spacing: 0.04em;
+    background: var(--accent); color: #fff; box-shadow: 0 6px 18px rgba(26, 95, 164, 0.35);
+    transition: transform 0.2s, box-shadow 0.2s, background-color 0.2s;
+}
+.volver-btn:hover, .volver-btn:focus-visible { transform: translateY(-3px); background: var(--accent-hover); box-shadow: 0 10px 24px rgba(26, 95, 164, 0.5); }
