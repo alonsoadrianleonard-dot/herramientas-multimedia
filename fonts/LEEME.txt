@@ -1,0 +1,4 @@
+Montserrat (variable, pesos 100-900, subconjunto latino) — Julieta Ulanovsky y colaboradores.
+Licencia: SIL Open Font License 1.1 — https://openfontlicense.org
+Fuente: Google Fonts (https://fonts.google.com/specimen/Montserrat). Se guarda aquí para que la página
+no dependa de servidores externos y la tipografía funcione también sin internet (por ejemplo, desde una USB).
