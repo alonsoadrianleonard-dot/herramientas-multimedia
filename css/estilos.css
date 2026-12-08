@@ -1954,3 +1954,36 @@ body[data-tema="INICIO"] .boton-casa { opacity: 0; pointer-events: none; visibil
 @media (max-width: 1180px) and (min-width: 769px) { .boton-casa { top: auto; bottom: 18px; left: 16px; padding: 10px 16px 10px 12px; } .boton-casa span { display: inline; } }
 /* En celular el menú va arriba: el botón flota abajo a la izquierda, a la mano del pulgar */
 @media (max-width: 768px) { .boton-casa { top: auto; bottom: 18px; left: 14px; padding: 12px; } }
+
+/* ===== GALERÍA DEL TEMA: más imágenes en cada subtema (3 columnas, la primera grande) ===== */
+.galeria-extra { margin: 30px 0 10px; padding: 18px 18px 6px; border-radius: 16px;
+    border: 1px solid color-mix(in srgb, var(--tema, var(--accent)) 35%, transparent);
+    background: color-mix(in srgb, var(--tema, var(--accent)) 6%, transparent); }
+.galeria-extra-titulo { margin: 0 0 4px; font-size: 1.15rem; color: var(--tema, var(--heading)); }
+.galeria-extra-titulo::before { content: "▦ "; }
+.galeria-extra .galeria { grid-template-columns: repeat(3, 1fr); }
+.galeria-extra .galeria figure:first-child { grid-column: span 2; grid-row: span 2; }
+.tab-panel .galeria-extra .galeria img { height: 180px; }
+.tab-panel .galeria-extra .galeria figure:first-child img { height: 100%; min-height: 380px; }
+.galeria-extra .galeria figure:first-child { display: flex; flex-direction: column; }
+.galeria-extra .galeria figure:first-child img { flex: 1; }
+@media (max-width: 900px) {
+    .galeria-extra .galeria { grid-template-columns: repeat(2, 1fr); }
+    .galeria-extra .galeria figure:first-child { grid-row: auto; }
+    .tab-panel .galeria-extra .galeria figure:first-child img { min-height: 240px; }
+}
+@media (max-width: 560px) {
+    .galeria-extra .galeria { grid-template-columns: 1fr; }
+    .galeria-extra .galeria figure:first-child { grid-column: auto; }
+    .tab-panel .galeria-extra .galeria img, .tab-panel .galeria-extra .galeria figure:first-child img { height: 200px; min-height: 0; }
+}
+/* La última foto ocupa el hueco que queda en la fila final (cuando hay 4 o 5 imágenes) */
+.galeria-extra .galeria figure:last-child:nth-child(4) { grid-column: span 3; }
+.galeria-extra .galeria figure:last-child:nth-child(5) { grid-column: span 2; }
+.tab-panel .galeria-extra .galeria figure:last-child:is(:nth-child(4), :nth-child(5)) img { height: 260px; }
+@media (max-width: 900px) {
+    .galeria-extra .galeria figure:last-child:is(:nth-child(4), :nth-child(5)) { grid-column: auto; }
+    .galeria-extra .galeria figure:last-child:nth-child(even) { grid-column: span 2; }
+}
+@media (max-width: 560px) { .galeria-extra .galeria figure:last-child { grid-column: auto !important; } }
+.tab-panel .galeria-extra .galeria img { object-position: center 30%; }

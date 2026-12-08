@@ -208,5 +208,461 @@
   "pagina": "https://commons.wikimedia.org/wiki/File:The_OpenGL_-_DirectX_graphics_pipeline.png",
   "autor": "Eric Lengyel",
   "licencia": "CC BY-SA 3.0"
+ },
+ "m11_eniac": {
+  "titulo": "File:Classic shot of the ENIAC.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Classic_shot_of_the_ENIAC.jpg",
+  "autor": "Unidentified U.S. Army photographer",
+  "licencia": "Public domain"
+ },
+ "m11_macintosh": {
+  "titulo": "File:Steve Jobs and Macintosh computer, January 1984, by Bernard Gotfryd - edited.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Steve_Jobs_and_Macintosh_computer,_January_1984,_by_Bernard_Gotfryd_-_edited.jpg",
+  "autor": "Photo: Bernard Gotfryd - Edited from tif by Cart",
+  "licencia": "Public domain"
+ },
+ "m11_soundblaster": {
+  "titulo": "File:Sound Blaster X-Fi Notebook Expresscard.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Sound_Blaster_X-Fi_Notebook_Expresscard.jpg",
+  "autor": "Vladsinger",
+  "licencia": "CC BY-SA 3.0"
+ },
+ "m11_disquete": {
+  "titulo": "File:Floppy Disk Drives 8 5 3.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Floppy_Disk_Drives_8_5_3.jpg",
+  "autor": "Swtpc6800 en:User:Swtpc6800 Michael Holley",
+  "licencia": "Public domain"
+ },
+ "m11_teletipo": {
+  "titulo": "File:ASR-33 at CHM.agr.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:ASR-33_at_CHM.agr.jpg",
+  "autor": "ArnoldReinhold",
+  "licencia": "CC BY-SA 3.0"
+ },
+ "m12_camara": {
+  "titulo": "File:A Mini Professional Video Camera at Che Kung Temple.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:A_Mini_Professional_Video_Camera_at_Che_Kung_Temple.jpg",
+  "autor": "Peachyeung316",
+  "licencia": "CC BY-SA 4.0"
+ },
+ "m12_microfono": {
+  "titulo": "File:Ea f20 microphone.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Ea_f20_microphone.jpg",
+  "autor": "Equationaudio",
+  "licencia": "CC BY-SA 3.0"
+ },
+ "m12_croma": {
+  "titulo": "File:Green screen chroma set-up studio (pup theater, pup ndc compound, anonas, santa mesa, manila)(2015-0715).JPG",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Green_screen_chroma_set-up_studio_(pup_theater,_pup_ndc_compound,_anonas,_santa_mesa,_manila)(2015-0715).JPG",
+  "autor": "patrickroque01",
+  "licencia": "CC BY-SA 3.0"
+ },
+ "m12_luces": {
+  "titulo": "File:PhotoSEL LS21E52 Softbox Studio Lighting Kit.JPG",
+  "pagina": "https://commons.wikimedia.org/wiki/File:PhotoSEL_LS21E52_Softbox_Studio_Lighting_Kit.JPG",
+  "autor": "Katie Chan",
+  "licencia": "CC BY-SA 3.0"
+ },
+ "m12_edicion": {
+  "titulo": "File:Kdenlive 21.08.png",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Kdenlive_21.08.png",
+  "autor": "KDE, Kdenlive Project",
+  "licencia": "CC BY-SA 4.0"
+ },
+ "m12_rodaje": {
+  "titulo": "File:Fırat Gümüştekin on a film set.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:F%C4%B1rat_G%C3%BCm%C3%BC%C5%9Ftekin_on_a_film_set.jpg",
+  "autor": "Fırat Gümüştekin",
+  "licencia": "CC BY-SA 4.0"
+ },
+ "m13_praxinoscopio": {
+  "titulo": "File:Praxinoscope.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Praxinoscope.jpg",
+  "autor": "Gerarus",
+  "licencia": "CC BY 4.0"
+ },
+ "m13_stopmotion": {
+  "titulo": "File:Steel Animation Hands with Aluminum Wire Fingers – Armature Puppet (2021).jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Steel_Animation_Hands_with_Aluminum_Wire_Fingers_%E2%80%93_Armature_Puppet_(2021).jpg",
+  "autor": "Danylo Maliuha",
+  "licencia": "CC BY-SA 4.0"
+ },
+ "m13_cel": {
+  "titulo": "File:Winsor McCay (1918) The Sinking of the Lusitania cel (Lusitania rolling over).jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Winsor_McCay_(1918)_The_Sinking_of_the_Lusitania_cel_(Lusitania_rolling_over).jpg",
+  "autor": "Winsor McCay",
+  "licencia": "Public domain"
+ },
+ "m13_flipbook": {
+  "titulo": "File:Linnet kineograph 1886.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Linnet_kineograph_1886.jpg",
+  "autor": "Original author is de:John Barnes Linnet",
+  "licencia": "Public domain"
+ },
+ "m13_cinematografo": {
+  "titulo": "File:Cinematograph Lumiere advertisement 1895.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Cinematograph_Lumiere_advertisement_1895.jpg",
+  "autor": "Henri Brispot",
+  "licencia": "Public domain"
+ },
+ "m14_estereoscopio": {
+  "titulo": "File:Holmes Stereoscope 1861.png",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Holmes_Stereoscope_1861.png",
+  "autor": "Nieborak",
+  "licencia": "CC0"
+ },
+ "m14_viewmaster": {
+  "titulo": "File:View Master - Model G Red.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:View_Master_-_Model_G_Red.jpg",
+  "autor": "L'Ospite Inatteso",
+  "licencia": "CC BY-SA 4.0"
+ },
+ "m14_teapot": {
+  "titulo": "File:Utah teapot simple 2.png",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Utah_teapot_simple_2.png",
+  "autor": "Dhatfield",
+  "licencia": "CC BY-SA 3.0"
+ },
+ "m14_raytracing": {
+  "titulo": "File:DBW-Render glass scene, recreated in POV-Ray.png",
+  "pagina": "https://commons.wikimedia.org/wiki/File:DBW-Render_glass_scene,_recreated_in_POV-Ray.png",
+  "autor": "Morn",
+  "licencia": "CC0"
+ },
+ "m14_vr_jugador": {
+  "titulo": "File:InclusiveGameLab Person-Playing-Virtual-Reality 2 CC-BY-SA.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:InclusiveGameLab_Person-Playing-Virtual-Reality_2_CC-BY-SA.jpg",
+  "autor": "InclusiveGameLab",
+  "licencia": "CC BY-SA 4.0"
+ },
+ "m21_wheatstone": {
+  "titulo": "File:Charles Wheatstone-mirror stereoscope XIXc.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Charles_Wheatstone-mirror_stereoscope_XIXc.jpg",
+  "autor": "Autor desconocido",
+  "licencia": "Public domain"
+ },
+ "m21_link": {
+  "titulo": "File:Frontiers of Flight Museum December 2015 016 (Link Trainer).jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Frontiers_of_Flight_Museum_December_2015_016_(Link_Trainer).jpg",
+  "autor": "Michael Barera",
+  "licencia": "CC BY-SA 4.0"
+ },
+ "m21_nasa": {
+  "titulo": "File:Virtual Reality Headset Prototype.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Virtual_Reality_Headset_Prototype.jpg",
+  "autor": "Sanjay Acharya",
+  "licencia": "CC BY-SA 4.0"
+ },
+ "m21_vfx1": {
+  "titulo": "File:Forte VFX1 Headgear.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Forte_VFX1_Headgear.jpg",
+  "autor": "Ajerimez",
+  "licencia": "CC BY-SA 3.0"
+ },
+ "m21_dk1": {
+  "titulo": "File:Palmer Luckey wearing Oculus Rift DK1 at SVVR 2014.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Palmer_Luckey_wearing_Oculus_Rift_DK1_at_SVVR_2014.jpg",
+  "autor": "Dcoetzee",
+  "licencia": "CC0"
+ },
+ "m21_cardboard": {
+  "titulo": "File:Google-Cardboard.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Google-Cardboard.jpg",
+  "autor": "Evan-Amos",
+  "licencia": "Public domain"
+ },
+ "m22_vive": {
+  "titulo": "File:HTC Vive Dreamery 1.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:HTC_Vive_Dreamery_1.jpg",
+  "autor": "Teaching and Learning with Technology from USA",
+  "licencia": "CC BY 2.0"
+ },
+ "m22_controles": {
+  "titulo": "File:Oculus Touch Controllers.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Oculus_Touch_Controllers.jpg",
+  "autor": "Samwalton9",
+  "licencia": "CC BY-SA 4.0"
+ },
+ "m22_panorama": {
+  "titulo": "File:Rheingauer Dom, Geisenheim, 360 Panorama (Equirectangular projection).jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Rheingauer_Dom,_Geisenheim,_360_Panorama_(Equirectangular_projection).jpg",
+  "autor": "DXR",
+  "licencia": "CC BY-SA 4.0"
+ },
+ "m22_godot": {
+  "titulo": "File:Godot 3.1 screenshot.png",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Godot_3.1_screenshot.png",
+  "autor": "AfterCadaver",
+  "licencia": "CC BY-SA 4.0"
+ },
+ "m22_cabina": {
+  "titulo": "File:Atr72 flight simulator cockpit closeup.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Atr72_flight_simulator_cockpit_closeup.jpg",
+  "autor": "Ilari Kousa",
+  "licencia": "CC BY-SA 4.0"
+ },
+ "m23_codigo": {
+  "titulo": "File:Source code in Javascript.png",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Source_code_in_Javascript.png",
+  "autor": "Romainhk",
+  "licencia": "CC BY-SA 3.0"
+ },
+ "m23_python": {
+  "titulo": "File:CPT-TheoryOfComp-Binary-Search-Python.png",
+  "pagina": "https://commons.wikimedia.org/wiki/File:CPT-TheoryOfComp-Binary-Search-Python.png",
+  "autor": "MsDennig",
+  "licencia": "CC BY-SA 4.0"
+ },
+ "m23_gpu": {
+  "titulo": "File:Graphics Card Diamond Viper 330 with Nvidia (RIVA 128) GPU.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Graphics_Card_Diamond_Viper_330_with_Nvidia_(RIVA_128)_GPU.jpg",
+  "autor": "Timothy Borkowski",
+  "licencia": "CC BY-SA 3.0"
+ },
+ "m23_blender": {
+  "titulo": "File:Modeling a train in Blender 3D.png",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Modeling_a_train_in_Blender_3D.png",
+  "autor": "Raoul and Hannah Snyman",
+  "licencia": "CC BY-SA 2.0"
+ },
+ "m23_vscode": {
+  "titulo": "File:Microsoft Visual Studio Code 1.53.2 zh CN.png",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Microsoft_Visual_Studio_Code_1.53.2_zh_CN.png",
+  "autor": "Visual Studio Code: Microsoft Screenshot: Tranve (talk · contribs)",
+  "licencia": "Public domain"
+ },
+ "m24_visionpro": {
+  "titulo": "File:Apple Vision Pro with charger (cropped).jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Apple_Vision_Pro_with_charger_(cropped).jpg",
+  "autor": "Miyako Fujimiya",
+  "licencia": "CC BY-SA 4.0"
+ },
+ "m24_quest3": {
+  "titulo": "File:Meta Quest 3 display unit.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Meta_Quest_3_display_unit.jpg",
+  "autor": "IHazACatNamedMax",
+  "licencia": "CC BY-SA 4.0"
+ },
+ "m24_magicleap": {
+  "titulo": "File:Magic Leap No - 1.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Magic_Leap_No_-_1.jpg",
+  "autor": "KKPCW",
+  "licencia": "CC BY-SA 4.0"
+ },
+ "m24_pokemongo": {
+  "titulo": "File:Pokemon GO players in México City.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Pokemon_GO_players_in_M%C3%A9xico_City.jpg",
+  "autor": "ProtoplasmaKid",
+  "licencia": "CC BY 4.0"
+ },
+ "m24_lidar": {
+  "titulo": "File:Ouster OS1-64 lidar point cloud of intersection of Folsom and Dore St, San Francisco.png",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Ouster_OS1-64_lidar_point_cloud_of_intersection_of_Folsom_and_Dore_St,_San_Francisco.png",
+  "autor": "Daniel L. Lu",
+  "licencia": "CC BY 4.0"
+ },
+ "m24_haptico": {
+  "titulo": "File:Head-mounted display and wired gloves, Ames Research Center.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Head-mounted_display_and_wired_gloves,_Ames_Research_Center.jpg",
+  "autor": "National Aeronautics and Space Administration.",
+  "licencia": "Public domain"
+ },
+ "m31_xeroxstar": {
+  "titulo": "File:Desktop icons for Xerox Star 8010.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Desktop_icons_for_Xerox_Star_8010.jpg",
+  "autor": "J R",
+  "licencia": "CC BY 2.0"
+ },
+ "m31_tactil": {
+  "titulo": "File:Touch on Clamshell Devices.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Touch_on_Clamshell_Devices.jpg",
+  "autor": "Intel Free Press",
+  "licencia": "CC BY 2.0"
+ },
+ "m31_usabilidad": {
+  "titulo": "File:Usability Lab 02.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Usability_Lab_02.jpg",
+  "autor": "Andreas Bohnenstengel",
+  "licencia": "CC BY-SA 3.0 de"
+ },
+ "m31_reloj": {
+  "titulo": "File:The smallest Palm PDA (34651142366).jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:The_smallest_Palm_PDA_(34651142366).jpg",
+  "autor": "Jiri Brozovsky from Ostrava, Czech Republic",
+  "licencia": "CC BY 2.0"
+ },
+ "m31_kiosco": {
+  "titulo": "File:HK Mid-levels 般咸道 Bonham Road shop McDonald's Restaurant self-servide machine Food Order Here monitor terminal August 2018 SSG.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:HK_Mid-levels_%E8%88%AC%E5%92%B8%E9%81%93_Bonham_Road_shop_McDonald%27s_Restaurant_self-servide_machine_Food_Order_Here_monitor_terminal_August_2018_SSG.jpg",
+  "autor": "Rome Picasso 2018 MDUHSYE",
+  "licencia": "CC BY-SA 4.0"
+ },
+ "m32_mosaic": {
+  "titulo": "File:NCSA Mosaic Browser Screenshot.png",
+  "pagina": "https://commons.wikimedia.org/wiki/File:NCSA_Mosaic_Browser_Screenshot.png",
+  "autor": "Charles Severance",
+  "licencia": "CC0"
+ },
+ "m32_responsivo": {
+  "titulo": "File:Responsive-web-design-devices.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Responsive-web-design-devices.jpg",
+  "autor": "Muhammad Rafizeldi (MRafizeldi)",
+  "licencia": "CC BY-SA 3.0"
+ },
+ "m32_fibra": {
+  "titulo": "File:Optical fiber cable-01ASD.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Optical_fiber_cable-01ASD.jpg",
+  "autor": "Asurnipal",
+  "licencia": "CC BY-SA 4.0"
+ },
+ "m32_html": {
+  "titulo": "File:Html-source-code.png",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Html-source-code.png",
+  "autor": "No machine-readable author provided. Tysto assumed (based on copyright claims).",
+  "licencia": "Public domain"
+ },
+ "m33_spacewar": {
+  "titulo": "File:Spacewar!-PDP-1-20070512.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Spacewar!-PDP-1-20070512.jpg",
+  "autor": "Joi Ito from Inbamura, Japan",
+  "licencia": "CC BY 2.0"
+ },
+ "m33_arcade": {
+  "titulo": "File:Marble Madness arcade cabinet.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Marble_Madness_arcade_cabinet.jpg",
+  "autor": "Halcyanide",
+  "licencia": "CC BY-SA 4.0"
+ },
+ "m33_nes": {
+  "titulo": "File:Nintendo-Super-NES-Console-101-FL.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Nintendo-Super-NES-Console-101-FL.jpg",
+  "autor": "Evan-Amos",
+  "licencia": "Public domain"
+ },
+ "m33_simulador": {
+  "titulo": "File:B737 Full Motion Simulator.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:B737_Full_Motion_Simulator.jpg",
+  "autor": "Dean Winslow",
+  "licencia": "CC BY-SA 4.0"
+ },
+ "m33_control": {
+  "titulo": "File:InclusiveGameLab Hori-Flex-Controller 4 CC-BY-SA 03.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:InclusiveGameLab_Hori-Flex-Controller_4_CC-BY-SA_03.jpg",
+  "autor": "InclusiveGameLab",
+  "licencia": "CC BY-SA 4.0"
+ },
+ "m33_esports": {
+  "titulo": "File:League-of-Legends-Wild-Rift Final Four opening at eSports Stage 20210130b.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:League-of-Legends-Wild-Rift_Final_Four_opening_at_eSports_Stage_20210130b.jpg",
+  "autor": "Solomon203",
+  "licencia": "CC BY-SA 4.0"
+ },
+ "m34_rack": {
+  "titulo": "File:Wikimedia Foundation Servers-8055 03.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Wikimedia_Foundation_Servers-8055_03.jpg",
+  "autor": "Victorgrigas",
+  "licencia": "CC BY-SA 3.0"
+ },
+ "m34_podcast": {
+  "titulo": "File:Rangers recording for Glacier's podcast, \"Headwaters\" (52944378233).jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Rangers_recording_for_Glacier%27s_podcast,_%22Headwaters%22_(52944378233).jpg",
+  "autor": "GlacierNPS",
+  "licencia": "Public domain"
+ },
+ "m34_router": {
+  "titulo": "File:Wi-fi router in North York Centre station.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Wi-fi_router_in_North_York_Centre_station.jpg",
+  "autor": "Al12si",
+  "licencia": "CC BY-SA 4.0"
+ },
+ "m34_satelite": {
+  "titulo": "File:Satellite dish (Television).jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Satellite_dish_(Television).jpg",
+  "autor": "Jan Tik",
+  "licencia": "CC BY 2.0"
+ },
+ "m35_redneuronal": {
+  "titulo": "File:Message Passing Neural Network.png",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Message_Passing_Neural_Network.png",
+  "autor": "NickDiCicco",
+  "licencia": "CC BY-SA 4.0"
+ },
+ "m35_autonomo": {
+  "titulo": "File:Waymo self-driving car front view.gk.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Waymo_self-driving_car_front_view.gk.jpg",
+  "autor": "Grendelkhan",
+  "licencia": "CC BY-SA 4.0"
+ },
+ "m35_rostros": {
+  "titulo": "File:Face detection.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Face_detection.jpg",
+  "autor": "Jimmy answering questions.jpg: Wikimania2009 Beatrice Murch derivative work: Sylenius (tal",
+  "licencia": "CC BY 3.0"
+ },
+ "m35_cirugia": {
+  "titulo": "File:A-Experimental-design-b-first-person-view-and-c-automatic-performance-metrics-generated-by-the-Voxel-Man-TempoSurg-simul.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:A-Experimental-design-b-first-person-view-and-c-automatic-performance-metrics-generated-by-the-Voxel-Man-TempoSurg-simul.jpg",
+  "autor": "M. Varoquier, C. P. Hoffmann, C. Perrenot, N. Tran, C. Parietti-Winkler",
+  "licencia": "CC BY 4.0"
+ },
+ "m35_robot": {
+  "titulo": "File:Ameca Generation 1.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Ameca_Generation_1.jpg",
+  "autor": "Willy Jackson",
+  "licencia": "CC BY-SA 4.0"
+ },
+ "m36_senas": {
+  "titulo": "File:Sign language interpreter, 2012 (01).jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Sign_language_interpreter,_2012_(01).jpg",
+  "autor": "Heinrich-Böll-Stiftung (boellstiftung)",
+  "licencia": "CC BY-SA 2.0"
+ },
+ "m36_subtitulos": {
+  "titulo": "File:Elephants Dream Subtitles German.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Elephants_Dream_Subtitles_German.jpg",
+  "autor": "Ton Roosendaal et al.",
+  "licencia": "CC BY 2.5"
+ },
+ "m36_xbox": {
+  "titulo": "File:Xbox Adaptive Controller V&A.JPG",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Xbox_Adaptive_Controller_V%26A.JPG",
+  "autor": "Geni",
+  "licencia": "CC BY-SA 4.0"
+ },
+ "m36_teclado": {
+  "titulo": "File:Braille bilingue Fr Nl.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Braille_bilingue_Fr_Nl.jpg",
+  "autor": "Jiròni B.",
+  "licencia": "CC0"
+ },
+ "m37_anne": {
+  "titulo": "File:An Act for the encouragement of learning Fleuron N053333-5.png",
+  "pagina": "https://commons.wikimedia.org/wiki/File:An_Act_for_the_encouragement_of_learning_Fleuron_N053333-5.png",
+  "autor": "Autor desconocido",
+  "licencia": "Public domain"
+ },
+ "m37_dominiopublico": {
+  "titulo": "File:Choo-Choo choose your license (Creative Commons License).png",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Choo-Choo_choose_your_license_(Creative_Commons_License).png",
+  "autor": "Barbara Klute und Jöran Muuß-Merholz für wb-web unter CC BY-SA 3.0. The English version is",
+  "licencia": "CC BY-SA 3.0"
+ },
+ "m37_biblioteca": {
+  "titulo": "File:Giuseppe Maria Crespi - Bookshelves - WGA05755.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Giuseppe_Maria_Crespi_-_Bookshelves_-_WGA05755.jpg",
+  "autor": "Giuseppe Maria Crespi",
+  "licencia": "Public domain"
+ },
+ "m37_fotografo": {
+  "titulo": "File:Female Russian photographer with the Antonov An-225 overhead.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Female_Russian_photographer_with_the_Antonov_An-225_overhead.jpg",
+  "autor": "Dmitry Terekhov from Odintsovo, Russian Federation",
+  "licencia": "CC BY-SA 2.0"
+ },
+ "m36_lupa": {
+  "titulo": "File:Plate 8- Man in a hat reading a book with a magnifying glass; from Icones ad vivum expressae after Giovanni Battista Piazzetta MET DP883386.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Plate_8-_Man_in_a_hat_reading_a_book_with_a_magnifying_glass;_from_Icones_ad_vivum_expressae_after_Giovanni_Battista_Piazzetta_MET_DP883386.jpg",
+  "autor": "Creator:Giovanni Cattini",
+  "licencia": "CC0"
  }
 }
